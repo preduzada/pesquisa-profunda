@@ -1,0 +1,12 @@
+{
+  "name": "pesquisa-profunda",
+  "owner": { "name": "pesquisa-profunda contributors" },
+  "metadata": { "description": "Skill de pesquisa profunda e auditada para o Claude Code, em português do Brasil." },
+  "plugins": [
+    {
+      "name": "pesquisa-profunda",
+      "source": "./",
+      "description": "Pesquisa a fundo com agentes em paralelo, auditoria cega das fontes e base de conhecimento no projeto."
+    }
+  ]
+}

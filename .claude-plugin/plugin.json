@@ -1,0 +1,10 @@
+{
+  "name": "pesquisa-profunda",
+  "displayName": "Pesquisa Profunda",
+  "description": "Pesquisa a fundo qualquer assunto (web, GitHub, Reddit, YouTube, X, arquivos antigos, artigos), com agentes em paralelo, auditoria cega das fontes e base de conhecimento no projeto. Em português do Brasil.",
+  "author": { "name": "pesquisa-profunda contributors" },
+  "homepage": "https://github.com/preduzada/pesquisa-profunda",
+  "repository": "https://github.com/preduzada/pesquisa-profunda",
+  "license": "MIT",
+  "keywords": ["pesquisa", "research", "deep-research", "auditoria", "pt-br"]
+}
