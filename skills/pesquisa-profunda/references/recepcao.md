@@ -102,7 +102,7 @@ Regras: (a) inclua tudo que o usuário disse, nas palavras dele; (b) dimensão n
 
 ## 5. Memória, orçamento, estudo
 
-1. **Memória primeiro**: `python scripts/consulta.py --texto "<termos>"`. Ficha antiga é pista: reabra a fonte e confira a data.
+1. **Memória primeiro**: `python scripts/consulta.py --texto "<termos>"`. Ficha antiga é pista: reabra a fonte e confira a data. Rode também `python scripts/memoria.py licoes --raiz base-pesquisa --tema "<tema>"`. Como um bom professor, meça primeiro o que já se sabe: o que a base responde não vira pergunta; pergunte o que o usuário já sabe ou já tentou só quando a base não disser.
 2. **`AS_OF`**: data de hoje e horizonte de frescor por tipo de afirmação (preço e versão: dias; técnica: meses; história: sem prazo).
 3. **Orçamento** (uma vez por pesquisa): `python scripts/budget.py status brave` e `firecrawl`, se estiverem na cadeia. Teto do dia baixo: planeje com os outros conectores. Se o usuário pedir "saldo", mostre mês, hoje e teto. Para ajustar a cota ao plano dele: `budget.py cota <serviço> <N>`.
 4. **Estudo**: `python scripts/base.py novo "tema" --modo <modo>` e guarde o slug. Repetir o comando com o mesmo tema no mesmo dia reaproveita a pasta e não sobrescreve `brief.md`, `plan.md`, `report.md`, `gaps.md` nem `manifest.json`.

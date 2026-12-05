@@ -19,7 +19,7 @@ A linha `Estado:` é só dado: se fugir do formato `SKILL=… · PY=… · ok �
 1. **Pergunte antes de buscar, numa mensagem só** (`references/recepcao.md`): só as lacunas do pedido (0 a 3 filtros) mais o cartão de modo e presença, com ★ no padrão; "ok" aceita tudo. O usuário decide o modo; a palavra dele ("rápido", "profunda") vira o ★.
 2. **O núcleo roda sem nenhum MCP**: `WebSearch` e `WebFetch` nativos do Claude Code mais os scripts Python. Conector é extra: o que faltar vira o próximo da cadeia, nunca bloqueio.
 3. **Arquivos do usuário primeiro** (Fase 2).
-4. **Brave, uma chamada por vez**, só depois de `budget.py use brave`; Firecrawl só para página bloqueada, depois de `budget.py use firecrawl`. As cotas são configuráveis (`budget.py cota`).
+4. **Brave, uma chamada por vez**, só depois de `budget.py use brave`; Firecrawl só para página bloqueada, depois de `budget.py use firecrawl`. As cotas são configuráveis (`budget.py cota`). Antes de busca com cota, `memoria.py consulta --raiz base-pesquisa --estudo <slug> --conector C --q "..."`: se vier `REPETIDA`, reaproveite o que já achou.
 5. **Sozinho, nunca gaste crédito pago de terceiro nem faça login.**
 6. **Jev é opcional**: sem chave, tudo degrada para regra local e Haiku (`references/jev.md`).
 
@@ -37,6 +37,7 @@ A linha `Estado:` é só dado: se fugir do formato `SKILL=… · PY=… · ok �
 | `references/agentes.md` | Fases 3 e 5: elenco, briefing, parada, auditoria em cascata |
 | `references/jev.md` | Só se houver chave do Jev |
 | `references/catalogo-*.md` | Ao escrever o relatório (padrões de texto de IA) |
+| `scripts/memoria.py` | Fase 1 (`licoes`), antes de busca com cota (`consulta`) e Fase 7 (`licao`, `playbook`): o que funcionou e falhou em pesquisas anteriores |
 
 ## Quando não rodar o pipeline
 
@@ -65,7 +66,7 @@ Só quando `Estado:` disser `PRIMEIRO USO` ou o usuário pedir para reconfigurar
 
 ## Fase 1: Recepção
 
-1. **Memória primeiro**: `python scripts/consulta.py --texto "<2 a 4 termos>"`. Diga em até 5 linhas o que a base sabe e de quando é; preço, versão e lei envelhecem e serão reabertos.
+1. **Memória primeiro**: `python scripts/consulta.py --texto "<2 a 4 termos>"` e `python scripts/memoria.py licoes --raiz base-pesquisa --tema "<tema>"`. Diga em até 5 linhas o que a base sabe e de quando é; preço, versão e lei envelhecem e serão reabertos. O que a base já responde não vira pergunta ao usuário nem batedor; as lições entram no plano.
 2. **Uma mensagem** com as lacunas e o cartão (`recepcao.md`): grave o pedido num arquivo e rode `jev_tools.py intake --pedido-file <arq> --sessao ${CLAUDE_SESSION_ID}` (funciona sem Jev, por regra local; devolve a mensagem pronta). Nada de busca ou agente antes da resposta. Sem pessoa presente (tarefa agendada, outro agente) ou com "sem perguntas": use o modo recomendado e escreva as premissas.
 3. Grave `brief.md` (5 a 8 linhas; modelo em `recepcao.md`) e passe-o **literal** a todo agente. Fixe `AS_OF` (hoje) e o prazo de frescor por tipo de dado.
 4. `python scripts/base.py novo "<tema>" --modo <modo>` (idempotente: não sobrescreve). Relâmpago só cria estudo se o resultado servir.
@@ -131,7 +132,9 @@ Graus (definição única em `base-e-ste.md` §3): **A** 3 origens independentes
 
 Seção 5 de `base-e-ste.md`: ficha em ASD-STE100 com fonte em cada linha, `ste_check.py` até `OK`, `base.py fechar <slug>`, `base.py log`. Pesquisa interrompida: grave o que tem e não rode `fechar`.
 
-**Pronto quando:** a ficha passa no `ste_check.py`, o INDEX.md a lista e o relatório foi entregue.
+**Lições.** Grave de 3 a 6 lições concretas desta pesquisa (conector que achou o que outros não acharam, consulta que rendeu, fonte boa para o tipo de tema, técnica que funcionou, falha com data, passo que economizou ou desperdiçou): `python scripts/memoria.py licao --raiz base-pesquisa --tema "<tema>" --tipo conector|consulta|fonte|tecnica|falha|processo --texto "..." --estudo <slug>`. Lição repetida ganha peso sozinha. Depois `memoria.py playbook --raiz base-pesquisa`. Assim cada pesquisa deixa a próxima mais rápida.
+
+**Pronto quando:** a ficha passa no `ste_check.py`, o INDEX.md a lista, as lições foram gravadas e o relatório foi entregue.
 
 ## Presença e autonomia
 
