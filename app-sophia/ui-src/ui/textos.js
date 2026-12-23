@@ -76,7 +76,7 @@ export const T = {
   anotei: 'Anotei essa dúvida. Depois é só pedir pro Claude: "minhas dúvidas da Sophia".',
   ficouClaro: 'Ficou claro?',
   entendi: 'Entendi', explicaDeNovo: 'Explica de novo',
-  respostaEntendi: 'entendi', respostaNaoEntendi: 'não entendi, explica de novo',
+  respostaNaoEntendi: 'não entendi, explica de novo',
 
   // erros gerais
   audioFalhou: 'Não consegui tocar esse áudio.',

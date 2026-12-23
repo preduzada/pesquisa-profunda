@@ -1,6 +1,6 @@
 // Legenda curta por palavra e barra de status. Ficam FORA do <Player> (irmãos) e ouvem 'frameupdate'
 // pela ref, para o tempo atual não re-renderizar o Player (boa prática do Remotion).
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FPS } from './tokens.js';
 import { localizar, paginaLegenda } from './sincronia.js';
 
@@ -25,15 +25,19 @@ export function useDoQuadro(playerRef, tl, derivar, chave) {
   return v;
 }
 
-export function Legenda({ playerRef, tl, largura }) {
+export function Legenda({ playerRef, tl, largura, respostas }) {
+  const resp = useRef(respostas); resp.current = respostas;
   const pagina = useDoQuadro(playerRef, tl, (frame) => {
     const c = tl.cenas[localizar(tl, frame).cena];
     return c ? paginaLegenda(c, frame - c.inicio) : [];
   }, (pg) => pg.map((p) => `${p.w}${p.ativa ? '*' : ''}${p.dita ? '.' : ''}`).join(' '));
+  // respondida: a pergunta sai da legenda, para não competir com o retorno na tela
+  const cenaAgora = playerRef.current ? tl.cenas[localizar(tl, playerRef.current.getCurrentFrame()).cena] : null;
+  const calada = cenaAgora?.tipo === 'pergunta' && resp.current?.[cenaAgora.id] !== undefined;
   return (
     <div className="palco-legenda" style={{ width: largura }} aria-live="off">
       {/* espaço real entre as palavras: leitor de tela e copiar/colar recebem a frase como foi dita */}
-      {pagina.flatMap((p, i) => [i ? ' ' : null,
+      {(calada ? [] : pagina).flatMap((p, i) => [i ? ' ' : null,
         <span key={i} className={`palco-palavra${p.dita ? ' palco-palavra--dita' : ''}${p.ativa ? ' palco-palavra--ativa' : ''}${p.chave ? ' palco-palavra--chave' : ''}`}>{p.w}</span>]).filter((x) => x !== null)}
     </div>
   );

@@ -62,4 +62,26 @@ function cortarPorSilencios(pcm, partes, taxa = 24000) {
 // Duração de um MP3 do edge-tts (CBR 48 kbps, 24 kHz mono): aproximação pelo tamanho.
 const duracaoMp3Edge = (bytes) => +((bytes * 8) / 48000).toFixed(2);
 
-module.exports = { wavDe, lerWav, silencios, cortarPorSilencios, duracaoMp3Edge };
+// Leitora do Live que segue falando depois do texto. Fala normal passa de 12 letras por segundo; abaixo de 9, sobrou fala.
+function passouDoTexto(duracao, leitura) { return duracao > String(leitura || '').length / 9 + 3; }
+
+// Trecho [de, ate] do roteiro quando a transcrição tem 2 ou mais palavras a mais antes ou depois dele; senão null.
+function sobraDeFala(falas, ws, duracao) {
+  const ps = falas.flatMap((f) => f.palavras || []);
+  if (!ps.length || !ws?.length) return null;
+  const ini = ps[0].t0, fim = ps[ps.length - 1].t1;
+  const antes = ws.filter((w) => w.t1 <= ini + 0.05), depois = ws.filter((w) => w.t0 >= fim - 0.05);
+  const de = antes.length >= 2 ? Math.max(0, (antes[antes.length - 1].t1 + ini) / 2, ini - 0.15) : 0;
+  const ate = depois.length >= 2 ? Math.min(fim + 0.35, Math.max(fim, (fim + depois[0].t0) / 2)) : duracao;
+  return de > 0 || ate < duracao ? { de, ate } : null;
+}
+
+// Corta um PCM de 16 bits em segundos, com 25 ms de rampa nas pontas (sem estalo).
+function cortarPcm(pcm, de, ate, taxa = 24000) {
+  const a = Math.max(0, Math.round(de * taxa)), b = Math.min(pcm.length >> 1, Math.round(ate * taxa));
+  const out = Buffer.from(pcm.subarray(a * 2, b * 2)), n = out.length >> 1, r = Math.min(Math.round(0.025 * taxa), n >> 1);
+  for (let i = 0; i < r; i++) for (const k of [i, n - 1 - i]) out.writeInt16LE(Math.round(out.readInt16LE(k * 2) * (i / r)), k * 2);
+  return out;
+}
+
+module.exports = { wavDe, lerWav, silencios, cortarPorSilencios, duracaoMp3Edge, passouDoTexto, sobraDeFala, cortarPcm };

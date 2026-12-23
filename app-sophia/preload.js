@@ -1,6 +1,6 @@
 // Ponte entre a tela (isolada) e o programa. O formato é o mesmo de ui-src/ponte-web.js (modo navegador).
 const { contextBridge, ipcRenderer } = require('electron');
-const CANAIS = ['estado', 'aula:nova', 'aula:progresso', 'live:audio', 'live:transcricao', 'live:funcao', 'live:fim', 'live:erro', 'live:interrompido', 'atalho', 'conversa:previa'];
+const CANAIS = ['estado', 'aula:nova', 'aula:progresso', 'live:audio', 'live:transcricao', 'live:funcao', 'live:fim', 'live:erro', 'live:interrompido', 'atalho', 'conversa:previa', 'conversa:voz', 'conversa:voz_fim'];
 const inv = (canal) => (...a) => ipcRenderer.invoke(canal, ...a);
 contextBridge.exposeInMainWorld('voz', {
   estado: inv('estado'), vozes: inv('vozes'), ctl: inv('ctl'), frase: inv('frase'), janela: inv('janela'),

@@ -121,7 +121,8 @@ function criarTTS(ctx) {
           onmessage: (m) => {
             const sc = m.serverContent; if (!sc) return;
             for (const p of sc.modelTurn?.parts || []) if (p.inlineData?.data) { const b = Buffer.from(p.inlineData.data, 'base64'); bytes += b.length; aoPcm(b); }
-            if (sc.turnComplete) { completo = true; setTimeout(() => acabar(), 300); }
+            // generationComplete chega quando a voz ficou pronta; turnComplete só depois do tempo de tocá-la inteira
+            if (sc.generationComplete || sc.turnComplete) { completo = true; setTimeout(() => acabar(), 300); }
           },
           onerror: (e) => acabar(new Error(e?.message || 'erro no Live')),
           onclose: (e) => (bytes ? acabar() : acabar(new Error(`Live fechou: ${e?.code || ''}`))),

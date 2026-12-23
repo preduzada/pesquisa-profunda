@@ -1104,11 +1104,6 @@
    "w": 410,
    "h": 494
   },
-  "banco-dados": {
-   "arquivo": "icones/banco-dados.webp",
-   "w": 414,
-   "h": 494
-  },
   "banco": {
    "familia": "dinheiro",
    "uso": "instituição, governo, empréstimo",
@@ -1124,6 +1119,11 @@
    "arquivo": "icones/banco.webp",
    "w": 494,
    "h": 452
+  },
+  "banco-dados": {
+   "arquivo": "icones/banco-dados.webp",
+   "w": 414,
+   "h": 494
   },
   "bandeira": {
    "familia": "tempo",
@@ -1465,6 +1465,11 @@
    "w": 494,
    "h": 428
   },
+  "chave": {
+   "arquivo": "icones/chave.webp",
+   "w": 494,
+   "h": 293
+  },
   "chave-inglesa": {
    "familia": "trabalho",
    "uso": "manutenção, ajuste, conserto",
@@ -1479,11 +1484,6 @@
    "arquivo": "icones/chave-inglesa.webp",
    "w": 494,
    "h": 273
-  },
-  "chave": {
-   "arquivo": "icones/chave.webp",
-   "w": 494,
-   "h": 293
   },
   "chip": {
    "arquivo": "icones/chip.webp",
@@ -1551,21 +1551,6 @@
    "w": 417,
    "h": 494
   },
-  "coracao-partido": {
-   "familia": "emocoes",
-   "uso": "decepção, término, perda",
-   "tags": [
-    "coração partido",
-    "decepção",
-    "término",
-    "perda",
-    "tristeza",
-    "saudade"
-   ],
-   "arquivo": "icones/coracao-partido.webp",
-   "w": 460,
-   "h": 494
-  },
   "coracao": {
    "familia": "saude",
    "uso": "circulação, coração como órgão, cuidado",
@@ -1580,6 +1565,21 @@
    ],
    "arquivo": "icones/coracao.webp",
    "w": 454,
+   "h": 494
+  },
+  "coracao-partido": {
+   "familia": "emocoes",
+   "uso": "decepção, término, perda",
+   "tags": [
+    "coração partido",
+    "decepção",
+    "término",
+    "perda",
+    "tristeza",
+    "saudade"
+   ],
+   "arquivo": "icones/coracao-partido.webp",
+   "w": 460,
    "h": 494
   },
   "cracha": {
@@ -1989,6 +1989,22 @@
    "arquivo": "icones/lapis.webp",
    "w": 494,
    "h": 481
+  },
+  "lava": {
+   "familia": "natureza",
+   "uso": "rocha que derrete, calor extremo",
+   "tags": [
+    "lava",
+    "magma",
+    "rocha",
+    "pedra",
+    "derreter",
+    "calor",
+    "vulcão"
+   ],
+   "arquivo": "icones/lava.webp",
+   "w": 494,
+   "h": 317
   },
   "lista-tarefas": {
    "familia": "tempo",
@@ -2480,6 +2496,22 @@
    "w": 393,
    "h": 494
   },
+  "refrigerante": {
+   "familia": "comida",
+   "uso": "gás preso, pressão, bebida",
+   "tags": [
+    "refrigerante",
+    "gás",
+    "bolhas",
+    "pressão",
+    "garrafa",
+    "bebida",
+    "carbonatação"
+   ],
+   "arquivo": "icones/refrigerante.webp",
+   "w": 217,
+   "h": 494
+  },
   "relogio": {
    "familia": "tempo",
    "uso": "hora, duração, rotina",
@@ -2783,6 +2815,22 @@
    "arquivo": "icones/vassoura.webp",
    "w": 404,
    "h": 494
+  },
+  "vulcao": {
+   "familia": "natureza",
+   "uso": "erupção, geologia, explosão",
+   "tags": [
+    "vulcão",
+    "erupção",
+    "lava",
+    "magma",
+    "geologia",
+    "explosão",
+    "terra"
+   ],
+   "arquivo": "icones/vulcao.webp",
+   "w": 494,
+   "h": 299
   }
  },
  "molduras": {

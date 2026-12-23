@@ -16,6 +16,15 @@ const iniciar = { tipo: 'iniciar', aulaId: 'cache-1', mapa };
 const parou = (cena, fala, extra = {}) => ({ tipo: 'mao_parou', cena, fala, frame: 100, plano: { quadro: 100, motivo: 'frase', esperaS: 1.2, retomarQuadro: 104, repetir: false, ...extra } });
 const respiro = { tipo: 'timer', nome: 'respiro' };
 
+test('botão Entendi: da checagem volta para a aula na hora, sem chamar o modelo; fora dela não faz nada', () => {
+  const base = { ...estadoInicial(), nome: E.CHECANDO, canal: 'texto', aulaId: 'a', mapa: [1, 1], pos: { cena: 1, fala: 0 } };
+  const r = transicao(base, { tipo: 'entendi' });
+  assert.equal(r.estado.nome, E.RETOMANDO);
+  assert.equal(r.estado.destino.cena, 1);
+  assert.ok(!r.efeitos.some((e) => /conversa/.test(e.tipo || e.nome || '')), JSON.stringify(r.efeitos));
+  assert.equal(transicao({ ...base, nome: E.EXPLICANDO }, { tipo: 'entendi' }).estado.nome, E.EXPLICANDO);
+});
+
 test('iniciar vai para APRESENTANDO, cresce a janela e toca', () => {
   const r = transicao(estadoInicial(), iniciar);
   assert.equal(r.estado.nome, E.APRESENTANDO);

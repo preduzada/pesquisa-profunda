@@ -73,7 +73,7 @@ test('linha: detector avisa início e fim de cada fala uma vez', () => {
 });
 
 // ---------- mão levantada: onde o palco para (palco/sincronia.js, planoDaMao) ----------
-import { montarLinhaDoTempo, planoDaMao, prepararSemAudio, quadroCompleto } from '../palco/sincronia.js';
+import { montarLinhaDoTempo, planoDaMao, prepararSemAudio, quadroCompleto, quadroParado } from '../palco/sincronia.js';
 import { FPS } from '../palco/tokens.js';
 import { rabiscoCirculo, rabiscoSeta, lugarDoTexto, buraco, zoomPara, atrasoDoGatilho, gatilhoDito, duracaoDa, semente, elipseEmVolta, ENVOLVE, RESTO_ISOLAR, COR_VEU } from './marcas-tela.js';
 import { DE_ES, criarFilaES, executarEfeitos } from './fila.js';
@@ -101,6 +101,14 @@ test('mão: termina a frase (não a fala inteira) e volta da próxima frase', ()
   assert.ok(p.retomarQuadro >= p.quadro && p.retomarQuadro <= Math.ceil(por.t0 * FPS), 'volta do "Por isso"');
   assert.equal(p.repetir, false);
   assert.ok(p.esperaS > 0 && p.esperaS < 8);
+});
+
+test('mão: a tela não congela com um elemento no meio da entrada', () => {
+  const tl = { cenas: [{ inicio: 100, fim: 400, entradas: { a: 0, b: 60, c: 150 } }] };
+  assert.equal(quadroParado(tl, 200, 230), 200, 'nada entrando: fica');
+  assert.equal(quadroParado(tl, 162, 200), 174, 'elemento da frase dita termina de entrar');
+  assert.equal(quadroParado(tl, 251, 248), 248, 'elemento da próxima frase ainda não aparece');
+  assert.equal(quadroParado(tl, 249, 249), 248, 'nem um quadro antes');
 });
 
 test('mão: no silêncio entre duas frases para ali mesmo', () => {

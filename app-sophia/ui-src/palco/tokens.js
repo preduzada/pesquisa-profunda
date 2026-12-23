@@ -16,6 +16,7 @@ export const CURVAS = {
   corte: [0.55, 0, 0.25, 1],       // corte diagonal e pincelada: arranca e freia seco
   assenta: [0, 0, 0.2, 1],         // entrada em corte seco, já em movimento
   sair: [0.4, 0, 1, 1],
+  crava: [0.6, 0, 0.95, 0.55],     // contagem: arranca devagar e bate no valor junto com a palavra
 };
 
 // Molas do Remotion.
@@ -32,7 +33,7 @@ export const Q = {
   stagger: 4,
   seta: 15,         // traço da seta (stroke-dashoffset)
   destaque: 10,     // marcador, risco
-  contagem: 30,     // count-up do número
+  contagem: 15,     // count-up do número
   zoom: 39,         // câmera de lupa
   zoomVolta: 20,
   antecipa: 3,      // o elemento chega 3 quadros ANTES da palavra

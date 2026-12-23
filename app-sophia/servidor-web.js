@@ -9,7 +9,7 @@ const { criarNucleo } = require('./lib/nucleo');
 
 const telas = new Set();
 const N = criarNucleo({ dirApp: __dirname, enviar: (canal, d) => {
-  const dado = d?.pcm ? { pcm64: Buffer.from(d.pcm.buffer, d.pcm.byteOffset, d.pcm.byteLength).toString('base64') } : d;
+  const dado = d?.pcm ? { ...d, pcm: undefined, pcm64: Buffer.from(d.pcm.buffer, d.pcm.byteOffset, d.pcm.byteLength).toString('base64') } : d;
   const linha = `data: ${JSON.stringify({ canal, dado: trocar(dado) })}\n\n`;
   for (const r of telas) r.write(linha);
 } });

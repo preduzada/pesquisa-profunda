@@ -9,7 +9,7 @@ if (!window.voz) {
   const avisar = (canal, d) => ouvintes.get(canal)?.forEach((f) => f(d));
   new EventSource('/eventos').onmessage = (e) => {
     const { canal, dado } = JSON.parse(e.data);
-    if (dado?.pcm64) { const s = atob(dado.pcm64), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); avisar(canal, { pcm: b }); } else avisar(canal, dado);
+    if (dado?.pcm64) { const s = atob(dado.pcm64), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); avisar(canal, { ...dado, pcm64: undefined, pcm: b }); } else avisar(canal, dado);
   };
   // o microfone manda em ordem: um pedido por vez, juntando o que chegou no meio
   let fila = [], mandando = false;

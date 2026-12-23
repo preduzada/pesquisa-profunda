@@ -65,11 +65,11 @@ class AudioFalso {
   acabar() { this.paused = true; for (const f of this.ouvintes.ended || []) f(); }
 }
 
-test('sons: pré-carrega os 11; 1 por nome e no máximo 2 juntos', async () => {
+test('sons: pré-carrega os 12; 1 por nome e no máximo 2 juntos', async () => {
   globalThis.Audio = AudioFalso;
   const { preCarregarSons, som, sonsTocando, NOMES, configurarSons } = await import('./sons.js');
-  assert.equal(NOMES.length, 11);
-  assert.equal(preCarregarSons(), 11);
+  assert.equal(NOMES.length, 12);
+  assert.equal(preCarregarSons(), 12);
   assert.ok(AudioFalso.todos.every((a) => a.carregou));
   const tocandoDe = () => AudioFalso.todos.filter((a) => !a.paused).map((a) => a.src);
   som('clique'); som('clique');
@@ -83,7 +83,7 @@ test('sons: pré-carrega os 11; 1 por nome e no máximo 2 juntos', async () => {
   assert.equal(som('erro'), false);
   configurarSons({ ligado: true });
   assert.equal(som('nao-existe'), false);
-  assert.equal(AudioFalso.todos.length, 11, 'nenhum elemento novo além dos 11');
+  assert.equal(AudioFalso.todos.length, 12, 'nenhum elemento novo além dos 12');
 });
 
 // lê um WAV mono 16 bits (o formato do gerar.mjs)

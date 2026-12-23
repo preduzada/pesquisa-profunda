@@ -77,7 +77,7 @@ function criarConversa(ctx, { tts, aulas, persona, tempos = {} }) {
   // - saúde: o modelo que falhou ou perdeu a corrida vai para o fim da ordem por SAUDE_MS.
   // - se os dois da corrida falharem: mais uma volta na ordem, um por vez, depois de 1,5 s.
   // tempos: só os testes mudam
-  const { prazo: PRAZO_MS = 12000, reforco: REFORCO_MS = 3500, saude: SAUDE_MS = 10 * 60 * 1000, folga: FOLGA_MS = 1500 } = tempos;
+  const { prazo: PRAZO_MS = 12000, reforco: REFORCO_MS = 2500, saude: SAUDE_MS = 10 * 60 * 1000, folga: FOLGA_MS = 1500 } = tempos;
   const lentoAte = new Map(); // modelo -> até quando ele fica no fim da fila
 
   function ordemDosModelos() {
@@ -180,7 +180,24 @@ function criarConversa(ctx, { tts, aulas, persona, tempos = {} }) {
 
   // voz da resposta: expressiva só se sobrar cota para as aulas; senão Live leitora; senão edge
   // prazo total de 15 s: passou disso, devolve só o texto (a tela mostra sem voz)
-  const PRAZO_VOZ_MS = 15000;
+  const PRAZO_VOZ_MS = 15000, PRIMEIRO_SOM_MS = 6000;
+  // Voz em pedaços: devolve assim que o 1º pedaço sai (a tela já toca) e segue mandando o resto por aoVoz({pcm} | {fim}).
+  // null = nenhum motor falou; aí vale o caminho do arquivo.
+  async function vozEmPedacos(textoTts, leitura, aoVoz, sinal) {
+    const teto = Math.round((leitura.length / 9 + 3) * 48000); // a leitora do Live às vezes fala além do texto
+    for (const motor of (ctx.cota.resumo().restantes >= 6 ? ['expressiva'] : []).concat(ctx.temGemini && !ctx.temGemini() ? [] : ['rapida'])) {
+      const corta = new AbortController(), s = sinal ? AbortSignal.any([corta.signal, sinal]) : corta.signal;
+      let bytes = 0, primeiro;
+      const comecou = new Promise((r) => { primeiro = r; });
+      const pedaco = (b) => { if (s.aborted || bytes >= teto) return; bytes += b.length; aoVoz({ pcm: new Uint8Array(b) }); primeiro(true); if (bytes >= teto) corta.abort(); };
+      const limite = setTimeout(() => { if (!bytes) corta.abort(); primeiro(bytes > 0); }, PRIMEIRO_SOM_MS);
+      const toda = motor === 'expressiva' ? tts.expressiva(textoTts, pedaco, s, { estilo: persona.estilo }) : tts.live(leitura, pedaco, s, { estilo: persona.estilo });
+      Promise.resolve(toda).catch((e) => { if (!corta.signal.aborted) ctx.log({ ev: 'conversa_voz_falhou', motor, msg: ctx.sigilo(e?.message || e).slice(0, 120) }); })
+        .then(() => { clearTimeout(limite); if (bytes) aoVoz({ fim: true }); primeiro(bytes > 0); });
+      if (await comecou) return motor;
+    }
+    return null;
+  }
   async function voz(textoTts, leitura) {
     const nome = `r-${Date.now()}`;
     const prazo = AbortSignal.timeout(PRAZO_VOZ_MS);
@@ -210,7 +227,7 @@ function criarConversa(ctx, { tts, aulas, persona, tempos = {} }) {
 
   // {aulaId, posicao, pergunta, historico:[{quem:'aluno'|'sophia', texto}]} -> resposta do contrato
   // onTexto({fala, classificacao, acao, marcas}): a resposta escrita sai antes da voz (a tela mostra no balão na hora)
-  async function texto(o = {}, { semVoz = false, sinal, onTexto } = {}) {
+  async function texto(o = {}, { semVoz = false, sinal, onTexto, aoVoz } = {}) {
     const aula = aulas.carregar(o.aulaId);
     const pergunta = String(o.pergunta || '').trim().slice(0, 2000);
     if (!aula) return { fala: 'Não achei essa aula aqui. Ela foi apagada?', audio: null, classificacao: 'AMBIGUA', acao: { tipo: 'nenhuma' }, erro: 'aula não existe' };
@@ -275,11 +292,12 @@ function criarConversa(ctx, { tts, aulas, persona, tempos = {} }) {
       ctx.log({ ev: c.ok ? 'marca' : 'marca_descartada', tipo: v.args?.tipo, alvo: v.args?.alvo, duvida: v.args?.duvida, motivo: v.args?.motivo, erro: c.erro || undefined });
     }
     let audio = null, analise = null, motor = null;
-    // a voz leva 8 a 15 s (log de 19/12): o texto vai antes, para ele já ir lendo
+    // o texto vai antes da voz, para ele já ir lendo
     if (onTexto && sep.leitura) { try { onTexto({ fala: sep.leitura, classificacao, acao, marcas }); } catch {} }
     if (!semVoz && sep.leitura) {
-      const r = await voz(sep.tts, sep.leitura);
-      if (r) { audio = pathToFileURL(r.arquivo).href; analise = r.analise; motor = r.motor; }
+      motor = aoVoz ? await vozEmPedacos(sep.tts, sep.leitura, aoVoz, sinal) : null;
+      const r = motor ? null : await voz(sep.tts, sep.leitura);
+      if (motor) audio = 'fluxo'; else if (r) { audio = pathToFileURL(r.arquivo).href; analise = r.analise; motor = r.motor; }
       podar();
     }
     ctx.log({ ev: 'conversa_texto', aulaId: aula.id, classificacao, acao: acao.tipo, marcas: marcas.length, motor, chars: sep.leitura.length });

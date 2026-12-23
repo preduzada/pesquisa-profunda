@@ -115,6 +115,9 @@ function frasesDe(palavras) {
 const MAX_PALAVRAS_FRASE = 18; // acima disso a mão levantada espera demais
 
 // Nomes de preset citados na cena: [campo, nome, existe?]. Caminho de imagem da aula não entra aqui.
+const APELIDOS = require('./apelidos.json');
+// nome do desenho de um item: texto, {icone} ou {desenho}; apelido e nome novo contam como o mesmo desenho
+const nomeVisual = (x) => { const n = typeof x === 'string' ? x : x?.icone || x?.desenho; return typeof n === 'string' && n ? APELIDOS[n] || n : null; };
 let PRESETS = null;
 function presetsUsados(c) {
   if (!PRESETS) { try { PRESETS = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'sophia', 'presets', 'presets.json'), 'utf8')); } catch { PRESETS = {}; } }
@@ -125,11 +128,13 @@ function presetsUsados(c) {
   const anda = (x) => {
     if (Array.isArray(x)) return x.forEach(anda);
     if (!x || typeof x !== 'object') return;
-    if (typeof x.icone === 'string') out.push(['ícone', x.icone, tem('icones', x.icone)]);
+    if (typeof x.icone === 'string') out.push(['ícone', x.icone, tem('icones', APELIDOS[x.icone] || x.icone)]);
+    if (typeof x.desenho === 'string') out.push(['desenho', x.desenho, tem('icones', APELIDOS[x.desenho] || x.desenho)]);
     if (typeof x.moldura === 'string') out.push(['moldura', x.moldura, tem('molduras', x.moldura)]);
     Object.values(x).forEach(anda);
   };
   anda(c.props);
+  for (const d of itens(c.props?.opcoes_desenho, 4)) if (typeof d === 'string') out.push(['desenho', d, tem('icones', APELIDOS[d] || d)]);
   return out;
 }
 
@@ -187,7 +192,7 @@ function coerenciaDaAnalogia(aula) {
       if (!coisa || !conceito) continue;
       if (papel.has(coisa) && papel.get(coisa) !== conceito) avisos.push(`${c.id}: "${x.coisa.rotulo}" já era ${papel.get(coisa)} e aqui vira ${conceito}; um objeto da analogia tem um papel só`);
       else papel.set(coisa, conceito);
-      const dc = x?.coisa?.desenho, dk = x?.conceito?.desenho;
+      const dc = nomeVisual(x?.coisa), dk = nomeVisual(x?.conceito);
       if (dc && dk) { par.set(dc, dk); par.set(dk, dc); }
     }
   }
@@ -214,8 +219,8 @@ function coerenciaDaAnalogia(aula) {
   const termos = [];
   for (const c of aula.cenas) {
     const p = c.props || {};
-    if (c.tipo === 'palavra') itens(p.palavras).forEach((x) => termos.push({ onde: c.id, texto: x?.texto, desenho: x?.desenho }));
-    if (c.tipo === 'recap') itens(p.cartoes, 4).forEach((x, i) => termos.push({ onde: `${c.id} ${idDe(x, 'cartao', i)}`, texto: x?.titulo, desenho: x?.desenho }));
+    if (c.tipo === 'palavra') itens(p.palavras).forEach((x) => termos.push({ onde: c.id, texto: x?.texto, desenho: nomeVisual(x), escrito: x?.icone || x?.desenho }));
+    if (c.tipo === 'recap') itens(p.cartoes, 4).forEach((x, i) => termos.push({ onde: `${c.id} ${idDe(x, 'cartao', i)}`, texto: x?.titulo, desenho: nomeVisual(x), escrito: x?.icone || x?.desenho }));
   }
   for (const q of aula.cenas) {
     const p = q.props || {};
@@ -226,7 +231,7 @@ function coerenciaDaAnalogia(aula) {
       if (!t.desenho || raiz.length < 4 || !new RegExp(`\\b${reEsc(raiz)}`).test(fala)) continue;
       const iguais = new Set([t.desenho, par.get(t.desenho)].filter(Boolean));
       p.opcoes_desenho.forEach((d, i) => {
-        if (i !== p.certa && iguais.has(d)) avisos.push(`${t.onde}: o desenho de "${t.texto}" (${t.desenho}) é o da opção errada "${p.opcoes[i]}" da ${q.id}; desenhe o que o feedback certo ensina`);
+        if (i !== p.certa && iguais.has(nomeVisual(d))) avisos.push(`${t.onde}: o desenho de "${t.texto}" (${t.escrito}) é o da opção errada "${p.opcoes[i]}" da ${q.id}; desenhe o que o feedback certo ensina`);
       });
     }
   }

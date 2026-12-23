@@ -1,8 +1,8 @@
 // Sons curtos da interface (ui/sons/*.wav, sintetizados por ui/sons/gerar.mjs).
 // Baixinhos, só como resposta a uma ação; dá para desligar nos ajustes.
-// Os 11 ficam pré-carregados. Sobreposição limitada: 1 por nome (repetir reinicia) e 2 no total
+// Os 12 ficam pré-carregados. Sobreposição limitada: 1 por nome (repetir reinicia) e 2 no total
 // (o terceiro corta o mais antigo), para cliques rápidos não virarem barulho.
-export const NOMES = ['clique', 'abrir', 'fechar', 'mao', 'aviso', 'erro', 'mic-liga', 'mic-desliga', 'guardar', 'estrelinha', 'roupa'];
+export const NOMES = ['clique', 'abrir', 'fechar', 'mao', 'aviso', 'erro', 'mic-liga', 'mic-desliga', 'guardar', 'estrelinha', 'roupa', 'impacto'];
 export const MAX_JUNTOS = 2;
 const cache = new Map();   // nome -> HTMLAudioElement (um por nome)
 const tocando = [];        // nomes soando agora, do mais antigo ao mais novo
@@ -24,7 +24,7 @@ function elemento(nome) {
   return a;
 }
 
-// carrega os 11 de uma vez (chamado no início da tela)
+// carrega os 12 de uma vez (chamado no início da tela)
 export function preCarregarSons() {
   for (const n of NOMES) { const a = elemento(n); try { a?.load?.(); } catch {} }
   return cache.size;

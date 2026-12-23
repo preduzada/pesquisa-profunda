@@ -24,7 +24,6 @@ const CSS = `
 .palco-faixa{position:relative;flex:none;max-width:100%}
 .palco-legenda{flex:none;max-width:100%;box-sizing:border-box;min-height:44px;padding:6px 14px;background:${COR.noite};border:2px solid ${COR.tinta};border-radius:6px;
   box-shadow:0 3px 0 ${COR.tinta};font-size:${LEGENDA.tamanho}px;line-height:1.3;font-weight:900;display:block;word-spacing:.14em;text-align:center}
-.palco-legenda:empty{visibility:hidden}
 /* futura: #B8C6D6 sobre a noite (> 8:1); dita: giz; ativa: giz com sublinhado giz e leve aumento; chave: amarelo cheio */
 .palco-palavra{color:#B8C6D6;display:inline-block;transform-origin:50% 70%;transition:color 167ms cubic-bezier(0,0,0,1),transform 120ms cubic-bezier(0,0,0,1)}
 .palco-palavra--dita{color:${COR.giz}}

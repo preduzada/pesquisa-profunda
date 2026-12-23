@@ -256,6 +256,21 @@ export function planoDaMao(tl, frame, { antecipar = false } = {}) {
   return pararEm(Math.max(agora, melhor), 'comprida', true);
 }
 
+// Quadro que fica parado na tela durante a conversa. Se um elemento está no meio da entrada, ela não congela assim:
+// elemento da frase que acabou termina de entrar; elemento da próxima frase ainda não aparece.
+const ENTRANDO = 14;
+export function quadroParado(tl, quadro, retomarQuadro = quadro) {
+  const c = tl.cenas.find((x) => quadro >= x.inicio && quadro < x.fim);
+  if (!c) return quadro;
+  const qs = Object.values(c.entradas || {}).filter((q) => Number.isFinite(q) && q > 0).map((q) => q + c.inicio).sort((a, b) => a - b);
+  const meio = qs.filter((q) => quadro >= q - 1 && quadro < q + ENTRANDO);
+  if (!meio.length) return quadro;
+  const proxima = meio.find((q) => q >= retomarQuadro - 6);
+  if (proxima != null) return Math.max(c.inicio, proxima - 2);
+  const seguinte = qs.find((q) => q > quadro);
+  return Math.min(meio[meio.length - 1] + ENTRANDO, seguinte != null ? seguinte - 2 : Infinity, c.fim - 3);
+}
+
 // Quadro onde pausar ao levantar a mão (atalho para planoDaMao).
 export const quadroDaMao = (tl, frame) => planoDaMao(tl, frame).quadro;
 

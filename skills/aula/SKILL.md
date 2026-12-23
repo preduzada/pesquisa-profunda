@@ -29,7 +29,7 @@ Uma linha no fim da resposta, dizendo o ganho concreto: "Quer uma aula de 2 minu
 7. **Diga em uma frase**: título, duração e que dá para interromper com **Levantar a mão**.
 
 ## Imagens
-- **Desenho primeiro.** `S presets <palavras do assunto>` mostra os 29 lugares, 142 ícones, molduras e gestos que combinam. Toda cena tem um lugar (`fundo`) e todo item tem um ícone.
+- **Desenho primeiro.** `S presets <palavras do assunto>` mostra os 29 lugares, 145 ícones, molduras e gestos que combinam. Toda cena tem um lugar (`fundo`) e todo item tem um ícone.
 - **Foto ou vídeo real, de 1 a 4 por aula**, quando ver a coisa de verdade prova ou surpreende. `M buscar <termos em inglês>` acha no Wikimedia Commons e na NASA, só com licença livre; `M miniaturas <pasta> <ref...>` (até 6 por vez) baixa as prévias. Abra as prévias e escolha com o olho: assunto claro em 1 segundo, sem marca, sem rosto de pessoa comum. `M baixar <pasta> <ref> --nome <id>` devolve `arquivo` e `credito` prontos para `props.real`. Vídeo: até uns 2 minutos, porque o arquivo inteiro é baixado; `inicio_s` escolhe o trecho. Saída 2 é internet: siga com desenho.
 - **Imagem nova**, só se a pessoa tem gerador ligado (ex.: Higgsfield), depois de mostrar o custo e receber o sim. Olhe em recorte ampliado antes de usar: mão, texto inventado, objeto torto.
 - Com `img/` ou `real/`, a entrega é a pasta: `S aula <pasta>` (com `aula.json` dentro).

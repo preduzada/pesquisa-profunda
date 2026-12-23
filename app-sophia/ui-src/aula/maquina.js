@@ -190,6 +190,7 @@ function aplicarComando(s, cmd) {
  *  iniciar {aulaId, pos?, mapa}   mapa = [nº de falas por cena]
  *  fala_inicio {cena, fala} | fala_fim {cena, fala, parada} | aula_fim
  *  reiniciar                      volta ao começo da aula, de qualquer estado (menos com a pergunta de cancelar aberta)
+ *  entendi                        botão da checagem: volta para a aula na hora
  *  pausa | continuar | mao | escrever | cancelar | cancelar_escolha {escolha:'guardar'|'apagar'|'voltar'}
  *  frase_fim {frase}              fim da frase pré-gravada ('pode_falar' | 'retomando' | 'checando')
  *  timer {nome}
@@ -290,6 +291,9 @@ export function transicao(s, ev) {
         ...cancelarTimers('mao', 'respiro', 'vigia', 'leitura', 'pose'), ef('avatar', { pose: 'explicando', expressao: 'neutra' })],
     };
   }
+  // botão "Entendi": a resposta já é certa, volta na hora (sem perguntar ao modelo nem gravar voz)
+  if (t === 'entendi') return s.nome === E.CHECANDO ? retomar(s, null) : { estado: s, efeitos: [] };
+
   if (t === 'continuar') {
     if (s.nome === E.PAUSADO) {
       if (CONVERSA.has(s.anterior)) {

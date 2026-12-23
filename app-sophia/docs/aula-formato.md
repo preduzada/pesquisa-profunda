@@ -14,15 +14,15 @@ Exemplo completo e válido: `aulas/exemplo-cache.json`. Copie a estrutura dele. 
 ## Passos para escrever uma aula
 
 1. **Objetivo.** Uma frase que começa com "Ao final você..." e diz o que o aluno consegue fazer. Um conceito por aula.
-2. **Molde** (didática). Duração alvo de 60 a 360 s:
+2. **Molde** (didática). Duração alvo de 60 a 240 s:
    - `titulo`: gancho de 5 a 10 s (situação que o aluno reconhece) + objetivo falado e escrito.
    - Bloco 1 (45 a 75 s): uma ideia, em 1 a 3 cenas (`metafora`, `diagrama`, `numero`...). A analogia vem antes do termo.
    - `palavra`: define 1 a 3 termos logo depois da analogia que os explica. Se vier antes dela (pré-treino), só nomeia os termos, sem definir.
    - `pergunta` 1: recuperação ou previsão sobre o bloco 1.
    - Exemplo resolvido (`passos` ou `codigo`): correto, mas para antes do último passo e pergunta ("e na segunda visita?"); a fala seguinte mostra o passo.
-   - Bloco 2 só em aula de 4 min ou mais; `pergunta` 2 mistura os blocos.
+   - Bloco 2 só em aula de 3 min ou mais; `pergunta` 2 mistura os blocos.
    - `recap`: 1 a 4 cartões + pedido "diga numa frase o que é X" + gabarito curto + revisão amanhã e em 1 semana.
-   - Teto: 1 pergunta a cada 60 a 90 s; 0 a 1 em aula de 1 a 2 min; 2 a 3 em aula de 5 min.
+   - Teto: 1 pergunta a cada 60 a 90 s; 0 a 1 em aula de 1 a 2 min; 2 em aula de 3 a 4 min.
 3. **Roteiro** na voz da persona (`sophia/cerebro/persona.md`), com a skill `explicar-simples`: analogia do dia a dia primeiro, termo certo depois, frase de até 20 palavras (a maioria até 15), segunda pessoa.
 4. **Sincronia.** Cada elemento entra na palavra que o nomeia: ponha `{mostra:<id>}` logo antes dessa palavra.
 4b. **Analogia fixa e desenho coerente** (para quem tem TDAH a imagem fica mais que a fala):
@@ -30,12 +30,12 @@ Exemplo completo e válido: `aulas/exemplo-cache.json`. Copie a estrutura dele. 
    - O desenho de um termo (`palavra`, cartão do `recap`) mostra o que o `feedback_certo` das perguntas ensina. Se a pergunta cobra "não achou no cache, vai na RAM", a FALTA é desenhada com a geladeira (RAM), nunca com o mercado (SSD), que é uma opção errada.
    - O validador (`lib/aula-formato.js`, `coerenciaDaAnalogia`) acusa os dois casos como aviso na entrega; corrija antes de mandar.
 4c. **Ritmo e texto na tela** (retenção; ler uma coisa e ouvir outra ao mesmo tempo atrapalha). O validador (`ritmoDaAula` em `lib/aula-formato.js`) acusa cada regra como aviso:
-   - **A tela mostra, a voz explica.** O texto escrito só rotula, com palavras que ela FALA naquela cena. Nada de frase escrita diferente da fala. Limites por item: rótulo, termo e nó 2 palavras; kicker, seta, cartão 3; passo, item e rótulo do número 4; texto do versus 5; `definicao` 8. No máximo 14 palavras escritas por cena (a pergunta não conta). Base: princípios de redundância, coerência e sinalização de Mayer (a imagem com narração ensina mais que imagem, narração e texto juntos).
+   - **A tela mostra, a voz explica.** O texto escrito só rotula, com palavras que ela FALA naquela cena. Nada de frase escrita diferente da fala. Limites por item: rótulo, termo e nó 2 palavras; kicker, seta, cartão e `titulo` da abertura 3; `titulo` das outras cenas, passo, item e rótulo do número 4; texto do versus 5; `objetivo` 7; `definicao` 8. No máximo 14 palavras escritas por cena (a pergunta não conta). Base: princípios de redundância, coerência e sinalização de Mayer (a imagem com narração ensina mais que imagem, narração e texto juntos).
    - **A S✰phia conduz.** Ela abre e fecha a aula olhando para o aluno (`{olha:aluno}`), e em toda cena aponta, reage ou faz um gesto (`{aponta}`, `{surpresa}`, `{gesto:...}`). Um `{gesto:...}` ou `{sai}` pelo menos uma vez por minuto.
-   - **Desenho no lugar de palavra.** Se dá para desenhar, desenhe (`desenho`, `icone`, `opcoes_desenho`, `cilindros`). O texto que sobra é o nome da coisa.
+   - **Desenho no lugar de palavra.** Se dá para desenhar, desenhe (`desenho`, `icone`, `opcoes_desenho`, `pilhas`). O texto que sobra é o nome da coisa.
    - **Algo novo na tela a cada 4 a 7 s.** No máximo 18 palavras faladas (cerca de 7 s) sem um `{mostra}`, gesto, pose (`{aponta}`, `{mao}`, `{explica}`), `{estrelinhas}` ou `{chamada}`. A troca de cena conta. Expressão sozinha não conta: é sutil demais.
    - **Gancho nos primeiros 6 s.** A 1ª fala (sem contar a saudação "Oi!") traz uma pergunta ou surpresa que a aula só responde no fim (laço aberto). O recap fecha o laço ("Lembra do site que abria mais rápido?").
-   - **Re-gancho (`{chamada}`) a cada 45 a 75 s.** Uma pergunta também conta. A primeira vai perto dos 30 s, onde os vídeos perdem mais gente. Junte a tag com uma frase de chamada curta que promete o próximo pedaço ("Agora vem o truque do site.", "Olha o tamanho da diferença.") e `{olha:aluno}`. No palco, `{chamada}` dá um zoom rápido de 7%, um aro amarelo e um "!" (0,8 s); com movimento reduzido, só o aro. O avatar olha para o aluno.
+   - **Re-gancho (`{chamada}`) a cada 45 a 75 s.** Uma pergunta também conta. A primeira vai perto dos 30 s, onde os vídeos perdem mais gente. Junte a tag com uma frase de chamada curta que promete o próximo pedaço ("Agora vem o truque do site.", "Olha o tamanho da diferença.") e `{olha:aluno}`. No palco, `{chamada}` dá um zoom de 8%, um choque de 2 quadros e linhas de foco (0,6 s); com movimento reduzido, só as bordas escurecem. O avatar olha para o aluno.
    - **No máximo 1 `{chamada}` por cena e 30 s entre duas.** Chamada demais vira ruído e o cérebro se acostuma.
    - **Chamada por distração (automática, `ui-src/aula/sessao.js`).** Se a janela perde o foco com a aula andando, aos 20 s toca o som de aviso (funciona sem olhar a tela). Aos 60 s a aula pausa; ao voltar, o marcador "Paramos aqui" mostra o ponto e a barra mostra Continuar. Ouvir sem olhar por até 1 min continua valendo.
    - **Laço novo depois do pagamento.** Quando a aula responde o gancho, abra outro laço curto para o trecho seguinte ("E já já vem um hábito que deixa o PC mais lento...").
@@ -59,7 +59,7 @@ Exemplo completo e válido: `aulas/exemplo-cache.json`. Copie a estrutura dele. 
 | `id` | string | kebab-case, só `a-z 0-9 -`; vira a pasta `~/.claude/sophia/aulas/<id>/` |
 | `titulo` | string | curto; aparece na barra "<titulo>.bmp - Paint" |
 | `objetivo` | string | uma frase "Ao final você..." |
-| `duracao_alvo_s` | número | 60 a 360 |
+| `duracao_alvo_s` | número | 60 a 240 |
 | `cenas` | lista | em ordem; `id` único por cena |
 
 ## Cena
@@ -76,6 +76,7 @@ Exemplo completo e válido: `aulas/exemplo-cache.json`. Copie a estrutura dele. 
 **Biblioteca pronta** (`sophia.py presets <assunto>` acha pelo tema; o validador avisa nome errado):
 - `transicao: "tinta"` (campo da cena): uma pincelada cobre a tela no corte. Só em troca de bloco, 1 ou 2 por aula. Depois de `pergunta` ela é ignorada. Sem o campo, as cenas trocam num corte diagonal de quadro de mangá.
 - `moldura` (em qualquer item com `desenho`, `icone` ou `imagem`): `monitor`, `moldura-celular`, `janela-antiga`, `polaroid`, `prancheta`, `post-it`, `cartao`, `pergaminho`, `balao-fala`, `placa-madeira`, `etiqueta`, `quadro-negro`. Uma por cena.
+- Sons do palco (seguem o botão de sons): batida no `{impacto}` e brilho no acerto da `pergunta`. Som de vídeo real fica mudo.
 - Efeitos na fala: `{impacto}` e `{fita}` (choque de 2 quadros e linhas, no número ou na palavra que vira o jogo), `{confete}` (papel picado; o acerto na `pergunta` já solta sozinho). No máximo 1 por cena e 3 por aula.
 
 **Foto ou vídeo real** (`props.real`, em qualquer cena menos `pergunta`): entra na palavra, fica de 2 a 4 s e sai, como num documentário.
@@ -83,14 +84,14 @@ Exemplo completo e válido: `aulas/exemplo-cache.json`. Copie a estrutura dele. 
 "real": [{"id": "mata", "arquivo": "real/mata.jpg", "credito": "Fulana / Wikimedia Commons, CC BY 4.0", "etiqueta": "Uma mata inteira", "dur_s": 3, "foco": {"x": 0.6, "y": 0.5}}]
 ```
 - Entra em `{mostra:mata}`, colado na palavra que nomeia o que aparece. Começa em duas cores, a cor abre a partir do `foco` (o assunto da foto, de 0 a 1) e a `etiqueta` (até 4 palavras faladas) é batida na tela. `jeito: "cheia"` ocupa a tela toda. Em vídeo, `inicio_s` escolhe o segundo em que o trecho começa (o som do vídeo fica mudo).
-- Use quando ver a coisa de verdade prova ou surpreende: tamanho, lugar, época, estrago, máquina, bicho. Ideia abstrata continua desenhada. De 1 a 4 por aula, nunca duas seguidas.
+- Use quando ver a coisa de verdade prova ou surpreende: tamanho, lugar, época, estrago, máquina, bicho. Ideia abstrata continua desenhada. De 1 a 4 por aula, no máximo 3 por cena, nunca duas seguidas.
 - Deixe fala depois da palavra para os segundos caberem: a cena que acaba leva a foto junto.
 - Baixe com `midia.py` (veja a skill): ele só aceita licença livre e devolve `arquivo` e `credito` prontos. Olhe a prévia antes de escolher.
 
 **Direção de arte** (o palco já faz a parte dele; estas são as suas):
 1. Cada desenho é a coisa que a fala nomeia naquele instante. Se tirar a voz e o desenho não disser nada, troque o desenho.
 2. Todo item leva `icone` (ou `desenho`). Antes da palavra ele aparece em silhueta e cria a pergunta; na palavra, abre em cor. Por isso `{mostra}` vem colado na palavra certa.
-3. Repita o objeto quando a ideia é quantidade: `vezes: 3` em qualquer item.
+3. Repita o objeto quando a ideia é quantidade: `vezes: 3` em qualquer item. Mude o tamanho quando a ideia é crescer: `escala` de 0.5 a 1.3 em `lista` e `passos` (semente 0.6, árvore 1.2).
 4. Um objeto, um papel: a árvore que foi "juro" não vira "banco" na cena seguinte.
 5. Um movimento forte por vez: chamada, impacto, tinta e foto real não caem na mesma frase.
 
@@ -125,7 +126,7 @@ Tudo entra 3 quadros antes da palavra (30 fps). `ordem: [ids]` nas props muda a 
 
 ## Tipos de cena e props
 
-Rótulos curtos: até 5 palavras, sem repetir o que ela fala. `icone` é um dos 142 desenhos de `sophia/presets/icones` (`sophia.py presets <palavra>`); `desenho` faz o mesmo e ainda aceita nomes antigos (`cpu`, `ram`, `check`, `boneco-feliz`...). `imagem` é caminho relativo à pasta da aula (`img/x.png`); use só quando nenhum desenho serve.
+Rótulos curtos, com palavras que ela fala (limites na regra 4c). `icone` é um dos 145 desenhos de `sophia/presets/icones` (`sophia.py presets <palavra>`); `desenho` faz o mesmo e ainda aceita nomes antigos (`cpu`, `ram`, `check`, `boneco-feliz`...). `imagem` é caminho relativo à pasta da aula (`img/x.png`); use só quando nenhum desenho serve.
 
 | Tipo | Quando | Props | Ids de elemento (gatilho padrão) |
 |---|---|---|---|
@@ -192,9 +193,9 @@ Como cada marca aparece (`ui-src/aula/marcas-tela.js` + `ui-src/palco/anotacoes.
 ## Conversa por texto: tempo da 1ª resposta
 
 Medido em 12 perguntas: o `gemini-3.8-flash` não respondeu nenhuma vez em 20 s (prazo ou 503); o `gemini-3.5-flash-lite` respondeu todas em 1,1 a 5,5 s; a voz da resposta leva mais 8 a 15 s. A 1ª resposta escrita chegava com 25 a 45 s. Agora (`lib/conversa.js`):
-- **Corrida:** o 1º modelo da ordem sai na hora; sem resposta em 3,5 s (ou se ele falhar), o 2º sai junto. Vale a primeira resposta boa; a outra é cancelada. Prazo de 12 s por chamada.
+- **Corrida:** o 1º modelo da ordem sai na hora; sem resposta em 2,5 s (ou se ele falhar), o 2º sai junto. Vale a primeira resposta boa; a outra é cancelada. Prazo de 12 s por chamada.
 - **Saúde:** modelo que falhou (prazo, 5xx, 429, 404) ou perdeu a corrida vai para o fim da ordem por 10 min.
-- **Texto antes da voz:** com a resposta validada, o main manda `conversa:previa` {pedido, fala} e a tela já mostra o balão; a voz (mesmo motor e mesmo timbre de antes) chega depois na resposta completa do `conversa.texto`. Prévia de pedido velho é ignorada.
+- **Texto antes da voz:** com a resposta validada, o main manda `conversa:previa` {pedido, fala} e a tela já mostra o balão. A voz vem em pedaços (`conversa:voz`, `conversa:voz_fim`) e começa a tocar no primeiro.
 
 **Convenção para quem escreve cena:** todo elemento que dá para mirar leva o atributo `data-alvo="<id>"` com o id exato da tabela. A caixa desse nó (`getBoundingClientRect`) é o que a marca cerca: deixe-a justa no desenho e no rótulo do elemento, sem margem grande. Um id por cena (a cena pré-montada da próxima pode repetir ids: a camada só usa o nó visível). Elemento que ainda não entrou fica com opacidade 0, e a marca espera. Ids só com letras, números, `.`, `_` e `-`. A lista é a de `alvosDaCena` em `lib/aula-formato.js`; o teste `alvos das marcas = elementos que o palco põe na tela` em `lib/teste/lib.test.js` confere que os ids batem com `ui-src/palco/elementos.js`.
 

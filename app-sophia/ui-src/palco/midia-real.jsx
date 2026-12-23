@@ -1,12 +1,13 @@
 // Foto ou vídeo real no meio da aula, do jeito documental: entra em corte seco já em movimento, começa em duotone
 // (tinta + papel), a cor acende, a etiqueta é batida letra a letra e a mídia sai. Fica 2 a 4 s e nunca substitui o desenho.
 // props.real: [{id, arquivo: 'real/x.jpg', credito, etiqueta?, dur_s?, inicio_s? (vídeo), jeito?: 'foto'|'cheia', foco?: {x, y}}]; entra em {mostra:<id>}.
+import { useEffect, useRef, useState } from 'react';
 import { Html5Video, Img, Sequence, interpolate, useCurrentFrame } from 'remotion';
 import { ALTURA, COR, DISPLAY, FONTE, FPS, LARGURA } from './tokens.js';
 import { Alvo, clamp, curva, lista, urlDaAula, useCena, useDurCena } from './comum.jsx';
 import { LinhasAcao, Tira } from './manga.jsx';
 
-export const durReal = (r) => Math.round(Math.max(1.8, Math.min(5, Number(r?.dur_s) || 3)) * FPS);
+export const durReal = (r) => Math.round(Math.max(1.8, Math.min(4.5, Number(r?.dur_s) || 3)) * FPS);
 const VIDEO = /\.(mp4|webm)$/i;
 
 export function MidiaReal() {
@@ -15,16 +16,24 @@ export function MidiaReal() {
   return lista(cena?.props?.real).slice(0, 3).map((r, i) => {
     const q = entradas?.[String(r?.id || `real-${i}`)];
     if (!r?.arquivo || !Number.isFinite(q)) return null;
-    return <Sequence key={i} from={q} durationInFrames={Math.max(1, Math.min(durReal(r), dur - q))} premountFor={FPS} layout="none"><Uma r={r} id={String(r.id || `real-${i}`)} n={i} total={Math.min(durReal(r), dur - q)} /></Sequence>;
+    return <Sequence key={i} from={q} durationInFrames={Math.max(1, Math.min(durReal(r), dur - q))} premountFor={(VIDEO.test(r.arquivo) ? 8 : 2) * FPS} layout="none"><Uma r={r} id={String(r.id || `real-${i}`)} n={i} total={Math.min(durReal(r), dur - q)} cola={durReal(r) >= dur - q - 12} /></Sequence>;
   });
 }
 
-function Uma({ r, id, n, total }) {
+// cola: a mídia vai até o fim da cena, então sai no corte (sem a cena anterior piscar de volta por trás)
+function Uma({ r, id, n, total, cola }) {
   const frame = useCurrentFrame();
   const { base, reduz } = useCena();
   const url = urlDaAula(base, r.arquivo), cheia = r.jeito === 'cheia', lado = n % 2 ? -1 : 1;
   const e = reduz ? 1 : interpolate(frame, [0, 7], [0, 1], { ...clamp, easing: curva('assenta') });
-  const s = reduz ? 0 : interpolate(frame, [total - 6, total], [0, 1], { ...clamp, easing: curva('sair') });
+  const s = reduz || cola ? 0 : interpolate(frame, [total - 6, total], [0, 1], { ...clamp, easing: curva('sair') });
+  // vídeo que ainda não tem quadro pronto não aparece: melhor o desenho da cena do que um retângulo vazio
+  const caixa = useRef(null), [pronto, setPronto] = useState(!VIDEO.test(r.arquivo));
+  useEffect(() => {
+    if (pronto) return undefined;
+    const t = setInterval(() => { const v = caixa.current?.querySelector('video'); if (v && v.readyState >= 2 && !v.seeking) setPronto(true); }, 30);
+    return () => clearInterval(t);
+  }, [pronto]);
   const vai = frame / Math.max(1, total);
   // cor: duotone até ~0,8 s; a cor abre num círculo a partir do foco
   const cor = reduz ? 1 : interpolate(frame, [20, 32], [0, 1], { ...clamp, easing: curva('pan') });
@@ -38,7 +47,7 @@ function Uma({ r, id, n, total }) {
   const tr = cheia ? `scale(${(1.12 - 0.12 * e).toFixed(3)})`
     : `translate(${(lado * s * 900).toFixed(0)}px, ${(-10 * vai).toFixed(1)}px) rotate(${(lado * (-2.2 + (1 - e) * 7 + vai * 0.8)).toFixed(2)}deg) scale(${(1.28 - 0.28 * e).toFixed(3)})`;
   return (
-    <div style={{ position: 'absolute', inset: 0, opacity: reduz ? Math.min(1, frame / 3) : cheia ? 1 - s : 1 }}>
+    <div ref={caixa} style={{ position: 'absolute', inset: 0, opacity: !pronto ? 0 : reduz ? Math.min(1, frame / 3) : cheia ? 1 - s : 1 }}>
       <div style={{ position: 'absolute', inset: 0, background: COR.tinta, opacity: 0.78 * (1 - s) }} />
       {!cheia && <LinhasAcao x={LARGURA / 2} y={ALTURA / 2 - 20} raio={520} n={26} achata={0.62} p={reduz ? 0 : Math.min(1, (frame + 0.5) / 9)} />}
       <Alvo id={id} style={{ position: 'absolute', left: (LARGURA - W) / 2, top: cheia ? -20 : 74, width: W, height: H, transform: tr }}>

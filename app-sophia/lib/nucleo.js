@@ -102,7 +102,8 @@ function criarNucleo({ dirApp, enviar, VOZ = process.env.VOZ_DIR || VOZ_PADRAO }
     'aula:apagar': (id) => aulas.apagar(String(id || '')),
     'conversa:texto': (o) => {
       const pedido = Number.isInteger(o?.pedido) ? o.pedido : null;
-      return conversa.texto(o || {}, { onTexto: (r) => enviar('conversa:previa', { pedido, fala: String(r.fala || '').slice(0, 2000) }) });
+      return conversa.texto(o || {}, { onTexto: (r) => enviar('conversa:previa', { pedido, fala: String(r.fala || '').slice(0, 2000) }),
+        aoVoz: pedido == null ? undefined : (v) => (v.pcm ? enviar('conversa:voz', { pedido, pcm: v.pcm }) : enviar('conversa:voz_fim', { pedido })) });
     },
     'live:abrir': (o) => (chaveOuNada() ? live.abrir(o || {}) : { ok: false, erro: 'sem chave do Gemini' }),
     'live:falaInicio': () => live.falaInicio(), 'live:falaFim': () => live.falaFim(),

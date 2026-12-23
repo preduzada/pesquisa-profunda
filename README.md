@@ -7,7 +7,7 @@ Duas coisas para o Claude Code, em português do Brasil:
 - **`/estudo`**: você pede uma pesquisa e recebe a resposta conferida, com as fontes. Vários ajudantes procuram ao mesmo tempo, e outro confere tudo sem ver o trabalho deles.
 - **`/aula`**: a S✰phia, uma professora animada que mora no seu PC, ensina qualquer assunto com voz e desenho. Você levanta a mão, pergunta (falando ou digitando) e ela responde na hora.
 
-[Veja o vídeo de 35 segundos](propaganda/sophia.mp4), feito pela própria ferramenta. Ele usa a voz do Gemini, que é grátis; sem ela, a voz fica mais simples que a do vídeo.
+[Veja o vídeo de 50 segundos](propaganda/sophia.mp4), feito pela própria ferramenta. Ele usa a voz do Gemini, que é grátis; sem ela, a voz fica mais simples que a do vídeo.
 
 ## Instalar (Windows)
 
@@ -24,7 +24,7 @@ Leva de 2 a 5 minutos. Não precisa de administrador nem de conta nova. Usa uns 
 | Gemini | grátis | a S✰phia fala com emoção e ouve sua pergunta no microfone | voz mais neutra; pergunta digitada |
 | Brave Search | cota grátis, pode pedir cartão | mais um buscador, menos chance de perder uma fonte | a pesquisa usa o Exa e a busca do Claude |
 | Jev | pago por uso | poupa a cota do Claude em pesquisa grande | mesma resposta, gastando mais cota |
-| Higgsfield | pago | imagem e vídeo novos para uma aula | biblioteca pronta: 29 cenários vivos, 142 ícones, 12 molduras, e fotos reais de licença livre |
+| Higgsfield | pago | imagem e vídeo novos para uma aula | biblioteca pronta: 29 cenários vivos, 145 ícones, 12 molduras, e fotos reais de licença livre |
 
 ## PC de empresa
 
@@ -33,6 +33,7 @@ O instalador fica todo na sua pasta, foi feito para usar o proxy e os certificad
 ## Privacidade
 
 - Chaves entram numa página local do seu PC, nunca no chat, e ficam em `~/.claude/estudo-chaves.json`, que só o seu usuário lê.
+- Quando a aula usa foto ou vídeo real, as palavras da busca vão para a Wikimedia Commons e a NASA.
 - O texto das aulas vai para o serviço de voz: Google (com Gemini) ou Microsoft (sem). Sua pergunta vai para o Gemini ou para o seu Claude. No nível grátis, o Google pode usar o conteúdo para melhorar os produtos: não fale dado sensível.
 - Se você ligar o Jev, trechos do pedido e das páginas vão para a TypeSafe, nos EUA.
 - As buscas vão para os buscadores ligados (Exa, Brave, arquivo público do Reddit, YouTube, X). Redes sociais: só leitura.
@@ -46,4 +47,4 @@ Peça ao Claude: "atualiza o /estudo", "conserta o /estudo", "liga outra conta n
 
 ## Licença
 
-Código: MIT. As artes foram feitas com IA (Higgsfield) e podem ser usadas com este projeto. O motor de vídeo é o [Remotion](https://www.remotion.dev/docs/license), grátis para pessoas e empresas de até 3 funcionários; empresa maior precisa da licença dele. Outros créditos em [CREDITOS.md](CREDITOS.md).
+Código: MIT. Foto da primeira aula e vídeo de apresentação: CC BY-SA 4.0. Artes feitas com IA (Higgsfield): pode usar, alterar e redistribuir, menos para treinar IA (regra da Higgsfield). O motor de vídeo é o [Remotion](https://www.remotion.dev/docs/license), grátis para pessoas e empresas de até 3 funcionários; empresa maior precisa da licença dele. Outros créditos em [CREDITOS.md](CREDITOS.md).

@@ -133,7 +133,8 @@ export function Pincelada() {
 }
 
 // Papel picado que cai girando. t em quadros; sozinho = com relógio próprio (palco pausado na pergunta).
-export function PapelPicado({ sozinho = false }) {
+// beiras: o papel fica nas laterais, sem passar por cima do texto do meio.
+export function PapelPicado({ sozinho = false, beiras = false }) {
   const f = useCurrentFrame();
   const [r, setR] = useState(0);
   useEffect(() => {
@@ -148,7 +149,7 @@ export function PapelPicado({ sozinho = false }) {
   return (
     <svg style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none' }} width={LARGURA} height={ALTURA}>
       {Array.from({ length: 64 }, (_, i) => {
-        const lado = i % 2 ? 1 : -1, vx = lado * -(6 + 15 * acaso(i)), vy = -(19 + 13 * acaso(i + 90)), x0 = lado > 0 ? LARGURA + 20 : -20;
+        const lado = i % 2 ? 1 : -1, vx = lado * -(6 + 15 * acaso(i)) * (beiras ? 0.3 : 1), vy = -(19 + 13 * acaso(i + 90)), x0 = lado > 0 ? LARGURA + 20 : -20;
         const x = x0 + vx * t * (1 - t / 260), y = ALTURA * 0.86 + vy * t + 0.42 * t * t, vira = Math.cos(t * (0.16 + 0.2 * acaso(i + 7)) + i), w = 13 + 15 * acaso(i + 20);
         if (y > ALTURA + 40) return null;
         return <polygon key={i} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(t * (4 + 9 * acaso(i + 50)) * lado).toFixed(0)}) scale(1 ${vira.toFixed(2)})`}

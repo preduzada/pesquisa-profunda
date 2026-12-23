@@ -221,6 +221,8 @@ export function CenaLista({ p }) {
 
 function Item({ id, item, n, cx, y, larg, tam, ativo, apagado, numero = false }) {
   const e = useEntrada(id, { mola: 'assenta', dur: 7, atraso: 1 });
+  // escala: o tamanho também conta a história (semente 0.6, árvore 1.2). O chão fica na mesma linha.
+  const cheio = tam, esc = Math.max(0.5, Math.min(1.3, Number(item.escala) || 1)); tam = Math.round(tam * esc); y += cheio - tam;
   return (
     <Alvo id={id} style={{ position: 'absolute', left: cx - larg / 2, top: y, width: larg, display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: ativo ? 2 : 1 }}>
       <Revela id={id} tamanho={tam} ativo={ativo} apagado={apagado} fase={n * 23}>

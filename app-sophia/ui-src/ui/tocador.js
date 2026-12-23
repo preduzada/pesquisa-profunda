@@ -16,7 +16,7 @@ export function criarTocador({ onFim, onPrimeiroSom, fimPorSilencioMs = 0 } = {}
     onFim?.(seq);
   }
   function vigiarSilencio() {
-    if (!fimPorSilencioMs) return;
+    if (!fimPorSilencioMs || P.comFim) return;
     clearTimeout(P.timerSil);
     // Live não avisa fim de turno no contrato: fim = fila vazia + nada novo por um tempo
     const falta = Math.max(0, P.proximo - P.ctx.currentTime) * 1000 + fimPorSilencioMs;
@@ -30,9 +30,10 @@ export function criarTocador({ onFim, onPrimeiroSom, fimPorSilencioMs = 0 } = {}
     get analyser() { return P.analyser; },
     tocando: () => !!P.modo,
 
-    iniciarStream({ taxa = 24000, seq = 0 } = {}) {
+    // comFim: quem manda o áudio avisa o fim (fimStream); uma pausa no meio não encerra
+    iniciarStream({ taxa = 24000, seq = 0, comFim = false } = {}) {
       limpar();
-      P.modo = 'stream'; P.seq = seq;
+      P.modo = 'stream'; P.seq = seq; P.comFim = comFim;
       P.ctx = new AudioContext({ sampleRate: taxa });
       P.ganho = P.ctx.createGain(); P.ganho.gain.value = P.volume;
       P.analyser = P.ctx.createAnalyser(); P.analyser.fftSize = 1024;

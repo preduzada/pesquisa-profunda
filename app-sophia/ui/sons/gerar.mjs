@@ -99,6 +99,12 @@ const feitos = [
   gravar('estrelinha', 0.5, (b) => {
     [88, 91, 95, 100].forEach((m, k) => nota(b, k * 0.055, Hz(m), 0.3, { decai: 16, vol: 0.22, parciais: [[1, 1], [2.92, 0.12]] }));
   }),
+  // batida seca e grave do {impacto}: um baque que cai de tom e um estalo de papel
+  gravar('impacto', 0.32, (b) => {
+    nota(b, 0, 150, 0.12, { decai: 15, glide: -0.55, vol: 0.5, ataque: 0.002, parciais: [[1, 1], [1.7, 0.35]] });
+    const n = Math.round(0.09 * TAXA); let lp = 0;
+    for (let i = 0; i < n; i++) { lp += 0.35 * (ruido() - lp); b[i] += 0.5 * Math.exp(-i / TAXA * 60) * lp; }
+  }),
   gravar('roupa', 0.45, (b) => {
     // "fuuu" de giro: ruído filtrado subindo + duas notas
     const n = Math.round(0.3 * TAXA); let lp = 0;

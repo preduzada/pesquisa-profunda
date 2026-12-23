@@ -7,7 +7,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { pathToFileURL } = require('url');
 const { validarAula, separarFala, limparId } = require('./aula-formato');
-const { wavDe, lerWav, silencios, duracaoMp3Edge } = require('./audio');
+const { wavDe, lerWav, silencios, duracaoMp3Edge, passouDoTexto, sobraDeFala, cortarPcm } = require('./audio');
 const { estimarCena, alinhar, tagsComTempo } = require('./tempos');
 
 const IMG_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.avif']);
@@ -241,7 +241,12 @@ function criarAulas(ctx, { tts, transcritor, estilo }) {
           pcm = lerWav(arqAudio).pcm; motor = meta.motor;
         } else {
           for (const ext of ['wav', 'mp3']) try { fs.unlinkSync(`${base}.${ext}`); } catch {}
-          const r = await gerarAudio(textoTts, leitura, base, motorFixo);
+          let r = await gerarAudio(textoTts, leitura, base, motorFixo);
+          // a voz do Live às vezes continua falando depois do texto: duração muito acima do esperado = lê de novo
+          for (let k = 1; k < 3 && r.motor === 'rapida' && r.pcm && passouDoTexto(silencios(r.pcm).duracao, leitura); k++) {
+            ctx.log({ ev: 'voz_passou_do_texto', id, cena: c.id, tentativa: k });
+            r = await gerarAudio(textoTts, leitura, base, 'rapida');
+          }
           motor = r.motor; parcial = !!r.parcial; pcm = r.pcm; ditas = r.palavras;
           if (pcm) fs.writeFileSync(`${base}.wav`, wavDe(pcm));
         }
@@ -256,6 +261,15 @@ function criarAulas(ctx, { tts, transcritor, estilo }) {
           try {
             const ws = await transcritor.palavras(wavDe(pcm), { vocab });
             tempos = alinhar(falasPalavras, ws, duracao);
+            const corte = tempos && motor === 'rapida' ? sobraDeFala(tempos, ws, duracao) : null;
+            if (corte) {
+              // o que ela disse fora do roteiro (antes ou depois) sai do áudio
+              pcm = cortarPcm(pcm, corte.de, corte.ate);
+              fs.writeFileSync(`${base}.wav`, wavDe(pcm));
+              analise = silencios(pcm); duracao = analise.duracao;
+              ctx.log({ ev: 'voz_sobra_cortada', id, cena: c.id, de: corte.de, ate: corte.ate });
+              tempos = alinhar(falasPalavras, ws.filter((w) => w.t0 >= corte.de - 0.01 && w.t1 <= corte.ate + 0.01).map((w) => ({ ...w, t0: w.t0 - corte.de, t1: w.t1 - corte.de })), duracao);
+            }
             if (tempos) fonte = 'transcricao'; else ctx.log({ ev: 'transcricao_nao_casou', id, cena: c.id, palavras: ws.length });
           } catch (e) { ctx.log({ ev: 'transcricao_falhou', id, cena: c.id, msg: ctx.sigilo(e.message).slice(0, 160) }); }
         }

@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urlencode, urljoin, urlsplit
 
 HOSTS = {"commons.wikimedia.org", "upload.wikimedia.org", "images-api.nasa.gov", "images-assets.nasa.gov"}
-AGENTE = "sophia-aulas/1.0"
+AGENTE = "sophia-aulas/1.0 (+https://github.com/preduzada/pesquisa-profunda)"
 MB = 1024 * 1024
 TETO_FOTO, TETO_VIDEO, LARGURA = 25 * MB, 40 * MB, 1920
 PRAZO = 100  # segundos do comando inteiro: cabe no limite de 2 min do terminal do Claude

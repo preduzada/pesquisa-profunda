@@ -52,7 +52,7 @@ class Falsa:
     """Internet de mentira: função(url) devolve bytes, dict, Resp ou exceção."""
     def __init__(self, f): self.f, self.urls = f, []
     def open(self, req, timeout=None):
-        assert req.get_header("User-agent") == "sophia-aulas/1.0"
+        assert req.get_header("User-agent") .startswith("sophia-aulas/1.0")
         self.urls.append(req.full_url); x = self.f(req.full_url)
         if isinstance(x, BaseException): raise x
         return x if isinstance(x, Resp) else Resp(req.full_url, x if isinstance(x, bytes) else json.dumps(x).encode())

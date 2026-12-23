@@ -62,7 +62,8 @@ function montarPalco(preparada, cenaIdx) {
     let pronto = false;
     const fim = () => { if (pronto || !ref.current) return; pronto = true; resolve({ ref: ref.current, desmontar: () => root.unmount() }); };
     root.render(<Palco ref={ref} preparada={preparada} cenaIdx={cenaIdx} reduzMovimento={reduzMovimento} onPronto={fim}
-      onResposta={({ certa }) => { if (certa) av('comemorar'); }} />);
+      onTag={(t) => { if (/^(impacto|fita)$/.test(typeof t === 'string' ? t : t?.tag)) som('impacto'); }}
+      onResposta={({ certa, pulou }) => { if (certa) { som('estrelinha'); av('comemorar'); } else if (!pulou) som('erro'); }} />);
     // reserva: se o Palco não avisar em 5 s, segue com a ref que tiver
     const espera = setInterval(() => { if (ref.current) { clearInterval(espera); setTimeout(fim, 5000); } }, 50);
   });

@@ -75,7 +75,7 @@ export function AulaComposicao({ tl, base, reduz, respostas, responder }) {
         const pre = !reduz && c.def?.transicao === 'tinta' ? 0 : quadrosDePonte(tl, c.idx, reduz);
         return [
           c.audio ? (
-            <Sequence key={`a-${c.id || c.idx}`} from={c.inicio} durationInFrames={c.dur} premountFor={FPS} name={`${c.idx + 1}. áudio`} layout="none">
+            <Sequence key={`a-${c.id || c.idx}`} from={c.inicio} durationInFrames={c.dur} premountFor={4 * FPS} name={`${c.idx + 1}. áudio`} layout="none">
               <Audio src={c.audio} pauseWhenBuffering />
             </Sequence>
           ) : null,
@@ -94,7 +94,7 @@ export function AulaComposicao({ tl, base, reduz, respostas, responder }) {
         ];
       })}
       {efeitosDaAula(tl, reduz).map((e) => (
-        <Sequence key={e.id} from={e.de} durationInFrames={e.dur} layout="none" name={e.tipo}>{e.tipo === 'tinta' ? <Pincelada /> : <PapelPicado />}</Sequence>
+        <Sequence key={e.id} from={e.de} durationInFrames={e.dur} layout="none" name={e.tipo}>{e.tipo === 'tinta' ? <Pincelada /> : <PapelPicado beiras />}</Sequence>
       ))}
       </Chamada>
     </AbsoluteFill>

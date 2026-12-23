@@ -9,7 +9,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Player } from '@remotion/player';
 import { ALTURA, CAIXA_DE_CORES, COR, FPS, LARGURA } from './tokens.js';
-import { frameDaPosicao, localizar, montarLinhaDoTempo, planoDaMao, quadroCompleto, tagsEntre } from './sincronia.js';
+import { frameDaPosicao, localizar, montarLinhaDoTempo, planoDaMao, quadroCompleto, quadroParado, tagsEntre } from './sincronia.js';
 import { Anotacoes, ChipRevendo, SinalMao, retanguloDoAlvo } from './anotacoes.jsx';
 import { AulaComposicao } from './composicao.jsx';
 import { Legenda, Status, tituloDaCena } from './legenda.jsx';
@@ -47,7 +47,7 @@ function reduzDoSistema() {
 
 // Mede a área de trabalho e devolve o maior 16:9 que cabe (descontando a legenda).
 function useTamanhoTela(ref) {
-  const [t, setT] = useState({ w: 640, h: 360 });
+  const [t, setT] = useState({ w: 640, h: 360, medido: false });
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
@@ -56,7 +56,7 @@ function useTamanhoTela(ref) {
       const W = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 8;
       const H = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - ALTURA_LEGENDA - 8;
       const w = Math.max(160, Math.floor(Math.min(W, (H * LARGURA) / ALTURA)));
-      setT((a) => (a.w === w ? a : { w, h: Math.round((w * ALTURA) / LARGURA) }));
+      setT((a) => (a.w === w && a.medido ? a : { w, h: Math.round((w * ALTURA) / LARGURA), medido: true }));
     };
     medir();
     const ro = new ResizeObserver(medir);
@@ -169,7 +169,9 @@ export const Palco = forwardRef(function Palco({
       if (mao.current && frame >= mao.current.plano.quadro) {
         const m = mao.current; mao.current = null;
         p.pause();
-        m.resolver({ ...localizar(tl, frame), frame, plano: m.plano });
+        const parado = quadroParado(tl, frame, m.plano.retomarQuadro);
+        if (parado !== frame) { ultimo = parado; p.seekTo(parado); }
+        m.resolver({ ...localizar(tl, frame), frame: parado, plano: m.plano });
       }
       const pos = localizar(tl, frame);
       const k = `${pos.cena}:${pos.fala}`;
@@ -226,7 +228,7 @@ export const Palco = forwardRef(function Palco({
       if (mao.current) { const velho = mao.current; mao.current = null; velho.resolver({ ...localizar(tl, f), frame: f, plano: velho.plano, substituida: true }); }
       // parada (pergunta do quiz, pausa): dá a palavra já e volta do mesmo quadro
       if (!p || !p.isPlaying()) { resolver({ ...localizar(tl, f), frame: f, plano: { ...plano, quadro: f, motivo: 'parada', esperaS: 0, retomarQuadro: f, repetir: false } }); return; }
-      if (plano.quadro <= f) { p.pause(); resolver({ ...localizar(tl, f), frame: f, plano }); return; }
+      if (plano.quadro <= f) { p.pause(); const parado = quadroParado(tl, f, plano.retomarQuadro); if (parado !== f) p.seekTo(parado); resolver({ ...localizar(tl, f), frame: parado, plano }); return; }
       mao.current = { plano, resolver };
     }),
     // segundo clique na mão: antecipa para o próximo fim de oração (nunca corta seco)
@@ -304,7 +306,7 @@ export const Palco = forwardRef(function Palco({
           ))}
         </div>}
         <div className="palco-area" ref={areaRef}>
-          <div className="palco-tela" style={{ width: tamanho.w, height: tamanho.h }}>
+          <div className="palco-tela" style={{ width: tamanho.w, height: tamanho.h, visibility: tamanho.medido ? undefined : 'hidden' }}>
             <div className="palco-recorte" style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
             <div className="palco-zoom" ref={zoomRef} style={{ position: 'absolute', inset: 0,
               // zoom das marcas: translate + scale com origem 0 0 (zoomPara já cuida de o alvo caber e de não sobrar borda vazia)
@@ -340,7 +342,7 @@ export const Palco = forwardRef(function Palco({
           </div>
           {/* o aviso da mão fica na faixa da legenda: nunca no terço de cima, que é da manchete */}
           <div className="palco-faixa" style={{ width: tamanho.w }}>
-            <Legenda playerRef={playerRef} tl={tl} largura={tamanho.w} />
+            <Legenda playerRef={playerRef} tl={tl} largura={tamanho.w} respostas={respostas} />
             {sinal && <SinalMao texto={sinal.texto} onCancelar={() => avisar('cancelar_mao')} />}
           </div>
         </div>

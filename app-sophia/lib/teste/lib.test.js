@@ -501,6 +501,16 @@ test('conversa por texto: corrida entre modelos (principal travado não segura a
     assert.ok(r.audio, 'com voz');
     assert.deepEqual(chamadas, ['gemini-3.8-flash', 'gemini-3.5-flash-lite']);
     assert.ok(ctx.logs.some((l) => l.ev === 'flash_perdeu_corrida' && l.modelo === 'gemini-3.8-flash'));
+    // com aoVoz a resposta sai no 1º pedaço de voz, sem esperar a fala inteira; o que passa do teto é cortado
+    const pedacos = []; let fimVoz = 0; const t1 = Date.now(), longa = tts.live;
+    tts.live = async (_t, cb) => { cb(Buffer.alloc(4800)); await espera(120); for (let i = 0; i < 60; i++) cb(Buffer.alloc(48000)); };
+    const r2 = await conv.texto({ aulaId: 'cache-1', posicao: { cena: 0, fala: 0 }, pergunta: 'e a RAM?' }, { aoVoz: (v) => (v.fim ? fimVoz++ : pedacos.push(v.pcm.length)) });
+    assert.equal(r2.audio, 'fluxo'); assert.ok(Date.now() - t1 < 110, `saiu em ${Date.now() - t1} ms`); assert.equal(pedacos.length, 1);
+    await espera(180); assert.equal(fimVoz, 1); assert.ok(pedacos.length > 2 && pedacos.length < 12, String(pedacos.length));
+    // motor mudo: cai no arquivo
+    tts.live = async (_t, cb) => { if (++tts.n === 1) throw new Error('caiu'); cb(Buffer.alloc(4800)); }; tts.n = 0;
+    const r3 = await conv.texto({ aulaId: 'cache-1', posicao: { cena: 0, fala: 0 }, pergunta: 'e a RAM?' }, { aoVoz: () => {} });
+    assert.match(r3.audio, /^file:/); tts.live = longa;
     // próxima pergunta: o lento vai para o fim da fila (a reserva sai primeiro e responde sozinha)
     chamadas.length = 0;
     await conv.texto({ aulaId: 'cache-1', posicao: { cena: 0, fala: 0 }, pergunta: 'e o disco?' }, { semVoz: true });
@@ -542,8 +552,8 @@ test('coerência da analogia: desenho do termo x pergunta e objeto que troca de 
   // como estava antes da correção: FALTA desenhada como mercado (= SSD, opção errada da q2) e "o mercado agora é a internet"
   const velha = JSON.parse(JSON.stringify(a));
   const cena = (id) => velha.cenas.find((c) => c.id === id);
-  cena('c5').props.palavras.find((w) => w.id === 'falta').desenho = 'mercado';
-  cena('c8').props.cartoes.find((k) => k.id === 'r3').desenho = 'mercado';
+  cena('c5').props.palavras.find((w) => w.id === 'falta').icone = 'mercado';
+  cena('c8').props.cartoes.find((k) => k.id === 'r3').icone = 'mercado';
   cena('c6').falas[0].texto = '{explica} No navegador vale a mesma regra. O mercado agora é a internet, lá longe.';
   const av = validarAula(velha).avisos.filter((x) => !/escreve o que ela não fala|palavras na tela|palavras escritas|sem nada novo|sem gancho|sem \{chamada\}/.test(x));
   assert.ok(av.some((x) => /^c5: o desenho de "falta" \(mercado\) é o da opção errada "No SSD" da q2/.test(x)), av.join('\n'));
@@ -561,6 +571,32 @@ test('tts: o estilo vai em speech_metadata como descrição, nunca grudado no te
   assert.ok(fimDe({ event_type: 'interaction.complete' }) && !fimDe({ event_type: 'step.delta' }));
   const fonte = require('fs').readFileSync(require('path').join(__dirname, '..', 'tts.js'), 'utf8');
   assert.ok(!/\$\{estilo \|\| cfg\.estilo_voz\}:\\n\$\{texto\}/.test(fonte), 'estilo voltou a ser grudado no texto');
+});
+
+test('desenho: nome errado avisa em desenho e opcoes_desenho; analogia confere icone igual a desenho', () => {
+  const { validarAula } = require('../aula-formato.js');
+  const aula = (campo, d) => validarAula({ formato: 'sophia-aula/1', id: 'n', titulo: 'N', objetivo: 'x', cenas: [
+    { id: 'm', tipo: 'metafora', fundo: 'cozinha', props: { pares: [{ id: 'a', coisa: { rotulo: 'Mercado', [campo]: 'barraca' }, conceito: { rotulo: 'SSD', [campo]: 'disco' } }] }, falas: [{ texto: 'O mercado é longe.' }] },
+    { id: 'p', tipo: 'palavra', fundo: 'cozinha', props: { palavras: [{ texto: 'Falta', [campo]: 'barraca' }] }, falas: [{ texto: 'Isso é a falta.' }] },
+    { id: 'q', tipo: 'pergunta', fundo: 'cozinha', props: { pergunta: 'Na falta, vai aonde?', opcoes: ['SSD', 'RAM'], certa: 1, opcoes_desenho: d }, falas: [{ texto: 'E na falta?' }] }] }).avisos.join('\n');
+  for (const c of ['desenho', 'icone']) assert.match(aula(c, [{ icone: 'disco' }, { icone: 'memoria-ram' }]), /opção errada "SSD"/);
+  assert.match(aula('icone', ['ssd', 'zzz']), /zzz/);
+  assert.doesNotMatch(aula('icone', ['ssd', 'ram']), /"ram"/);
+});
+
+test('voz reserva: fala fora do roteiro é achada e cortada', () => {
+  const { passouDoTexto, sobraDeFala, cortarPcm } = require('../audio.js');
+  const { alinhar } = require('../tempos.js');
+  assert.ok(passouDoTexto(18.96, 'Oi, eu sou a Sophia! Leu três vezes e não entrou? Deixa que eu te mostro.'));
+  assert.ok(!passouDoTexto(5.9, 'Oi, eu sou a Sophia! Leu três vezes e não entrou? Deixa que eu te mostro.'));
+  const ws = 'claro vou ler juro rende juro todo mês entendeu quer que eu continue'.split(' ').map((w, i) => ({ w, t0: i * 0.4, t1: i * 0.4 + 0.35 }));
+  const t = alinhar([['Juro', 'rende', 'juro', 'todo', 'mês.']], ws, 5.2);
+  const c = sobraDeFala(t, ws, 5.2);
+  assert.ok(c.de > 1.1 && c.de <= 1.2, String(c.de)); assert.ok(c.ate >= 3.15 && c.ate <= 3.2, String(c.ate));
+  assert.equal(sobraDeFala(t, ws.slice(3, 8), 5.2), null);
+  const pcm = Buffer.alloc(24000 * 2 * 2); for (let i = 0; i < 48000; i++) pcm.writeInt16LE(1000, i * 2);
+  const k = cortarPcm(pcm, 0.5, 1.5);
+  assert.equal(k.length, 48000); assert.equal(k.readInt16LE(0), 0); assert.equal(k.readInt16LE(24000), 1000); assert.equal(pcm.readInt16LE(24000), 1000);
 });
 
 test('foto real: caminho, crédito e palavra conferidos; lugar genérico avisa', () => {

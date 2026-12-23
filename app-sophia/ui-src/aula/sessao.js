@@ -77,12 +77,12 @@ export function criarSessao(d) {
     const fa = preparada.cenas[p.cena]?.falas?.[p.fala];
     const ws = fa?.palavras || [];
     const rodando = maquina.estado.nome === E.APRESENTANDO || maquina.estado.nome === E.MAO_LEVANTADA;
-    const temPalavra = rodando && (ws.length ? ws.some((w) => p.seg >= w.t0 && p.seg < w.t1 + 0.04) : p.dentro);
-    if (!conversa.tocando()) boca.falar(temPalavra);
+    const w = rodando ? ws.find((x) => p.seg >= x.t0 && p.seg < x.t1 + 0.02) : null;
+    if (!conversa.tocando()) boca.falar(!!w || (rodando && !ws.length && !!p.dentro), w && `${w.w ?? w.texto ?? ''}`);
   }
   function ligarPalco(ref) {
     ref.addEventListener?.('frameupdate', aoQuadro);
-    ref.addEventListener?.('ended', () => enviar({ tipo: 'aula_fim' }));
+    ref.addEventListener?.('ended', () => { boca.falar(false); enviar({ tipo: 'aula_fim' }); });
     ref.addEventListener?.('pause', () => boca.falar(false));
     // eventos do próprio palco: "Deixa, pode seguir"/Esc com a mão esperando; Esc com marca; alvo sem data-alvo
     ref.addEventListener?.('cancelar_mao', () => enviar({ tipo: 'cancelar_mao' }));
@@ -169,7 +169,7 @@ export function criarSessao(d) {
     });
   }
   function pararConversa() {
-    aoTerminarConversa = null; conversa.parar(); boca.falar(false);
+    aoTerminarConversa = null; conversa.parar(); boca.falar(false); if (fluxo) fluxo.tocando = false;
     av('cancelarTags'); av('falarFim'); av('conectarAudio', boca.analyser);
   }
 
@@ -244,7 +244,7 @@ export function criarSessao(d) {
         if (e.texto) balao.mostrar(e.texto, { ms: 60000 });
         aoTerminarConversa = () => enviar({ tipo: 'resposta_fim' });
         boca.falar(true);
-        conversa.tocarArquivo({ url: e.audio });
+        if (e.audio === 'fluxo') tocarFluxo(); else conversa.tocarArquivo({ url: e.audio });
         break;
       case 'balao': balao.mostrar(e.texto, e.ms ? { ms: e.ms } : undefined); break;
       case 'checagem': mostrarChecagem(e.fala); break;
@@ -274,6 +274,17 @@ export function criarSessao(d) {
     }
   }
 
+  // resposta escrita com voz em pedaços: guarda tudo do pedido atual (a pausa pode adiar o começo) e toca o que já chegou
+  let fluxo = null;
+  function tocarFluxo() {
+    if (!fluxo?.partes.length) { enviar({ tipo: 'resposta_fim' }); return; }
+    fluxo.tocando = true;
+    conversa.iniciarStream({ taxa: 24000, comFim: true });
+    const seq = conversa.seq;
+    for (const x of fluxo.partes) conversa.pcm(x);
+    if (fluxo.fim) conversa.fimStream(seq);
+  }
+
   async function tocarFrase(frase) {
     let url = null;
     // a 1ª geração de uma frase pode demorar; depois de 2,5 s segue sem ela (o cache fica para a próxima)
@@ -286,6 +297,7 @@ export function criarSessao(d) {
 
   async function perguntarPorTexto(e) {
     let r;
+    fluxo = { pedido: e.pedido, partes: [], fim: false, tocando: false };
     try { r = await window.voz.conversa.texto({ aulaId: e.aulaId, posicao: e.posicao, pergunta: e.pergunta, historico, pedido: e.pedido }); }
     catch { r = { fala: T.conversaFalhou, audio: null, classificacao: 'AMBIGUA', acao: { tipo: 'nenhuma' }, erro: 'ipc' }; }
     // o número do pedido volta junto: a máquina ignora a resposta de uma pergunta já substituída
@@ -301,7 +313,7 @@ export function criarSessao(d) {
     if (!v) return;
     balaoChecagem = false;
     if (maquina.estado.nome !== E.CHECANDO) return;
-    enviar({ tipo: 'texto_enviado', texto: v === 'entendi' ? T.respostaEntendi : T.respostaNaoEntendi });
+    enviar(v === 'entendi' ? { tipo: 'entendi' } : { tipo: 'texto_enviado', texto: T.respostaNaoEntendi });
   }
 
   async function perguntarCancelar() {
@@ -462,6 +474,16 @@ export function criarSessao(d) {
     const s = maquina.estado;
     if (!d?.fala || s.nome !== E.RESPONDENDO || s.respondido || s.canal !== 'texto' || (Number.isInteger(d.pedido) && d.pedido !== s.pedido)) return;
     balao.mostrar(d.fala, { ms: 60000 });
+  });
+  window.voz.on('conversa:voz', (d) => {
+    if (!fluxo || d?.pedido !== fluxo.pedido || !d.pcm) return;
+    fluxo.partes.push(d.pcm);
+    if (fluxo.tocando && conversa.modo === 'stream') conversa.pcm(d.pcm);
+  });
+  window.voz.on('conversa:voz_fim', (d) => {
+    if (!fluxo || d?.pedido !== fluxo.pedido) return;
+    fluxo.fim = true;
+    if (fluxo.tocando && conversa.modo === 'stream') conversa.fimStream();
   });
   window.voz.on('live:funcao', (d) => { if (d?.ok !== false) enviar({ tipo: 'funcao', name: d.name, args: d.args || {} }); });
   window.voz.on('live:erro', () => { if (emAula(maquina.estado)) enviar({ tipo: 'live_erro' }); });

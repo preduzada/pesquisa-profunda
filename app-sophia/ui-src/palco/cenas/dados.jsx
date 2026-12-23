@@ -27,7 +27,7 @@ export function CenaNumero({ p }) {
   // pilhas: a manchete está completa desde o quadro 0 (kicker + número na base, "1×"); a contagem só sobe
   const desdeInicio = objeto === 'pilhas';
   const comecou = desdeInicio || (Number.isFinite(ini) && frame >= (reduz ? fimContagem - Q.antecipa : ini));
-  const k = !Number.isFinite(ini) || frame < (reduz ? fimContagem - Q.antecipa : ini) ? 0 : reduz ? 1 : prog(frame, ini, Q.contagem, 'saida');
+  const k = !Number.isFinite(ini) || frame < (reduz ? fimContagem - Q.antecipa : ini) ? 0 : reduz ? 1 : prog(frame, ini, Q.contagem, 'crava');
   const pop = reduz || frame < fimContagem ? 1 : 1 + 0.1 * (1 - spring({ frame: frame - fimContagem, fps, config: MOLAS.pop, durationInFrames: Q.entradaCurta }))
     * interpolate(frame - fimContagem, [0, 2], [0, 1], clamp);
   const v0 = desdeInicio ? Number(p.base?.valor) || 0 : 0;
@@ -72,7 +72,7 @@ export function CenaNumero({ p }) {
           </Alvo>
         </div>
       )}
-      {p.fonte && <div style={{ position: 'absolute', right: MARGEM, bottom: 30, fontSize: TXT.minimo, fontWeight: 700, ...estiloContorno(4, COR.giz), opacity: r }}>{p.fonte}</div>}
+      {p.fonte && <div style={{ position: 'absolute', left: 0, right: 0, textAlign: 'center', top: 276, fontSize: TXT.minimo, fontWeight: 700, ...estiloContorno(4, COR.giz), opacity: r }}>{p.fonte}</div>}
     </Camera>
   );
 }
@@ -97,12 +97,13 @@ function Pilhas({ p, k, valor }) {
     <div style={{ position: 'absolute', left: 290 - tamB / 2, top: chao - tamB }}><Visual item={itemB} tamanho={tamB} /></div>
     {unidades ? lugares.map(([dx, dy], i) => {
       const fim = Math.min(1, razao - i), t = un * (fim < 0.97 ? Math.max(0.42, Math.sqrt(fim)) : 1), parte = clamp01((atual / v0 - i) / fim);
-      if (parte <= 0.02 && i > 0) return null;
+      if (k <= 0 || parte <= 0.02) return null;
       const cai = reduz ? 1 : clamp01(parte * 2.2);
       return <div key={i} style={{ position: 'absolute', left: 860 + dx - un / 2, top: chao - t - dy, zIndex: 20 - i, transform: `translateY(${(-120 * (1 - cai) * (1 - cai)).toFixed(1)}px) rotate(${((acaso(i) - 0.5) * 7).toFixed(1)}deg)` }}><Visual item={itemB} tamanho={t} /></div>;
     }) : <div style={{ position: 'absolute', left: 870 - tamV / 2, top: chao - tamV, transform: `scale(${0.3 + 0.7 * k})`, transformOrigin: '50% 100%', opacity: k > 0 ? 1 : 0 }}><Visual item={itemV} tamanho={tamV} /></div>}
     {nome(b.rotulo, 290, false)}
-    {k > 0 && nome(p.rotulo_valor, 860, true)}
+    {k > 0.9 && nome(p.rotulo_valor, 860, true)}
+    {k <= 0 && <div style={{ position: 'absolute', left: 860 - 110, top: chao - 230, width: 220, textAlign: 'center', fontFamily: DISPLAY, fontSize: 190, lineHeight: 1.1, ...estiloContorno(14, COR.papel) }}>?</div>}
   </>);
 }
 
@@ -242,12 +243,14 @@ export function CenaPergunta({ p }) {
   const respondida = resp !== undefined && resp !== null;
   const acertou = respondida && resp === p.certa;
   const fb = respondida ? (resp === -1 ? (p.feedback_pulou || 'Tranquilo, depois a gente volta nela.') : acertou ? p.feedback_certo : p.feedback_errado) : '';
-  const carimbo = respondida && resp !== -1;
+  // o carimbo só entra quando o retorno não começa pela mesma palavra
+  const carimbo = respondida && resp !== -1 && !/^\s*(isso|n[ãa]o)\b/i.test(fb || '');
   // figuras das opções (opcoes_desenho): enchem a cena enquanto ela pergunta e depois encolhem para dentro dos botões
   const figs = lista(p.opcoes_desenho).slice(0, opcoes.length).map((d) => (typeof d === 'string' ? { desenho: d, icone: d } : d));
-  const some = !Number.isFinite(qOp) ? 0 : reduz ? (frame >= qOp ? 1 : 0) : prog(frame, qOp - 4, 10, 'entrada');
+  const some = !Number.isFinite(qOp) ? 0 : reduz ? (frame >= qOp ? 1 : 0) : prog(frame, qOp - 9, 9, 'entrada');
   return (
-    <Camera cenario={p.cenario || 'noite'} punch={1.05} calma={0.8} hud={acertou && !reduz ? <PapelPicado sozinho /> : null}>
+    <Camera cenario={p.cenario || 'noite'} punch={1.05} calma={0.8}>
+      {acertou && !reduz && <PapelPicado sozinho />}
       {figs.length > 0 && some < 1 && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 270, height: 380, display: 'flex', justifyContent: 'space-around', alignItems: 'center', opacity: 1 - some, transform: `scale(${1 - 0.3 * some})` }}>
           {figs.map((f, i) => {
@@ -287,7 +290,7 @@ export function CenaPergunta({ p }) {
         )}
       </Alvo>
       {carimbo && (
-        <div style={{ position: 'absolute', right: 40, top: 560, textAlign: 'center', fontFamily: DISPLAY, fontSize: 120, lineHeight: 1.16, transform: 'rotate(-8deg)',
+        <div style={{ position: 'absolute', right: 190, top: 560, textAlign: 'center', fontFamily: DISPLAY, fontSize: 120, lineHeight: 1.16, transform: 'rotate(-8deg)',
           ...estiloContorno(14, acertou ? COR.certo : COR.alerta) }}>{acertou ? 'ISSO!' : 'NÃO'}</div>
       )}
     </Camera>

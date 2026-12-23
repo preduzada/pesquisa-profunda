@@ -195,6 +195,9 @@ body[data-modo="palco"] .area { padding: 12px 4px 12px 12px; }
 }
 /* compacta: sobra à direita para o dedo dela não tampar texto quando aponta */
 body[data-modo="compacta"] .legenda { padding-right: var(--e4); }
+/* espera a janela encolher no fim da aula: sem isso o texto de boas-vindas pisca por meio segundo */
+.legenda { animation: legenda-surge .15s .6s backwards; }
+@keyframes legenda-surge { from { opacity: 0; } }
 .legenda .vazio { color: var(--texto-2); font-size: var(--t-ui); margin: 0; }
 .legenda .projeto { color: var(--texto-2); font-size: var(--t-ui); margin: 0 0 var(--e2); font-weight: 600; }
 .legenda .frase { margin: 0 0 var(--e2); color: var(--texto-futuro); }

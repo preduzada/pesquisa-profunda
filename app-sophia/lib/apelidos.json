@@ -1,0 +1,22 @@
+{
+ "bancada": "cesta",
+ "mercado": "barraca",
+ "cpu": "chip",
+ "cache": "gaveteiro",
+ "ram": "memoria-ram",
+ "ssd": "disco",
+ "navegador": "notebook",
+ "foto": "camera",
+ "check": "certo",
+ "x": "errado",
+ "globo": "globo-terrestre",
+ "pacote": "caixa-papelao",
+ "caixa": "caixa-papelao",
+ "carrinho": "carrinho-compras",
+ "boneco": "pessoa",
+ "boneco-feliz": "rosto-feliz",
+ "boneco-cansado": "rosto-triste",
+ "boneco-surpreso": "rosto-surpreso",
+ "boneco-bravo": "rosto-bravo",
+ "cerebro-azul": "cerebro"
+}
