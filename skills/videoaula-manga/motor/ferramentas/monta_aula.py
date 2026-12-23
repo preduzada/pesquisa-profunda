@@ -63,7 +63,7 @@ for i,c in enumerate(A['cenas']):
     if ks: c['_b']=max(0,cabeca(hip[min(ks)][1])-.03);c['_e']=cauda(hip[max(ks)][2])+.08
 V=[c for c in A['cenas'] if c['_ks']]
 for a,b in zip(V,V[1:]): a['_prox']=b['_b']
-if V: V[-1]['_prox']=min(len(x)/r,V[-1]['_e']+1.2)
+if V: V[-1]['_prox']=min(len(x)/r,V[-1]['_e']+(2.8 if V[-1]['fala'].rstrip(' .!').endswith(('<laugh>','<chuckle>','<sigh>')) else 1.2)) # riso final inteiro
 # 2) cenas vizinhas com fala seguem a pausa natural da gravação (respiro, risada e suspiro ficam); "antes", "depois" ou "min" só acrescentam silêncio
 for i,c in enumerate(A['cenas']):
     ks=c.pop('_ks');viz=i+1<len(A['cenas']) and '_b' in A['cenas'][i+1];c0=i>0 and 'voz' in A['cenas'][i-1]

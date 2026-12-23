@@ -10,7 +10,7 @@ Três coisas para o Claude Code, em português do Brasil:
 
 [Veja o vídeo de 1 minuto](propaganda/sophia.mp4). Ele foi feito sob medida, com artes próprias, no mesmo estilo das videoaulas. A voz é a mesma, se a sua conta do Gemini tiver acesso a ela; se não, entra outra voz feminina. As suas usam a S✰phia que já vem pronta e imagens de licença livre.
 
-A voz da S✰phia vem da conta grátis do Gemini, com cerca de 10 gravações por dia. Sem a conta, há uma voz reserva, mais neutra. Na primeira vez, ela baixa uns 2 GB de peças. Ainda não funciona em Windows ARM.
+A voz da S✰phia vem da conta grátis do Gemini, com cerca de 10 gravações por dia. Sem a conta, há uma voz reserva, que segue o mesmo jeito de conversar com emoção mais simples. Na primeira vez, ela baixa uns 2 GB de peças. Ainda não funciona em Windows ARM.
 
 ## Instalar (Windows)
 

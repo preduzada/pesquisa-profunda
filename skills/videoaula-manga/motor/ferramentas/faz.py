@@ -73,11 +73,9 @@ s=A[1];D=f'aulas/{s}'
 if c=='baixar': os.makedirs(f'{AQUI}/public/aulas/{s}',exist_ok=True);roda([sys.executable,'ferramentas/midia_livre.py','baixar',A[2],f'public/aulas/{s}/{A[3]}',*(A[4:5])])
 elif c=='voz':
     estudo.confere(s) # sem prova no estudo não se gasta voz
-    if A[2:3]==['reserva']: # sem Gemini, e só com o sim da pessoa: voz neutra da Microsoft, sem risada nem suspiro
-        import re;T=' '.join(re.sub(r'<[^>]+>',' ',z['fala']) for z in json.load(open(f'{AQUI}/{D}/aula.json',encoding='utf8'))['cenas'] if z.get('fala'));open(f'{AQUI}/{D}/voz.tmp','w',encoding='utf8').write(re.sub(r'\s+',' ',T))
-        roda([py(),'-c',"import os,sys,certifi;p=os.environ.get('SSL_CERT_FILE');certifi.where=(lambda:p) if p else certifi.where;import edge_tts;edge_tts.Communicate(open(sys.argv[1],encoding='utf8').read(),'pt-BR-ThalitaMultilingualNeural').save_sync(sys.argv[2])",f'{D}/voz.tmp',f'{D}/voz.mp3'])
-        roda(['ffmpeg','-nostdin','-y','-v','error','-i',f'{D}/voz.mp3','-ar','24000','-ac','1',f'{D}/voz.wav']);os.remove(f'{AQUI}/{D}/voz.tmp');os.remove(f'{AQUI}/{D}/voz.mp3')
-        open(f'{AQUI}/{D}/voz.txt','w',encoding='utf8').write('sintética, Microsoft Edge (Thalita), voz reserva');print('ok voz reserva: avise que ela é mais neutra que a da S✰phia');sys.exit()
+    if A[2:3]==['reserva']: # só com o sim da pessoa: outra voz, com o mesmo guia de conversa (jeito, riso, suspiro, pausa)
+        roda([py(),'ferramentas/reserva.py',f'{D}/aula.json',f'{D}/voz.wav'])
+        open(f'{AQUI}/{D}/voz.txt','w',encoding='utf8').write('sintética, Microsoft Edge (Thalita), voz reserva');print('voz reserva pronta: avise que o timbre é outro e a emoção é mais simples que a da voz da S✰phia');sys.exit()
     roda([shutil.which('node'),'ferramentas/voz.mjs',f'{D}/aula.json',f'{D}/voz.wav',*A[2:]])
 elif c=='montar':
     estudo.confere(s)

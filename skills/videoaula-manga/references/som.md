@@ -16,6 +16,7 @@
 | fechar com pergunta | `com carinho, depois curiosa` |
 | tema com vítimas | `séria e respeitosa, sem sorriso` |
 
+- Voz reserva (`faz voz <slug> reserva`): segue o mesmo `jeito` e as mesmas tags. Ela troca `<laugh>` por "Hahaha, ai ai", `<chuckle>` por "Haha" e `<sigh>` por "Ah...", falados; em cena séria ou com `silencio`, risos somem e o suspiro vira pausa. Por isso, ponha a tag onde a palavra também caberia: depois de uma frase completa, nunca no meio. O aviso `CONFIRA` com esses risos é esperado.
 - Sons humanos vão dentro da `fala`: `<laugh>` `<chuckle>` `<sigh>` `<breath>` `<short pause>`. De 2 a 4 por aula de até 90 s, só onde uma pessoa reagiria de verdade. Nunca em tema com vítimas. Eles não entram na legenda.
 - A voz é uma tomada só até 240 palavras; acima disso, blocos emendados entre cenas. O motor corta apenas onde há cena `pergunta` ou silêncio pedido; entre cenas com fala, a pausa é a da gravação. Não ponha `antes` e `depois` para "dar ritmo": reescreva o conectivo.
 
