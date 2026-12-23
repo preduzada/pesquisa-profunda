@@ -20,7 +20,7 @@ SESSOES = HOME_CC / "jev-sessao"
 
 PESQUISA = {"deepwiki github", "hugging face", "consensus", "elicit"}  # grátis ou sem custo por uso: ligados em toda pesquisa
 # gastam crédito de terceiro (regra 1e: Exa e X só sob demanda; "sozinha" nunca gasta): só entram com --demanda NOME
-SOB_DEMANDA = {"exa": "exa search", "parallel": "parallel search", "parallel-task": "parallel task", "search1api": "search1api",
+SOB_DEMANDA = {"exa": "exa search", "parallel": "parallel search", "parallel-task": "parallel task",
                "tinyfish": "tinyfish", "apify": "apify web scraping"}
 FINANCAS = {"banco central", "twelve data", "frank furter"}  # fonte de dado, só em tema financeiro
 FORA = {"21st", "canva", "claude docs", "figma", "mobbin", "sanity", "webflow"}
@@ -99,7 +99,7 @@ def main():
     a = sub.add_parser("plano")
     a.add_argument("--status-file", required=True)
     a.add_argument("--financas", action="store_true")
-    a.add_argument("--demanda", default="", help="liga sob demanda: exa,parallel,parallel-task,search1api,tinyfish,apify")
+    a.add_argument("--demanda", default="", help="liga sob demanda: exa,parallel,parallel-task,tinyfish,apify")
     a = sub.add_parser("registrar")
     a.add_argument("--sessao", required=True)
     a.add_argument("--ligados", default="")

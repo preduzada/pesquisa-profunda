@@ -1,0 +1,2 @@
+import React from 'react';import {registerRoot,Composition} from 'remotion';import {Aula} from './aula/Aula';import pronta from './aula/pronta.json';
+registerRoot(()=><>{[['Aula',1920,1080],['Aula43',1440,1080],['Aula11',1080,1080],['Aula916',1080,1920]].map(([id,w,h])=><Composition key={id} id={id} component={Aula} defaultProps={{aula:pronta}} durationInFrames={pronta.dur} fps={30} width={w} height={h}/>)}</>);

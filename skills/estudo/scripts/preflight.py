@@ -48,7 +48,6 @@ OPCIONAIS = {
     "instagram": "Instagram",
     "gemini-browser-mcp": "Gemini Pro (2ª família de modelo)",
     "Parallel Search": "busca reserva",
-    "Search1API": "busca reserva",
     "duckduckgo": "só leitura de página",
 }
 POR_MODO = {  # o que vira essencial conforme o modo
@@ -92,7 +91,7 @@ def avaliar_status(status: dict, modo: str, instaladas_mcp=None) -> list[dict]:
     falhas = []
     por_nome = {s.get("name"): s for s in status.get("servers", [])}
     # o conector Exa aparece como "Exa" ou "Exa Search" conforme a versão do app
-    for apelido, canonico in (("Exa", "Exa Search"), ("Search1API", "plugin:search1api:search1api")):
+    for apelido, canonico in (("Exa", "Exa Search"),):
         if apelido in por_nome and canonico not in por_nome:
             por_nome[canonico] = por_nome[apelido]
         if canonico in por_nome and apelido not in por_nome:

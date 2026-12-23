@@ -2,12 +2,15 @@
 
 **Só Windows por enquanto.** Quem usa Mac ou Linux: ainda não funciona.
 
-Duas coisas para o Claude Code, em português do Brasil:
+Três coisas para o Claude Code, em português do Brasil:
 
 - **`/estudo`**: você pede uma pesquisa e recebe a resposta conferida, com as fontes. Vários ajudantes procuram ao mesmo tempo, e outro confere tudo sem ver o trabalho deles.
 - **`/aula`**: a S✰phia, uma professora animada que mora no seu PC, ensina qualquer assunto com voz e desenho. Você levanta a mão, pergunta (falando ou digitando) e ela responde na hora.
+- **Videoaula**: peça "faz uma videoaula sobre..." e receba um vídeo narrado de cerca de 1 minuto, em mangá, com imagens reais e a fonte na tela.
 
-[Veja o vídeo de 40 segundos](propaganda/sophia.mp4), feito pela própria ferramenta. Ele usa a voz do Gemini, que é grátis; sem ela, a voz fica mais simples que a do vídeo.
+[Veja o vídeo de 1 minuto](propaganda/sophia.mp4). Ele foi feito sob medida, com artes próprias, no mesmo estilo das videoaulas. A voz é a mesma, se a sua conta do Gemini tiver acesso a ela; se não, entra outra voz feminina. As suas usam a S✰phia que já vem pronta e imagens de licença livre.
+
+A videoaula precisa da conta grátis do Gemini, que faz a voz. Na primeira vez, ela baixa uns 2 GB de peças. Ainda não funciona em Windows ARM.
 
 ## Instalar (Windows)
 
@@ -21,14 +24,14 @@ Leva de 2 a 5 minutos. Não precisa de administrador nem de conta nova. Usa uns 
 
 | Conta | Preço | Com ela | Sem ela |
 |---|---|---|---|
-| Gemini | grátis | a S✰phia fala com emoção e ouve sua pergunta no microfone | voz mais neutra; pergunta digitada |
+| Gemini | grátis | a S✰phia fala com emoção, ouve sua pergunta no microfone e grava videoaulas | voz mais neutra; pergunta digitada; sem videoaula |
 | Brave Search | cota grátis, pode pedir cartão | mais um buscador, menos chance de perder uma fonte | a pesquisa usa o Exa e a busca do Claude |
 | Jev | pago por uso | poupa a cota do Claude em pesquisa grande | mesma resposta, gastando mais cota |
 | Higgsfield | pago | imagem e vídeo novos para uma aula | biblioteca pronta: 29 cenários vivos, 145 ícones, 12 molduras, e fotos reais de licença livre |
 
 ## PC de empresa
 
-O instalador fica todo na sua pasta, foi feito para usar o proxy e os certificados do Windows, e não pede administrador. Ainda não foi testado em todo tipo de rede de empresa. Se o PC não deixar rodar programas novos, entra o **modo leve**: a pesquisa usa só o Claude, e a aula abre numa página do navegador. Ele não burla regra nenhuma da empresa. Não ponha nome, CPF nem documento de cliente na pesquisa ou na aula: o texto passa por serviços de fora.
+O instalador fica todo na sua pasta, foi feito para usar o proxy e os certificados do Windows, e não pede administrador. Ainda não foi testado em todo tipo de rede de empresa. Se o PC não deixar rodar programas novos, entra o **modo leve**: a pesquisa usa só o Claude, e a aula abre numa página do navegador, sem videoaula. A videoaula baixa peças extras no primeiro uso, e a rede da empresa pode barrar. Ele não burla regra nenhuma da empresa. Não ponha nome, CPF nem documento de cliente na pesquisa ou na aula: o texto passa por serviços de fora.
 
 ## Privacidade
 
@@ -41,10 +44,12 @@ O instalador fica todo na sua pasta, foi feito para usar o proxy e os certificad
 
 ## O que ele muda no seu Claude
 
-Tudo fica em `~/.claude`: as pastas `estudo` e `sophia`, as skills `estudo` e `aula`, dois agentes, dois workflows e as ferramentas de busca do seu usuário. Em `settings.json` entra só `MCP_TIMEOUT`, se ainda não existir. O que já era seu fica como está; skill de mesmo nome é guardada, não apagada.
+A ferramenta fica em `~/.claude`: as pastas `estudo` e `sophia`, as skills `estudo`, `aula` e `videoaula-manga`, dois agentes, dois workflows e as ferramentas de busca do seu usuário. Em `settings.json` entra só `MCP_TIMEOUT`, se ainda não existir. O que já era seu fica como está; skill de mesmo nome é guardada, não apagada.
+
+Fora de lá ficam só as suas pesquisas (`~/base-de-conhecimento`) e, depois da primeira videoaula, os vídeos com as peças (`~/videoaulas`) e o programa que transcreve a voz (`~/.cache/huggingface`). Remover a ferramenta não apaga essas pastas.
 
 Peça ao Claude: "atualiza o /estudo", "conserta o /estudo", "liga outra conta no /estudo" ou "remove o /estudo".
 
 ## Licença
 
-Código: MIT. Foto da primeira aula e vídeo de apresentação: CC BY-SA 4.0. Artes feitas com IA (Higgsfield): pode usar, alterar e redistribuir, menos para treinar IA (regra da Higgsfield). O motor de vídeo é o [Remotion](https://www.remotion.dev/docs/license), grátis para pessoas e empresas de até 3 funcionários; empresa maior precisa da licença dele. Outros créditos em [CREDITOS.md](CREDITOS.md).
+Código: MIT. Foto da primeira aula: CC BY-SA 4.0. Vídeo de apresentação: cada obra segue a licença listada em [propaganda/CREDITOS.md](propaganda/CREDITOS.md). Trilhas das videoaulas: CC BY 4.0, com crédito obrigatório a Kevin MacLeod; ele sai pronto no `CREDITOS.md` de cada vídeo. Artes feitas com IA (Higgsfield): pode usar, alterar e redistribuir, menos para treinar IA (regra da Higgsfield). O motor de vídeo é o [Remotion](https://www.remotion.dev/docs/license), grátis para pessoas e empresas de até 3 funcionários; empresa maior precisa da licença dele. Outros créditos em [CREDITOS.md](CREDITOS.md).

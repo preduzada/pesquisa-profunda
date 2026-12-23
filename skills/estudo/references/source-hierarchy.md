@@ -32,7 +32,7 @@ A pergunta decide a ordem. Comece pela camada onde a **verdade nasce**, não ond
 | Produto/serviço/golpe | reclamações (Reclame Aqui, Reddit, fóruns), registro/regulador | YouTube/TikTok (reviews), X | domínio, histórico (Wayback), CNPJ/registro |
 | "Tudo sobre X" (ostensivo) | L0 → L1 → L2 → L3 → L4, nessa ordem, em ondas | lacunas | auditoria completa |
 
-**Regra do primeiro conector**: cadeia de busca do usuário (Brave → Exa → SearXNG → Search1API/Parallel) para descoberta; mas para cada rede, o conector próprio daquela rede vem primeiro (X→xearch, YouTube→MCP youtube...).
+**Regra do primeiro conector**: cadeia de busca do usuário (Brave → Exa → SearXNG → Parallel) para descoberta; mas para cada rede, o conector próprio daquela rede vem primeiro (X→xearch, YouTube→MCP youtube...).
 
 **Reddit em 2026:** Reddit fechou a leitura sem login (`.json` 403 desde 30/05/2026, RSS encerrado em 13/11/2026, apps novos só com aprovação). Caminho que funciona: achar o fio com `site:reddit.com` (Brave, Exa ou SearXNG) e ler post e comentários com `free_sources.py reddit-thread URL` ou o MCP reddit, ambos pelo arquivo público Arctic Shift (atraso de horas a dias). Conte como T4 (pista), com a data do arquivo.
 
@@ -173,7 +173,7 @@ Crie páginas `wiki/sources/` para cada comunidade/canal que se mostrar boa.
 Em 05/12/2026 caíram juntos DuckDuckGo (CAPTCHA ou vazio), `google cse` e `brave` do SearXNG (suspensos por excesso de requisições) e `bing`/`startpage`/`mojeek` (lixo). Ordem de recurso:
 1. **`WebSearch` e `WebFetch` nativos do Claude Code** (modo `standard`; `extended` só se vier fraco). Não dependem dos conectores.
 2. **Fontes que não são buscador**: HN Algolia (`free_sources.py hn`), `gh search` e `gh api`, OpenAlex e Crossref, `.md` e `llms.txt` de docs, fetch direto de fonte primária, sitemap.
-3. **Brave** (se o teto do dia permitir), depois Exa, Parallel (402 = sem crédito) e Search1API.
+3. **Brave** (se o teto do dia permitir), depois Exa e Parallel (402 = sem crédito).
 4. Firecrawl só para página bloqueada; navegador.
 
 Registre no `manifest.json` o que caiu e a data. Engine nova no SearXNG só vira elo depois de acertar 5 consultas fixas.

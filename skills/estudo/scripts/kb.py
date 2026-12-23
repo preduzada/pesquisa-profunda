@@ -346,7 +346,7 @@ def tem_rede():
         return False
 
 
-def baixar(url, timeout=30, max_bytes=6_000_000):
+def baixar(url, timeout=30, max_bytes=40_000_000):
     """Retorna (content_type, bytes). Só http(s) público; um 429 espera e tenta mais uma vez."""
     url_http_publica(url)
     for tentativa in (0, 1):

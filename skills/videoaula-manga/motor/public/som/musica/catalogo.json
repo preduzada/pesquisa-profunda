@@ -1,0 +1,110 @@
+{
+ "samba-isobel": {
+  "titulo": "Samba Isobel",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "mudanca": "recortada em 110 s",
+  "bpm": 95,
+  "humor": "solar, com ginga; conversa calorosa",
+  "use": "padrão: curiosidade, arte, cultura, propaganda"
+ },
+ "swing-curioso": {
+  "titulo": "Cold Sober",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "mudanca": "recortada em 110 s",
+  "bpm": 80,
+  "humor": "urbano, swingado",
+  "use": "ciência do dia a dia, invenções, rotas e comércio"
+ },
+ "groove-atitude": {
+  "titulo": "Fearless First",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "mudanca": "recortada em 110 s",
+  "bpm": 92,
+  "humor": "baixo marcante, atitude",
+  "use": "tecnologia, esporte, química, desafio"
+ },
+ "investigacao": {
+  "titulo": "Loopster",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "mudanca": "recortada em 110 s",
+  "bpm": 108,
+  "humor": "mistério leve, pop",
+  "use": "investigar um erro, detetive, \"como isso funciona\""
+ },
+ "travessa": {
+  "titulo": "Mischief Maker",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "mudanca": "recortada em 110 s",
+  "bpm": 125,
+  "humor": "cômica, sorrateira",
+  "use": "trapalhadas da história, golpes, pegadinhas"
+ },
+ "elegante": {
+  "titulo": "Vibing Over Venus",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "mudanca": "recortada em 110 s",
+  "bpm": 94,
+  "humor": "jazz relaxado",
+  "use": "design, economia, conversa adulta"
+ },
+ "digital": {
+  "titulo": "Beauty Flow",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "mudanca": "recortada em 110 s",
+  "bpm": 108,
+  "humor": "sintetizador contínuo",
+  "use": "programação, IA, futuro, espaço"
+ },
+ "ensolarada": {
+  "titulo": "Adding the Sun",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "mudanca": "recortada em 110 s",
+  "bpm": 90,
+  "humor": "coro e percussão, para cima",
+  "use": "conquista, natureza, fechamento otimista"
+ },
+ "estudo-calmo": {
+  "titulo": "Study And Relax",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "mudanca": "recortada em 110 s",
+  "bpm": 72,
+  "humor": "lo-fi tranquilo",
+  "use": "passo a passo, matemática, revisão"
+ },
+ "koto-contemplativo": {
+  "titulo": "Senbazuru",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "mudanca": "recortada em 110 s",
+  "bpm": 48,
+  "humor": "koto calmo, melancólico",
+  "use": "Japão, poesia, memória; nunca em aula animada"
+ },
+ "suspense": {
+  "titulo": "Magic Escape Room",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "mudanca": "recortada em 110 s",
+  "bpm": 82,
+  "humor": "tensão que cresce",
+  "use": "enigma, crime, exploração"
+ },
+ "festa-artesanal": {
+  "titulo": "Carpe Diem",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "mudanca": "recortada em 110 s",
+  "bpm": 96,
+  "humor": "ukulele e clarinete, alegre",
+  "use": "cotidiano, comida, bichos"
+ }
+}

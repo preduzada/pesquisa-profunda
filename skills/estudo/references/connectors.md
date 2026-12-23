@@ -22,7 +22,7 @@ Ligar e desligar (`scripts/conectores.py`): o app só troca conectores `kind: co
 
 ## 1. Busca geral — a cadeia (ordem padrão)
 
-1º Brave → 2º Exa → 3º SearXNG → 4º Search1API / Parallel / Tavily (Tavily só se autenticado). DuckDuckGo saiu da busca em 05/12/2026 (CAPTCHA constante); `fetch_content` dele ainda lê página. Cada conector pela sua função; se um falhar ou a cota acabar, passe ao próximo.
+1º Brave → 2º Exa → 3º SearXNG → 4º Parallel / Tavily (Tavily só se autenticado). DuckDuckGo saiu da busca em 05/12/2026 (CAPTCHA constante); `fetch_content` dele ainda lê página. Cada conector pela sua função; se um falhar ou a cota acabar, passe ao próximo.
 
 | Conector | Ferramentas | Melhor uso | Regras e defeitos |
 |---|---|---|---|
@@ -31,7 +31,6 @@ Ligar e desligar (`scripts/conectores.py`): o app só troca conectores `kind: co
 | **SearXNG** (local, Docker, `localhost:8888`) | `searxng_web_search`, `web_url_read`, `searxng_instance_info` | Metabusca: use `engines` e `categories`. Web geral (05/12/2026): `bing`, `yahoo`, `google cse`, `wiby`, `marginalia` (chave public, limita fácil); temáticas: `google scholar`, `semantic scholar`, `github`, `arxiv`, `europepmc`, `pubmed`, `wikipedia`, `youtube`, `stackoverflow`. `time_range` e `pages` (até 5) | Precisa do Docker Desktop aberto. Costumam falhar por CAPTCHA ou bloqueio: `duckduckgo`, `google`, `qwant`, `brave`, `wikidata`. `mojeek` e `startpage` pedem prova de trabalho (barreira contra robô): não ligar. Engine com "too many requests": tire da lista e tente mais tarde; dezenas de buscas seguidas suspendem o `google cse`. `result_detail=compact` quando só quer a lista |
 | **Exa** | `web_search_exa`, `web_fetch_exa`, `agent_run` | Busca neural: descreva a página em linguagem natural; ótima para conteúdo **fora do mainstream**, "páginas parecidas com esta", pessoas/empresas/papers; `agent_run` para listas e enriquecimento | `agent_run` rodando: continue pelo `runId`, não duplique. Custo/cota próprios: só sob demanda. O parâmetro `decisions` (Exa Decisions, dez/2026, usa Jev nos highlights) existe, mas não faz parte do fluxo desta skill |
 | **Parallel** | `createDeepResearch`, `createTaskGroup`, `getStatus`, `getResultMarkdown`, Parallel Search | Pesquisa profunda terceirizada e **enriquecimento em lote** | Sem crédito (402): pule para o próximo elo. Com crédito, é assíncrono (crie, consulte status, leia) e o relatório é fonte secundária a verificar. Sozinha, `createDeepResearch` e `createTaskGroup` (pagos) nunca |
-| **Search1API** | (se existir nesta sessão) | 4ª via | Mesmo critério do Exa |
 | **Tavily** | requer autenticação do usuário (`/mcp`) | — | Só se estiver autenticado. Não entra em lista de reserva de ninguém enquanto não estiver |
 | **TinyFish** | `search`, `fetch_content`, `run_web_automation`, `start_deep_research`, monitores | Busca/extração alternativa e **automação de navegador** em página difícil; monitorar mudança | Opera em nuvem e pode cobrar crédito: confira `get_wallet` se for usar muito |
 | **WebSearch/WebFetch** (nativos do Claude Code) | `WebSearch` (mode `standard`; `extended` só quando standard vier fraco/desatualizado ou o fato for obscuro/recente) | Último recurso quando os conectores caem (§11); independem de MCP | Mais caro no modo extended |
@@ -88,7 +87,7 @@ MCP `jev` (`jev_verify`, `jev_screen`, `jev_rerank`, `jev_find`, `jev_classify`,
 
 | Preciso de | 1ª opção | Reserva 1 | Reserva 2 | Reserva 3 |
 |---|---|---|---|---|
-| Busca web geral | Brave | Exa | SearXNG (bing, yahoo, google cse) | Search1API / Parallel* / TinyFish; sem nenhum: §11 |
+| Busca web geral | Brave | Exa | SearXNG (bing, yahoo, google cse) | Parallel* / TinyFish; sem nenhum: §11 |
 | Ler página | web_url_read / fetch_content | web_fetch_exa | Firecrawl | Chrome |
 | X | xearch | twitter-yoppa | twikit | Chrome |
 | Reddit | `free_sources.py reddit-thread` | MCP reddit (Arctic Shift) | `site:reddit.com` só para achar o fio; Chrome se faltar no arquivo | — |

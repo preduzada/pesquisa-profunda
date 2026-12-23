@@ -5,7 +5,7 @@ Você cobre o que só você pode: memória e as buscas com cota (Brave serial, F
 | Camada | O que é | Conectores, em ordem |
 |---|---|---|
 | L0 Memória | base e estudos anteriores | `memoria.py busca`, `kb.py`, grep no KB |
-| L1 Primária | docs, repo, paper, registro, dado bruto | Brave → Exa → SearXNG → Search1API/Parallel; leitura por `fetch`/`web_url_read`; Firecrawl só se bloqueada |
+| L1 Primária | docs, repo, paper, registro, dado bruto | Brave → Exa → SearXNG → Parallel; leitura por `fetch`/`web_url_read`; Firecrawl só se bloqueada |
 | L2 Social | gente real usando | X: xearch → twitter-yoppa → twikit · Reddit: MCP reddit / `free_sources.py reddit-thread` · HN: `free_sources.py hn` · YouTube: MCP youtube → video-extract |
 | L3 Escondido | arquivado, sem link | Wayback, Common Crawl, sitemap, escada do front ao dado, GitHub issues/changelogs |
 | L4 Fronteira | últimos dias | X recente, `hn --sort date`, `github-repos --pushed-after`, feeds |

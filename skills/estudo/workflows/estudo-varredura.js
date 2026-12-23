@@ -62,7 +62,7 @@ const grupos = (lista, n) => {
 
 const FERRAMENTAS = `FERRAMENTAS (carregue com ToolSearch, ex.: "select:mcp__searxng__searxng_web_search"):
 - Use o que o ToolSearch achar; ferramenta que não existir aqui, pule sem insistir. Só com Exa: ele é o buscador principal, uma chamada por vez, e WebSearch completa.
-- Busca: SearXNG (mcp__searxng__searxng_web_search), Exa (web_search_exa, no máximo ${EXA} chamadas suas: a cota é contada), Search1API (search), Parallel se tiver crédito.
+- Busca: SearXNG (mcp__searxng__searxng_web_search), Exa (web_search_exa, no máximo ${EXA} chamadas suas: a cota é contada), Parallel se tiver crédito.
 - Leitura: mcp__searxng__web_url_read, mcp__fetch__fetch, web_fetch_exa. Para o trecho literal, copie do TEXTO DA PÁGINA, nunca de um resumo.
 - Reserva: WebSearch embutido para buscar. WebFetch embutido devolve RESUMO, não a página: nunca copie trecho dele; abra a URL com mcp__fetch__fetch.
 - Comunidade: MCP reddit (search_reddit, get_reddit_post; arquivo Arctic Shift), xearch (X), youtube (get_transcript), Hacker News pela API aberta com mcp__fetch__fetch em https://hn.algolia.com/api/v1/search?query=TERMOS.

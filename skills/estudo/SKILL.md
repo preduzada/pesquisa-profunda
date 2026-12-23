@@ -14,7 +14,7 @@ Ambiente: !`python "${CLAUDE_SKILL_DIR}/scripts/setup.py" --rapido`
 Jev: !`python "${CLAUDE_SKILL_DIR}/scripts/jev_hook.py" on ${CLAUDE_SESSION_ID}`
 Nos arquivos de fase: `<SKILL>` = `${CLAUDE_SKILL_DIR}` · `<SESSAO>` = `${CLAUDE_SESSION_ID}` · `scripts/x.py` = `python "<SKILL>/scripts/x.py"` (sem `-I`: ele esconde o SDK do Jev) (`--help` em cada) · `E` = pasta do estudo · `<KB>` = raiz da base (`PESQUISA_KB_ROOT`, senão "base" em `~/.claude/estudo.json`)
 
-**Ferramentas:** use só as que `Ambiente:` lista (mais WebSearch, sempre presente). Regra sobre ferramenta que este PC não tem (Brave, SearXNG, Docker, Firecrawl, Jev, X logado...) simplesmente não se aplica: pule sem comentar e siga a cadeia Brave → Exa → SearXNG → Search1API → WebSearch com o que existir.
+**Ferramentas:** use só as que `Ambiente:` lista (mais WebSearch, sempre presente). Regra sobre ferramenta que este PC não tem (Brave, SearXNG, Docker, Firecrawl, Jev, X logado...) simplesmente não se aplica: pule sem comentar e siga a cadeia Brave → Exa → SearXNG → WebSearch com o que existir.
 
 **Voz da pessoa:** antes da primeira mensagem, siga o `CLAUDE.md`, o estilo de saída e as skills de escrita ou de conversa que ela já usa (procure na lista de skills por humanizar, estilo, tom, escrita). Elas mandam no jeito de falar e de formatar; esta skill manda no método. Sem nenhuma: português simples, frase curta, resultado primeiro.
 
@@ -32,7 +32,7 @@ Nos arquivos de fase: `<SKILL>` = `${CLAUDE_SKILL_DIR}` · `<SESSAO>` = `${CLAUD
 10. **Cache e modelo:** não troque `/model` no meio do estudo (refaz o cache inteiro; trocar esforço mantém o cache no Opus/Sonnet/Haiku 5.5). Ondas de batedores perto uma da outra: o cache de subagente dura 5 min, salvo `subagentPromptCacheTtl`.
 11. **Só o `gate.py conferir` declara um estudo pronto.** Sem `APROVADO`, diga o que falta; nunca "pronto" por autoavaliação.
 12. **Termo que a pessoa pode ter esquecido** (sigla, ferramenta, número importante): na primeira vez, link **azul** para a fonte e a explicação em até 12 palavras ao lado. No `report.md`, escreva `[[termo|explicação]]`: o HTML mostra a prévia ao passar o mouse.
-13. **Aula:** no fim, se o assunto for difícil e a skill `aula` estiver instalada, ofereça em uma linha uma aula curta da S✰phia sobre o ponto mais difícil. Só crie com o sim dela.
+13. **Aula:** no fim, se o assunto for difícil e a skill `aula` estiver instalada, ofereça em uma linha uma aula curta da S✰phia sobre o ponto mais difícil. Só crie com o sim dela. Se ela preferir um vídeo pronto para guardar ou mandar para alguém, use a skill `videoaula-manga`.
 
 ## Modos
 

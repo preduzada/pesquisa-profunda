@@ -2,7 +2,7 @@
 
 Quem lê: você, Claude Code, no PC da pessoa. Ela se vira bem no computador, mas pode não conhecer as partes de nicho: MCP, chave de API, proxy, token, modo de permissão, nome de ferramenta. Pode ter TDAH. Você faz; ela só escolhe em caixas, clica em "Autorizar" e cola chave na página que você abrir.
 
-**Pronto quando:** `instalar.py testar` sem `falhou` (ou cada falha explicada, com o que se perde), a aula de exemplo abriu na tela e a pessoa sabe os dois comandos: `/estudo` e `/aula`.
+**Pronto quando:** `instalar.py testar` sem `falhou` (ou cada falha explicada, com o que se perde), a aula de exemplo abriu na tela e a pessoa sabe os dois comandos, `/estudo` e `/aula`, e que pode pedir uma videoaula.
 
 ## Regras do começo ao fim
 - **Fala:** siga antes de tudo o CLAUDE.md, o estilo de saída e as skills de escrita da pessoa. Sem isso: direto, até 4 linhas por mensagem, resultado primeiro. Não explique o básico (baixar, pasta, aba, login) nem infantilize. Sigla, ferramenta, configuração ou conceito de nicho: destaque em `azul` (crase, como aqui) e explique em até 8 palavras na primeira vez.
@@ -31,21 +31,22 @@ b="$(cygpath -m "${CLAUDE_CONFIG_DIR:-$USERPROFILE/.claude}")"; mkdir -p "$b/est
 5. Daqui em diante `INST` = `<CC>/estudo/venv/Scripts/python.exe <CC>/estudo/repo/instalador/instalar.py` (no PowerShell, com `&` na frente se o caminho tiver aspas). Rode `INST diagnostico` e guarde o resultado.
 
 ## Etapa 2. Apresentar (uma mensagem e o vídeo)
-Até 5 linhas, nas suas palavras:
+Até 6 linhas, nas suas palavras:
 - **/estudo**: você pede uma pesquisa e recebe a resposta já conferida, com as fontes. Vários ajudantes procuram, e outro confere sem ver o trabalho deles.
 - **S✰phia**: uma professora animada que mora no PC. Ela explica com voz e desenho, e para quando a pessoa levanta a mão.
+- **Videoaula**: um vídeo narrado de cerca de 1 minuto, em mangá, para guardar ou mandar para alguém. É só pedir "faz uma videoaula sobre...".
 
 `pc_de_empresa` verdadeiro no diagnóstico: diga também "Não ponha nome, CPF nem documento de cliente na pesquisa ou na aula: o texto passa por serviços de fora da empresa."
 
-Se `aulas_possiveis`, rode `INST video`: abre o vídeo de 30 s. Diga: "Esse vídeo foi feito pela própria ferramenta. É assim que ela te ensina qualquer assunto: é só pedir." Siga para as caixas na mesma resposta.
+Se `aulas_possiveis`, rode `INST video`: abre o vídeo de 1 minuto. Diga: "Esse vídeo foi feito sob medida, no mesmo estilo das videoaulas que dá para pedir quando as aulas e o Gemini estão ligados." Siga para as caixas na mesma resposta.
 
 ## Etapa 3. Perguntar (uma vez só, em caixas)
 Duas chamadas seguidas de `AskUserQuestion`. Tire o que o diagnóstico já respondeu. Na primeira pergunta, avise que "Outro" serve para comentar.
 
 **Chamada 1**
-1. **Quer as aulas da S✰phia?** "Sim (Recomendado)": ela ensina com voz e desenho e responde na hora; usa 0,8 GB e uns 2 minutos. "Só a pesquisa": resposta sempre em texto; instala em 1 minuto. Se `aulas_possiveis` for falso, não pergunte: diga a alternativa da tabela.
+1. **Quer as aulas da S✰phia?** "Sim (Recomendado)": ela ensina com voz e desenho e responde na hora; usa 0,8 GB e uns 2 minutos. "Só a pesquisa": resposta sempre em texto, sem aula nem videoaula; instala em 1 minuto. Se `aulas_possiveis` for falso, não pergunte: diga a alternativa da tabela.
 2. **Quais contas quer ligar?** (várias) Só as que não estão em `contas_prontas`:
-   - "Gemini, grátis (Recomendado)": a S✰phia ganha voz com emoção e **ouve** a pergunta no microfone. Sem ela, a voz é mais neutra e a pergunta é digitada. Precisa só da conta Google.
+   - "Gemini, grátis (Recomendado)": a S✰phia ganha voz com emoção, **ouve** a pergunta no microfone e grava videoaulas. Sem ela, a voz é mais neutra, a pergunta é digitada e não há videoaula. Precisa só da conta Google.
    - "Brave, tem cota grátis": mais um buscador, menos chance de perder uma fonte. Sem ela, a pesquisa já funciona. O site pode pedir cartão.
    - "Jev, pago por uso": faz triagens pequenas e poupa a cota do Claude em pesquisa grande. Trechos do pedido e das páginas vão para a empresa dele, nos EUA. Sem ele, a resposta é a mesma, gastando mais cota.
    - "Nenhuma agora": tudo funciona no grátis, e dá para ligar depois.
@@ -57,7 +58,7 @@ Duas chamadas seguidas de `AskUserQuestion`. Tire o que o diagnóstico já respo
 2. **Já usa alguma destas?** (várias) "Higgsfield, plano pago (imagem e vídeo)": aula pode ganhar imagem nova, sempre com o custo na tela antes. "Higgsfield, plano grátis": quase não sobra crédito; deixe para depois. Sem ele, há 29 cenários e 145 desenhos prontos. "ChatGPT": hoje não é usado aqui, então não muda nada. "Nenhuma".
 3. **Posso instalar? Quer mandar mais algo?** Diga o que vai entrar e para quê, em linguagem de gente (lista abaixo). "Pode instalar (Recomendado)", "Antes quero dizer uma coisa".
 
-O que entra, tudo na pasta `.claude` da pessoa e removível com um comando: um Python e um Node só da ferramenta (os motores), leitores de página, Reddit, YouTube e X (somente leitura), o buscador Exa (sem conta), os comandos `/estudo` e `/aula` e o programa da S✰phia. {se `pesquisa_profunda_antiga`: "A pesquisa-profunda antiga sai de cena; guardo uma cópia."}
+O que entra na pasta `.claude` da pessoa, removível com um comando: um Python e um Node só da ferramenta (os motores), leitores de página, Reddit, YouTube e X (somente leitura), o buscador Exa (sem conta), os comandos `/estudo` e `/aula`, a videoaula e o programa da S✰phia. As peças da videoaula (uns 2 GB, na pasta `videoaulas` do usuário) só baixam quando a pessoa pedir a primeira. As pesquisas ficam em `base-de-conhecimento`, na pasta do usuário. {se `pesquisa_profunda_antiga`: "A pesquisa-profunda antiga sai de cena; guardo uma cópia."}
 
 ## Etapa 4. Instalar (você trabalha, ela só cola as chaves)
 1. Grave `<CC>/estudo/escolhas.json`: `{"nome": "...", "aulas": true, "contas": ["gemini"], "plano": "pro"}`.
@@ -70,7 +71,7 @@ O que entra, tudo na pasta `.claude` da pessoa e removível com um comando: um P
 1. Leia o resultado do teste, que usa cada ferramenta de verdade. Algo `falhou`: `INST consertar` uma vez. Persistiu: aplique a tabela, e diga o que se perde em uma frase concreta.
 2. **Mostre funcionando:** `<python> <CC>/skills/aula/scripts/sophia.py aula <CC>/sophia/app/aulas/primeira-aula`. A S✰phia abre dando uma aula de uns 50 segundos sobre juro. Com Gemini, avise antes: "ela grava a aula inteira primeiro, leva 1 a 2 minutos; tem barra na tela" (o grátis tem limite por minuto; depois de gravada, abre na hora). Diga: "Clique em **Levantar a mão** quando quiser e pergunte algo." No modo sem aulas, pule.
 3. Atalho: se existir a ferramenta `run_in_terminal`, rode por ela `INST atalho` (Menu Iniciar). Pela ferramenta de comando comum, o app do Claude esconde o atalho. Sem ela, pule: `/aula` sempre abre. Nunca ponha ícone na Área de Trabalho.
-4. Feche em até 6 linhas: o que ficou pronto; o que ficou de fora e o que se perde; e **"Abra uma conversa nova"** (as ferramentas de busca só aparecem em conversa nova). Dê dois exemplos com algo do interesse dela: `/estudo qual celular comprar até 2 mil` e `/aula juros compostos`. Depois disso basta pedir: você oferece uma aula quando o assunto for difícil.
+4. Feche em até 6 linhas: o que ficou pronto; o que ficou de fora e o que se perde; e **"Abra uma conversa nova"** (as ferramentas de busca só aparecem em conversa nova). Dê dois exemplos com algo do interesse dela: `/estudo qual celular comprar até 2 mil` e `/aula juros compostos`. Com Gemini, dê também "faz uma videoaula sobre os flamingos". Depois disso basta pedir: você oferece uma aula quando o assunto for difícil.
 
 ## PC travado: sinal e rota
 | Sinal | Rota (nesta ordem) | O que se perde |
@@ -91,7 +92,7 @@ O que entra, tudo na pasta `.claude` da pessoa e removível com um comando: um P
 | Página de login não abre sozinha | Mostre o link que o comando imprimiu, para clicar | Nada |
 
 **Modo leve** (nenhum programa novo; só arquivos de texto): já existe skill `estudo` ou `aula` dela? Mova antes para `<CC>/estudo/guardados/`. Depois copie `leve/estudo` para `<CC>/skills/estudo` e, se quis aulas, `leve/aula` para `<CC>/skills/aula`. Se o diagnóstico não mostrou regra da empresa sobre `mcp`, tente ligar o buscador Exa, que não instala nada: `claude mcp add --transport http exa https://mcp.exa.ai/mcp -s user` (se `claude` não existir no terminal, use o programa de `CLAUDE_CODE_EXECPATH`). O repositório nem baixou? Leia cada arquivo pelo endereço `raw.githubusercontent.com/preduzada/pesquisa-profunda/main/leve/...` e grave você mesmo.
-Diga à pessoa: "Seu PC não deixa instalar programas, então montei a versão que roda só com o Claude. A pesquisa continua com fontes conferidas, só que mais devagar e com uma memória mais simples. A aula abre no navegador, com a voz dele, e as perguntas você faz aqui no chat."
+Diga à pessoa: "Seu PC não deixa instalar programas, então montei a versão que roda só com o Claude. A pesquisa continua com fontes conferidas, só que mais devagar e com uma memória mais simples. A videoaula não entra. A aula abre no navegador, com a voz dele, e as perguntas você faz aqui no chat."
 
 ## Depois
-`INST atualizar` baixa a versão nova. `INST contas` liga outra conta. `INST consertar` arruma (fecha a aula aberta: avise antes). `INST remover` desfaz (com `--tudo`, apaga também chaves e aulas; pergunte em caixa antes). A base de estudos nunca é apagada.
+`INST atualizar` baixa a versão nova. `INST contas` liga outra conta. `INST consertar` arruma (fecha a aula aberta: avise antes). `INST remover` desfaz (com `--tudo`, apaga também chaves e aulas; pergunte em caixa antes). A base de estudos nunca é apagada, nem a pasta `~/videoaulas`, com os vídeos da pessoa: se ela quiser o espaço de volta, mostre o que há lá e pergunte.

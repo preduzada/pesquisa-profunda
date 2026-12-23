@@ -414,7 +414,7 @@ def p_app(n, nome):
     c.update(nome=nome, node=n, python=str(PY)); cl = claude_exe()
     if cl: c["claude"] = cl
     gravar(SOPHIA / "config.json", c)
-    copiar_skill("aula")
+    copiar_skill("aula"); copiar_skill("videoaula-manga")  # as peças pesadas do vídeo só baixam na primeira videoaula
 
 
 def p_janela(n):
@@ -571,6 +571,10 @@ def testar(quieto=False):
         ok, m = rodar([PY, APP / "scripts/edge_voz.py", d / "t.txt", d / "t.mp3", "pt-BR-FranciscaNeural", "+5%"], 60)
         shutil.rmtree(d, ignore_errors=True); return ("ok", "") if ok and '"w"' in m else ("falhou", m[-160:])
 
+    def videoaula():
+        ok, m = rodar([PY, CC / "skills/videoaula-manga/motor/ferramentas/faz.py", "trilhas"], 40)
+        return ("ok", "") if ok and "efeitos:" in m else ("falhou", m[-160:])
+
     def app_abre():
         d = RAIZ / "teste-app"; shutil.rmtree(d, ignore_errors=True)
         gravar(d / "config.json", {**(ler(SOPHIA / "config.json", {}) or {})})
@@ -585,7 +589,7 @@ def testar(quieto=False):
     with cf.ThreadPoolExecutor(8) as ex:
         f = {f"busca:{x}": ex.submit(um, x) for x in ferr}
         f["estudo"] = ex.submit(estudo)
-        if (e.get("escolhas") or {}).get("aulas"): f["aula:voz"] = ex.submit(voz); f["aula:programa"] = ex.submit(app_abre)
+        if (e.get("escolhas") or {}).get("aulas"): f["aula:voz"] = ex.submit(voz); f["aula:programa"] = ex.submit(app_abre); f["aula:video"] = ex.submit(videoaula)
         itens = {k: {"resultado": v.result()[0], "detalhe": v.result()[1]} for k, v in f.items()}
     nomes = {"gemini": "GEMINI_API_KEY", **{c: FERR_NODE[x][2] for c, x in CONTA_FERR.items()}}
     for c in (e.get("escolhas") or {}).get("contas") or []:
@@ -605,7 +609,7 @@ def consertar():
 
 
 def atualizar():
-    z = baixar(ZIP_REPO, RAIZ / "novo.zip"); d = RAIZ / "repo-novo"; shutil.rmtree(d, ignore_errors=True)
+    z = baixar(ZIP_REPO, RAIZ / "novo.zip", prazo=1200); d = RAIZ / "repo-novo"; shutil.rmtree(d, ignore_errors=True)
     with zipfile.ZipFile(z) as f: f.extractall(d)
     z.unlink(); raiz = next(d.iterdir())
     if not (raiz / "instalador/instalar.py").exists(): raise SystemExit("o pacote baixado veio incompleto; nada mudou")
@@ -685,6 +689,7 @@ def remover(tudo):
     if sobrou: diz(f"Não consegui tirar do Claude: {', '.join(sobrou)}. Rode 'remover' de novo."); return 1
     ESTADO.unlink(missing_ok=True); g = RAIZ / "guardados"
     diz(f"Removido. Ficaram a base de estudos ({base}) e a pasta {RAIZ}, com o Python que rodou esta limpeza" + (f" e as skills antigas da pessoa em {g} (para voltar, mova para {CC / 'skills'})" if g.exists() else "") + ".")
+    if (Path.home() / "videoaulas/ferramentas/faz.py").exists(): diz(f"Seus vídeos ficaram em {Path.home() / 'videoaulas'} (com uns 2 GB de peças). Não apaguei.")
     diz("Para fechar: apague a pasta do instalador" + (", guardando antes o que quiser de volta." if g.exists() else ".")); return 0
 
 
