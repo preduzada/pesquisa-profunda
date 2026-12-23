@@ -21,7 +21,7 @@ Caixa sempre que a ferramenta existir (`recepcao.md` §4); a rota de texto é re
 1. `python scripts/autonomia.py pergunta --sessao ${CLAUDE_SESSION_ID}` e guarde o id.
 2. Mande a pergunta em texto, com a opção recomendada marcada.
 3. Rode `python scripts/autonomia.py timer --min 15` em segundo plano e **encerre o turno**.
-4. Dono respondeu: `autonomia.py respondida --sessao ${CLAUDE_SESSION_ID} --disp aqui|sozinha|escolhe`.
+4. A pessoa respondeu: `autonomia.py respondida --sessao ${CLAUDE_SESSION_ID} --disp aqui|sozinha|escolhe`.
 5. Timer terminou: `autonomia.py venceu --sessao ${CLAUDE_SESSION_ID} --id <id>`. `venceu` false: ignore o timer. `venceu` true: use as opções recomendadas e escreva as suposições no brief.
 
 A pergunta de religar conectores na Fase 7 segue a mesma regra de canal (sozinha: só texto no fim do relatório, sem timer).

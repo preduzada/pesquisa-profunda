@@ -25,4 +25,4 @@
 5. **Portão do plano:** mande à pessoa 1–2 linhas sobre o que entra e o que fica fora. Profunda+: 5–8 linhas com perfil, subperguntas e camadas, **editável** (a pessoa pode cortar, trocar ou acrescentar; é o antídoto para "perguntou e a pessoa parou de revisar"); espere o ok se ele estiver presente (presença 1), senão siga. Corrigir o plano antes de executar é a alavanca mais barata de qualidade.
 6. Padrão+: `gate.py decisao --fase 1 --decisao "perfil X, N subperguntas" --porque "..." --evidencia plan.md`.
 
-**Pronto quando:** `plan.md` com a tabela e o perfil; dono avisado.
+**Pronto quando:** `plan.md` com a tabela e o perfil; pessoa avisada.

@@ -67,7 +67,7 @@ Regras do cartão:
 - O ★ do modo é o **recomendado** do `intake`, mas a palavra da pessoa no pedido ("profunda", "rápido", "tudo sobre") manda no ★. Se a sugestão do Jev parecer errada, diga qual você recomenda e por quê. **Nunca escolha o modo sozinha**: a pessoa escolhe no cartão ou, sem resposta, vale o ★.
 - Escolher Profunda ou Ostensiva no cartão já é o OK de custo. Ignore `pedir_aprovacao_do_dono`; não peça de novo.
 - Uma rodada só. Nova pergunta apenas se a resposta criar contradição ou nova ambiguidade.
-- Sem dono presente (tarefa agendada, outro agente) ou com "sem perguntas" no pedido: assuma o `modo_sugerido`, presença = sozinha e **escreva as suposições** no brief.
+- Sem a pessoa presente (tarefa agendada, outro agente) ou com "sem perguntas" no pedido: assuma o `modo_sugerido`, presença = sozinha e **escreva as suposições** no brief.
 
 ## 4. Canal: caixas de pergunta (`AskUserQuestion`)
 
@@ -114,4 +114,4 @@ Ordem (Relâmpago pula conectores e estudo):
 
 ## 7. Relâmpago
 
-Fato simples: o `intake` devolve `relampago: true` e o cartão de uma linha ("Fato simples: vou responder direto ... Ok?"). Mande só essa linha (regra da pessoa: toda pesquisa passa pela confirmação de filtro, intensidade e presença, sem exceção de modo) e espere o "ok" pelo prazo da presença; "completo" leva ao pipeline (`intake --completo`). Sem dono presente (tarefa agendada, outro agente), responda direto e escreva a suposição. Sem conectores, sem estudo; auto-checagem em 1 fonte primária.
+Fato simples: o `intake` devolve `relampago: true` e o cartão de uma linha ("Fato simples: vou responder direto ... Ok?"). Mande só essa linha (regra da pessoa: toda pesquisa passa pela confirmação de filtro, intensidade e presença, sem exceção de modo) e espere o "ok" pelo prazo da presença; "completo" leva ao pipeline (`intake --completo`). Sem a pessoa presente (tarefa agendada, outro agente), responda direto e escreva a suposição. Sem conectores, sem estudo; auto-checagem em 1 fonte primária.

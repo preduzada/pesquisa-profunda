@@ -3,7 +3,7 @@
 Detalhes em `references/recepcao.md` (cartão, canal, brief) e `references/autonomia.md` (presença).
 
 0. **Preflight (regra 9):** `session_connectors_status` → arquivo → `preflight.py --status-file <arq> --modo <★ provável> --consertar`. MCP da pessoa que só ele religa: peça `/mcp` → Reconectar **na mesma mensagem do cartão**, e não busque nada até o preflight dar `ok`. Não deu: cancele e avise.
-1. Aja no aviso de `Ambiente:` (primeiro uso: `setup.py`; `--corrigir` só com OK). Login e chave são da pessoa: passo a passo; nunca digite nem peça senha.
+1. Aja no aviso de `Ambiente:` (o conserto é o comando que a própria linha mostrar, com OK). Login e chave são da pessoa: passo a passo; nunca digite nem peça senha.
 2. Grave o pedido em arquivo (nunca interpole no comando) e rode `jev_tools.py intake --pedido-file <arq> --sessao <SESSAO>`. Leve as perguntas que ele devolve para **caixas** (`AskUserQuestion`, regras em `recepcao.md` §4): só as lacunas (0–3), o modo com a consequência de cada um e, por último, "Quer mandar mais algo?". Relâmpago: uma caixa só ("Fato simples: respondo direto?").
 3. Com a resposta: `jev_tools.py definir-modo --sessao <SESSAO> --modo M` e `jev_tools.py brief ... --out <estudo>/brief.md` (repassado literal aos agentes). Todo `gaps` leva `--sessao <SESSAO>`.
 4. Relâmpago para aqui: busque (Brave serial com `budget.py use brave`), abra 1 fonte primária, responda com fonte e data, e ofereça subir o modo.

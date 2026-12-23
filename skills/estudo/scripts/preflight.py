@@ -111,7 +111,7 @@ def avaliar_status(status: dict, modo: str, instaladas_mcp=None) -> list[dict]:
             if bloqueia:
                 falhas.append({"item": nome, "papel": papel, "bloqueia": True,
                                "causa": "não configurado nesta sessão",
-                               "conserto_dono": f"instalar com setup.py ou ligar o conector {nome}"})
+                               "conserto_dono": f"conversa aberta antes da instalação? abra uma nova. Senão: consertar pelo instalador, ou ligar o conector {nome}"})
             continue
         st = s.get("status")
         if st == "connected":
@@ -136,12 +136,14 @@ def checar_ambiente(consertar: bool) -> tuple[list[dict], list[str], dict]:
     falhas, feitos, estado = [], [], {}
     # MCP_TIMEOUT
     sett = CFG / "settings.json"
+    legivel = True
     try:
-        d = json.loads(sett.read_text(encoding="utf-8"))
-    except Exception:
-        d = {}
+        d = json.loads(sett.read_text(encoding="utf-8-sig"))
+        if not isinstance(d, dict): raise ValueError
+    except Exception:  # existe e não dá para ler: nunca regravar, seria apagar permissões e ganchos da pessoa
+        d, legivel = {}, False
     if not (d.get("env") or {}).get("MCP_TIMEOUT"):
-        if consertar and sett.exists():
+        if consertar and legivel:
             d.setdefault("env", {})["MCP_TIMEOUT"] = "120000"
             sett.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")
             feitos.append("MCP_TIMEOUT=120000 gravado (vale na próxima sessão)")

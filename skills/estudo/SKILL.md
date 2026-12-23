@@ -73,7 +73,7 @@ Relâmpago: só 0 (linha do cartão) e a resposta. Econômico pula o advogado e 
 | Arquivo | Quando |
 |---|---|
 | `references/recepcao.md` | Fase 0: cartão, canal, brief, conectores, Docker, orçamento |
-| `references/autonomia.md` | dono ausente, prazo, cota da janela |
+| `references/autonomia.md` | pessoa ausente, prazo, cota da janela |
 | `references/source-hierarchy.md` | camada por tipo de pergunta, tier T1–T5, escondido, raro, novo, dorks, plano sem buscadores |
 | `references/connectors.md` | antes de chamar conector: limites, defeitos, reservas |
 | `references/agents.md` | elenco, briefings, ondas e parada se o Workflow não estiver disponível (modo manual) |

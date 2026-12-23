@@ -166,20 +166,6 @@ def certificados():
     except (OSError, IndexError): return None
 
 
-def ambiente_ferramenta(python):
-    """O que vai junto no cadastro: na conversa, a ferramenta não recebe o ambiente do instalador."""
-    e = {}
-    if python:
-        f = RAIZ / "certificados.pem"
-        if f.exists(): e.update(SSL_CERT_FILE=str(f), REQUESTS_CA_BUNDLE=str(f))
-    else: e["NODE_USE_SYSTEM_CA"] = "1"
-    px = urllib.request.getproxies(); p = px.get("https") or px.get("http")
-    if p and "@" not in p:  # proxy com senha não vai para arquivo
-        e.update(HTTPS_PROXY=p, HTTP_PROXY=p, NO_PROXY="localhost,127.0.0.1")
-        if not python: e["NODE_USE_ENV_PROXY"] = "1"
-    return e
-
-
 @functools.lru_cache(1)
 def claude_exe():
     cand = [c for c in [os.environ.get("CLAUDE_CODE_EXECPATH"), shutil.which("claude.exe"), str(Path.home() / ".local/bin/claude.exe"), shutil.which("claude"), shutil.which("claude.cmd")] if c and Path(c).exists() and not str(c).lower().endswith(".ps1")]
@@ -319,13 +305,12 @@ def p_ferramentas_node(n, nomes):
 
 def definicao(nome, n):
     if nome == "exa": return EXA
-    if nome in FERR_PY: return {"type": "stdio", "command": str(RAIZ / "bin" / f"{FERR_PY[nome][1]}.exe"), "args": [], "env": ambiente_ferramenta(True)}
+    def lanca(chave, *cmd): return {"type": "stdio", "command": str(PY), "args": [str(REPO / "instalador/ligar.py"), chave or "-", "--", *map(str, cmd)]}
+    if nome in FERR_PY: return lanca(None, RAIZ / "bin" / f"{FERR_PY[nome][1]}.exe")
     pac, _, chave = FERR_NODE[nome]
     base = RAIZ / "npm/node_modules" / pac; b = (ler(base / "package.json", {}) or {}).get("bin")
     ent = base / (b if isinstance(b, str) else next(iter(b.values())))
-    if not chave: return {"type": "stdio", "command": n, "args": [str(ent)], "env": ambiente_ferramenta(False)}
-    extra = ["--transport", "stdio"] if nome == "brave-search" else []
-    return {"type": "stdio", "command": str(PY), "args": [str(REPO / "instalador/com_chave.py"), chave, "--", n, str(ent), *extra], "env": ambiente_ferramenta(False)}
+    return lanca(chave, n, ent, *(["--transport", "stdio"] if nome == "brave-search" else []))
 
 
 def arq_claude(): return CC / ".claude.json" if os.environ.get("CLAUDE_CONFIG_DIR") else Path.home() / ".claude.json"
@@ -393,7 +378,9 @@ def p_estudo(nome):
         ok, m = rodar([PY, s / "kb.py", "init"], 60)
         if not ok: raise RuntimeError(m)
     # ferramentas externas demoram a ligar em PC lento: o limite padrão de 30 s derruba
-    sp = CC / "settings.json"; st = ler_da_pessoa(sp)
+    sp = CC / "settings.json"
+    try: st = ler_da_pessoa(sp)
+    except RuntimeError as ex: diz(f"  aviso: {ex}; em PC lento uma busca pode demorar a ligar"); return
     if not (st.get("env") or {}).get("MCP_TIMEOUT"):
         copia_de_seguranca(sp)
         st.setdefault("env", {})["MCP_TIMEOUT"] = "120000"; gravar(sp, st)
@@ -459,7 +446,10 @@ def ocupado(esperar=0):
 
 def instalar(esc):
     if ocupado(): diz("Já existe uma instalação em andamento."); return 4
-    RAIZ.mkdir(parents=True, exist_ok=True); t = RAIZ / "instalando.lock"; t.write_text(str(os.getpid()))
+    RAIZ.mkdir(parents=True, exist_ok=True); t = RAIZ / "instalando.lock"; t.unlink(missing_ok=True)
+    try:
+        with open(t, "x") as f: f.write(str(os.getpid()))
+    except FileExistsError: diz("Já existe uma instalação em andamento."); return 4
     try: return _instalar(esc)
     finally: t.unlink(missing_ok=True)
 
@@ -492,6 +482,8 @@ def _instalar(esc):
         ruins = {x: str(y.exception())[-160:] for x, y in f.items() if y.exception()}
         certificados()
         boas = [x for x in FERR_PY if x in f and x not in ruins] + (precisa_node if n and mcp_ok and "node" not in ruins else []) + (["exa"] if mcp_ok else [])
+        chaves = ler(CHAVES, {}) or {}  # sem chave guardada a ferramenta não entra: a página das contas liga depois
+        boas = [x for x in boas if x not in FERR_NODE or not FERR_NODE[x][2] or chaves.get(FERR_NODE[x][2])]
         for x in list(boas):
             try: cadastrar(x, definicao(x, n))
             except Exception as ex: ruins[x] = str(ex)[-160:]; boas.remove(x)
@@ -595,6 +587,9 @@ def testar(quieto=False):
         f["estudo"] = ex.submit(estudo)
         if (e.get("escolhas") or {}).get("aulas"): f["aula:voz"] = ex.submit(voz); f["aula:programa"] = ex.submit(app_abre)
         itens = {k: {"resultado": v.result()[0], "detalhe": v.result()[1]} for k, v in f.items()}
+    nomes = {"gemini": "GEMINI_API_KEY", **{c: FERR_NODE[x][2] for c, x in CONTA_FERR.items()}}
+    for c in (e.get("escolhas") or {}).get("contas") or []:
+        if nomes.get(c) and not ch.get(nomes[c]): itens[f"conta:{c}"] = {"resultado": "espera", "detalhe": "sem chave ainda; o resto funciona sem ela (instalar.py contas)"}
     for x, m in (e.get("faltam") or {}).items(): itens[f"busca:{x}"] = {"resultado": "falhou", "detalhe": m}
     if (e.get("escolhas") or {}).get("aulas") and not (APP / "ui/dist/app.js").exists(): itens["aula:programa"] = {"resultado": "falhou", "detalhe": "a instalação do programa não terminou"}
     e = ler(ESTADO, {}) or {}; e["teste"] = itens; gravar(ESTADO, e)
@@ -630,12 +625,21 @@ def login_claude():
     if not cl: raise SystemExit("não achei o programa do Claude neste PC")
     ok, s = rodar([cl, "auth", "status"], 30)
     if ok and '"loggedIn": true' in s: diz("Já está conectado."); return 0
-    p = subprocess.Popen([cl, "auth", "login"], env=ambiente(), creationflags=0x10 if WIN else 0)
+    import threading
+    p = subprocess.Popen([cl, "auth", "login"], env=ambiente(), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", **SEM_JANELA)
+    def repassa():
+        for ln in p.stdout:
+            m = re.search(r"https://\S+", ln)
+            if m: diz(f"Se a página não abriu, o link é: {m[0]}")
+    threading.Thread(target=repassa, daemon=True).start()
     diz("Abri a página do Claude. Falta só clicar em Autorizar (na sua conta de sempre).")
-    for _ in range(100):
-        time.sleep(3)
-        if '"loggedIn": true' in rodar([cl, "auth", "status"], 30)[1]: diz("Conectado."); return 0
-        if p.poll() is not None: break
+    try:
+        for _ in range(100):
+            time.sleep(3)
+            if '"loggedIn": true' in rodar([cl, "auth", "status"], 30)[1]: diz("Conectado."); return 0
+            if p.poll() is not None: break
+    finally:
+        if p.poll() is None: p.kill()
     diz("Ainda não conectou."); return 1
 
 

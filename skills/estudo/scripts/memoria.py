@@ -135,7 +135,7 @@ def cmd_playbook(a):
 # ---------- busca no que já se sabe ----------
 def legado(d):
     """Estudo antigo sem claims.jsonl: tira afirmações das tabelas '| afirmação | fonte | ...' dos raw/*.md.
-    Sem isto o cofre fica cego para estudos antigos (aconteceu com lapidar-skill-pesquisa-profunda-20261205)."""
+    Sem isto o cofre fica cego para estudos antigos."""
     out, vistos = [], set()
     for f in sorted((Path(d) / "raw").glob("*.md")) if (Path(d) / "raw").is_dir() else []:
         for l in f.read_text(encoding="utf-8", errors="replace").splitlines():

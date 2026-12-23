@@ -65,7 +65,7 @@ Envie para todos na mesma mensagem:
 ```
 PAPEL: Batedor. Lente(s) desta subpergunta: <praticante|acadêmico|cético|mercado|historiador|fronteira|periferia|primária>.
 AS_OF: <AAAA-MM-DD>. Frescor: <ex.: 12 meses; preço: 30 dias>.
-BRIEF DO DONO (literal): <conteúdo de brief.md>
+BRIEF DA PESSOA (literal): <conteúdo de brief.md>
 OBJETIVO: responder com evidência rastreável as subperguntas <1..N>.
 JÁ COBERTO / NÃO REPITA: <consultas e fontes de ondas anteriores e dos outros batedores>.
 CAMADAS E FERRAMENTAS: <ex.: L2 comunidade: HN pela API https://hn.algolia.com/api/v1/search?query= com mcp__fetch__fetch; X via xearch; youtube MCP>. Sem Bash, PowerShell nem Edit.

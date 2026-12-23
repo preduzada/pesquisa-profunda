@@ -68,7 +68,7 @@ Transcrição antes de assistir: `youtube get_transcript` (rápido), `video-extr
 Se `gh auth status` disser que há login, prefira `gh search repos|issues|code`, `gh api` (inclui GraphQL `search(type: DISCUSSION)`) e `gh api repos/dono/nome`. Em máquina sem `gh`, use `free_sources.py github-*`, feeds Atom (`/commits.atom`, `/releases.atom`) e `raw.githubusercontent.com`; a API anônima limita a 60 por hora, compartilhado entre agentes. `gh search code` tem limite baixo: uma chamada por vez.
 - `free_sources.py github-repos "tema" --sort updated --pushed-after AAAA-MM-DD` descobre o **novíssimo**; `github-issues` mostra problemas reais e contornos.
 - `firecrawl_search` com `categories:["developer"]` (repos, issues, PRs, READMEs, docs).
-- **DeepWiki** (`ask_wiki_question`, `read_wiki_structure`, `read_wiki_contents`): perguntas sobre o código/arquitetura de um repo `dono/nome`. Regra do usuário: informação sobre **IA, MCPs e plugins** passa por aqui. Se o repo não estiver indexado, ler o README bruto (`raw.githubusercontent.com`).
+- **DeepWiki** (`ask_wiki_question`, `read_wiki_structure`, `read_wiki_contents`): perguntas sobre o código/arquitetura de um repo `dono/nome`. Regra: informação sobre **IA, MCPs e plugins** passa por aqui. Se o repo não estiver indexado, ler o README bruto (`raw.githubusercontent.com`).
 - **Hugging Face Hub** (`hf_fs` com `ls hf://models/trending`, `hf://papers/trending`, `search`; `hub_repo_search`, `hub_repo_details`): modelos, datasets, Spaces e papers do dia.
 - Docs oficiais da Anthropic/Claude Code: conector de documentação (`code-claude-com`) via `firecrawl_search`, se disponível.
 
