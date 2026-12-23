@@ -37,7 +37,7 @@ Até 5 linhas, nas suas palavras:
 
 `pc_de_empresa` verdadeiro no diagnóstico: diga também "Não ponha nome, CPF nem documento de cliente na pesquisa ou na aula: o texto passa por serviços de fora da empresa."
 
-Se `aulas_possiveis`, rode `INST video`: abre o vídeo de 35 s. Diga: "Esse vídeo foi feito pela própria ferramenta. É assim que ela te ensina qualquer assunto: é só pedir." Siga para as caixas na mesma resposta.
+Se `aulas_possiveis`, rode `INST video`: abre o vídeo de 30 s. Diga: "Esse vídeo foi feito pela própria ferramenta. É assim que ela te ensina qualquer assunto: é só pedir." Siga para as caixas na mesma resposta.
 
 ## Etapa 3. Perguntar (uma vez só, em caixas)
 Duas chamadas seguidas de `AskUserQuestion`. Tire o que o diagnóstico já respondeu. Na primeira pergunta, avise que "Outro" serve para comentar.
@@ -54,7 +54,7 @@ Duas chamadas seguidas de `AskUserQuestion`. Tire o que o diagnóstico já respo
 
 **Chamada 2**
 1. **Como a S✰phia te chama?** (só com aulas) O primeiro nome, se você já souber, e "Sem nome". Outro para digitar.
-2. **Já usa alguma destas?** (várias) "Higgsfield, plano pago (imagem e vídeo)": aula pode ganhar imagem nova, sempre com o custo na tela antes. "Higgsfield, plano grátis": quase não sobra crédito; deixe para depois. Sem ele, há 29 cenários e 135 desenhos prontos. "ChatGPT": hoje não é usado aqui, então não muda nada. "Nenhuma".
+2. **Já usa alguma destas?** (várias) "Higgsfield, plano pago (imagem e vídeo)": aula pode ganhar imagem nova, sempre com o custo na tela antes. "Higgsfield, plano grátis": quase não sobra crédito; deixe para depois. Sem ele, há 29 cenários e 142 desenhos prontos. "ChatGPT": hoje não é usado aqui, então não muda nada. "Nenhuma".
 3. **Posso instalar? Quer mandar mais algo?** Diga o que vai entrar e para quê, em linguagem de gente (lista abaixo). "Pode instalar (Recomendado)", "Antes quero dizer uma coisa".
 
 O que entra, tudo na pasta `.claude` da pessoa e removível com um comando: um Python e um Node só da ferramenta (os motores), leitores de página, Reddit, YouTube e X (somente leitura), o buscador Exa (sem conta), os comandos `/estudo` e `/aula` e o programa da S✰phia. {se `pesquisa_profunda_antiga`: "A pesquisa-profunda antiga sai de cena; guardo uma cópia."}
