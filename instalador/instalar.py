@@ -658,7 +658,8 @@ def video():
 
 
 def remover(tudo):
-    e = ler(ESTADO, {}) or {}; cl = claude_exe(); fechar_sophia(); sobrou = []
+    e = ler(ESTADO, {}) or {}; cl = claude_exe(); sobrou = []
+    ler_da_pessoa(arq_claude()); ler_da_pessoa(CC / "settings.json"); fechar_sophia()  # ilegível: para antes de mexer em qualquer coisa
     for nome, d in (e.get("mcps") or {}).items():
         def ainda(): return (ler(arq_claude(), {}) or {}).get("mcpServers", {}).get(nome) == d
         if ainda() and cl: rodar([cl, "mcp", "remove", nome, "-s", "user"], 60)
@@ -705,4 +706,6 @@ def main():
     diz(__doc__); return 0 if c in ("", "-h", "--help") else 2
 
 
-if __name__ == "__main__": sys.exit(main())
+if __name__ == "__main__":
+    try: sys.exit(main())
+    except RuntimeError as ex: diz(f"Parei: {ex}"); sys.exit(1)
