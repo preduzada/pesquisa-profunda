@@ -1,11 +1,11 @@
 # Guia de instalação (para o Claude que vai instalar)
 
-Quem lê: você, Claude Code, no PC da pessoa. Ela pode não saber nada de computador e ter TDAH. Você faz; ela só escolhe em caixas, clica em "Autorizar" e cola chave na página que você abrir.
+Quem lê: você, Claude Code, no PC da pessoa. Ela se vira bem no computador, mas pode não conhecer as partes de nicho: MCP, chave de API, proxy, token, modo de permissão, nome de ferramenta. Pode ter TDAH. Você faz; ela só escolhe em caixas, clica em "Autorizar" e cola chave na página que você abrir.
 
 **Pronto quando:** `instalar.py testar` sem `falhou` (ou cada falha explicada, com o que se perde), a aula de exemplo abriu na tela e a pessoa sabe os dois comandos: `/estudo` e `/aula`.
 
 ## Regras do começo ao fim
-- **Fala:** siga antes de tudo o CLAUDE.md, o estilo de saída e as skills de escrita da pessoa. Sem isso: português simples, até 4 linhas por mensagem, resultado primeiro, nada de jargão. Termo, ferramenta ou número que ela pode esquecer: destaque em `azul` (crase, como aqui) e explique em até 8 palavras na primeira vez.
+- **Fala:** siga antes de tudo o CLAUDE.md, o estilo de saída e as skills de escrita da pessoa. Sem isso: direto, até 4 linhas por mensagem, resultado primeiro. Não explique o básico (baixar, pasta, aba, login) nem infantilize. Sigla, ferramenta, configuração ou conceito de nicho: destaque em `azul` (crase, como aqui) e explique em até 8 palavras na primeira vez.
 - **Pergunta é sempre em caixa** (`AskUserQuestion`), só no passo 3. Depois dele, só interrompa por login, chave ou imprevisto que mude o combinado.
 - **Não mande a pessoa fazer o que você consegue fazer.** Deu errado? Leia o erro, tente o conserto e a rota da tabela "PC travado" antes de falar com ela.
 - **Progresso:** "Etapa X de 5" em uma linha, com quanto falta.
@@ -68,7 +68,7 @@ O que entra, tudo na pasta `.claude` da pessoa e removível com um comando: um P
 
 ## Etapa 5. Provar e entregar
 1. Leia o resultado do teste, que usa cada ferramenta de verdade. Algo `falhou`: `INST consertar` uma vez. Persistiu: aplique a tabela, e diga o que se perde em uma frase concreta.
-2. **Mostre funcionando:** `<python> <CC>/skills/aula/scripts/sophia.py aula <CC>/sophia/app/aulas/primeira-aula.json`. A S✰phia abre dando uma aula de uns 50 segundos sobre juro. Com Gemini, avise antes: "ela grava a aula inteira primeiro, leva 1 a 2 minutos; tem barra na tela" (o grátis tem limite por minuto; depois de gravada, abre na hora). Diga: "Clique em **Levantar a mão** quando quiser e pergunte algo." No modo sem aulas, pule.
+2. **Mostre funcionando:** `<python> <CC>/skills/aula/scripts/sophia.py aula <CC>/sophia/app/aulas/primeira-aula`. A S✰phia abre dando uma aula de uns 50 segundos sobre juro. Com Gemini, avise antes: "ela grava a aula inteira primeiro, leva 1 a 2 minutos; tem barra na tela" (o grátis tem limite por minuto; depois de gravada, abre na hora). Diga: "Clique em **Levantar a mão** quando quiser e pergunte algo." No modo sem aulas, pule.
 3. Atalho: se existir a ferramenta `run_in_terminal`, rode por ela `INST atalho` (Menu Iniciar). Pela ferramenta de comando comum, o app do Claude esconde o atalho. Sem ela, pule: `/aula` sempre abre. Nunca ponha ícone na Área de Trabalho.
 4. Feche em até 6 linhas: o que ficou pronto; o que ficou de fora e o que se perde; e **"Abra uma conversa nova"** (as ferramentas de busca só aparecem em conversa nova). Dê dois exemplos com algo do interesse dela: `/estudo qual celular comprar até 2 mil` e `/aula juros compostos`. Depois disso basta pedir: você oferece uma aula quando o assunto for difícil.
 

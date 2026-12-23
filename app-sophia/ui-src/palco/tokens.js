@@ -13,6 +13,9 @@ export const CURVAS = {
   entrada: [0.6, 0, 0.9, 0.35],    // saída acelerando (ease-in)
   pop: [0.18, 1.28, 0.32, 1],      // pop com overshoot 8–15%
   pan: [0.42, 0, 0.18, 1],         // câmera lenta / zoom
+  corte: [0.55, 0, 0.25, 1],       // corte diagonal e pincelada: arranca e freia seco
+  assenta: [0, 0, 0.2, 1],         // entrada em corte seco, já em movimento
+  sair: [0.4, 0, 1, 1],
 };
 
 // Molas do Remotion.
@@ -101,7 +104,7 @@ export const COR = {
   placa: '#2F6B4A',      // placa de circuito
   placaLuz: '#3F8A60',
   cortica: '#B08556',
-  papel: '#E3DCC8',      // papel de bilhete (fosco, não branco)
+  papel: '#F3E6C9',      // papel de mangá: tira, borda dos recortes, balão (creme, não branco)
 };
 
 // Luminância relativa e contraste (WCAG 2.x) de cores #rrggbb.
@@ -130,6 +133,8 @@ export function textoSobre(fundo, preferida = COR.tinta) {
 export const CAIXA_DE_CORES = [COR.tinta, COR.tela, COR.azul, COR.ceu, COR.agua, COR.grama, COR.ambar, COR.perigo];
 
 export const FONTE = '"Nunito Sans", Hind, "Segoe UI", Tahoma, sans-serif';
+// Letra de capa e de rótulo: condensada e pesada, como manchete de jornal e capa de mangá (OFL, em ui/fontes).
+export const DISPLAY = 'Anton, "Nunito Sans", Impact, "Arial Narrow", sans-serif';
 export const FONTE_MONO = '"JetBrains Mono", Consolas, "Courier New", monospace';
 
 // Tipografia dentro da composição (px da composição 1280×720). O piso vale na TELA: tamanho × escala do palco ≥ 16 px.
@@ -140,25 +145,26 @@ export const TXT = {
   secao: 46,
   corpo: 38,
   rotulo: 36,
+  tira: 46,      // rótulo em tira de papel (Anton é estreita: 46 ocupa a largura de 36 da fonte comum)
   minimo: 34,
 };
 
 // Manchete em dois níveis (vídeos de referência): kicker pequeno em caixa alta + palavra-chave enorme e pesada.
 export const MANCHETE = {
-  kicker: 40,        // ~40% da palavra (≥ 20 px na tela)
-  palavra: 104,      // palavra-chave (1 a 3 palavras)
-  palavraLonga: 80,  // quando passa de ~12 letras
+  kicker: 44,        // ~40% da palavra (≥ 20 px na tela)
+  palavra: 128,      // palavra-chave (1 a 3 palavras)
+  palavraLonga: 100,  // quando passa de ~12 letras
   contorno: 12,      // contorno escuro da palavra (px da composição, metade fica por fora)
   contornoKicker: 7,
-  peso: 900,
-  topo: 34,          // distância do topo da composição
+  peso: 400,
+  topo: 46,          // distância do topo da composição
 };
 
 // Traço "cartoon chapado" (contorno grosso dos desenhos e objetos).
 export const TRACO_GROSSO = 6;
 
-// Ponte entre cenas (íris que nasce no foco da cena nova). Só quando há silêncio antes do corte.
-export const PONTE = 10;
+// Ponte entre cenas (corte diagonal de quadro de mangá). Só quando há silêncio antes do corte.
+export const PONTE = 9;
 
 // Legenda (DOM, fora da escala do Player): tamanho real em px de tela.
 export const LEGENDA = {

@@ -46,11 +46,11 @@ function ctxTeste() {
 const AULA = {
   formato: 'sophia-aula/1', id: 'cache-1', titulo: 'O que é cache', objetivo: 'Saber o que é cache.',
   cenas: [
-    { id: 'c1', tipo: 'metafora', props: { pares: [{ id: 'geladeira', coisa: { rotulo: 'Geladeira' }, conceito: { rotulo: 'Memória RAM' } }] }, pose: 'explicando', falas: [
+    { id: 'c1', tipo: 'metafora', fundo: 'cozinha', props: { pares: [{ id: 'geladeira', coisa: { rotulo: 'Geladeira' }, conceito: { rotulo: 'Memória RAM' } }] }, pose: 'explicando', falas: [
       { texto: 'Oi! <chuckle> Bora entender cache em três minutos? {feliz}', conceitos: ['cache'] },
       { texto: 'Pensa na {mostra:geladeira} geladeira da cozinha. {aponta}' }] },
-    { id: 'q1', tipo: 'pergunta', props: { pergunta: 'O que é cache?', opcoes: ['geladeira', 'mercado'], certa: 0 }, falas: [{ texto: 'Pergunta rápida pra você.' }] },
-    { id: 'c2', tipo: 'lista', props: {}, falas: [{ texto: 'Primeiro, o processador pede. Depois, a memória responde.' }] },
+    { id: 'q1', tipo: 'pergunta', fundo: 'cozinha', props: { pergunta: 'O que é cache?', opcoes: ['geladeira', 'mercado'], certa: 0 }, falas: [{ texto: 'Pergunta rápida pra você.' }] },
+    { id: 'c2', tipo: 'lista', fundo: 'dentro-pc', props: {}, falas: [{ texto: 'Primeiro, o processador pede. Depois, a memória responde.' }] },
   ],
 };
 
@@ -563,6 +563,19 @@ test('tts: o estilo vai em speech_metadata como descrição, nunca grudado no te
   assert.ok(!/\$\{estilo \|\| cfg\.estilo_voz\}:\\n\$\{texto\}/.test(fonte), 'estilo voltou a ser grudado no texto');
 });
 
+test('foto real: caminho, crédito e palavra conferidos; lugar genérico avisa', () => {
+  const { validarAula, alvosDaCena } = require('../aula-formato.js');
+  const cena = (real, texto = 'Olha {mostra:mata} a mata.', extra = {}) => validarAula({ formato: 'sophia-aula/1', id: 'f', titulo: 'F', objetivo: 'x',
+    cenas: [{ id: 'c1', tipo: 'lista', fundo: 'floresta', props: { itens: [], real: [real] }, falas: [{ texto }], ...extra }] }).avisos.join('\n');
+  const ok = { id: 'mata', arquivo: 'real/mata.jpg', credito: 'Fulana, CC BY 4.0' };
+  assert.doesNotMatch(cena(ok), /real 0|sem "fundo"/);
+  assert.match(cena({ ...ok, arquivo: '../segredo.jpg' }), /deve ser real/);
+  assert.match(cena({ ...ok, credito: '' }), /falta "credito"/);
+  assert.match(cena(ok, 'Olha a mata.'), /ponha \{mostra:mata\}/);
+  assert.match(cena(ok, undefined, { fundo: undefined }), /sem "fundo": c1/);
+  assert.ok(alvosDaCena({ tipo: 'lista', props: { real: [ok] } }).some((a) => a.id === 'mata'));
+});
+
 test('ritmo: texto na tela curto e falado, algo novo a cada ~7 s, gancho e {chamada}', () => {
   const { validarAula, separarFala } = require('../aula-formato.js');
   assert.deepEqual(separarFala('{chamada} Olha isso.').tags, [{ i: 0, tag: 'chamada' }]);
@@ -574,7 +587,7 @@ test('ritmo: texto na tela curto e falado, algo novo a cada ~7 s, gancho e {cham
   const a = ruim.avisos.join('\n');
   assert.match(a, /esquerda tem 10 palavras/); assert.match(a, /escreve o que ela não fala/); assert.match(a, /sem nada novo na tela/); assert.match(a, /sem gancho/);
   const boa = validarAula(base([
-    { id: 'c1', tipo: 'versus', props: { esquerda: { titulo: 'Mito', texto: 'PC vai voar' }, direita: { titulo: 'Fato', texto: 'Fica lento' } },
+    { id: 'c1', tipo: 'versus', fundo: 'oficina', props: { esquerda: { titulo: 'Mito', texto: 'PC vai voar' }, direita: { titulo: 'Fato', texto: 'Fica lento' } },
       falas: [{ texto: 'Limpar o cache faz o PC voar? {mostra:esquerda} O mito diz que vai voar. {chamada} {mostra:direita} O fato: ele fica lento.' }] },
   ]));
   assert.deepEqual(boa.avisos, []);

@@ -1,11 +1,12 @@
 // Peças comuns das cenas: contexto, entradas sincronizadas, câmera viva, manchete em dois níveis,
-// seta de fluxo, balão de quadrinho, placa de rótulo, brilhos, marcador e imagem da aula.
-// Linguagem visual: tirada de vídeos de referência:
-// ilustração cheia por ideia, contorno grosso chapado, manchete kicker + palavra enorme, câmera sempre viva.
+// seta de fluxo, balão de quadrinho, marcador e imagem da aula. Linguagem: mangá + edição documental (manga.jsx):
+// lugar vivo atrás, objeto recortado grande, rótulo em tira de papel, manchete condensada, câmera sempre viva.
 import { createContext, useContext } from 'react';
 import { AbsoluteFill, Easing, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { APAGADO, COR, CURVAS, FONTE, MANCHETE, MARGEM, MOLAS, PUNCH, Q, TRACO, TRACO_GROSSO, TXT, textoSobre } from './tokens.js';
+import { APAGADO, COR, CURVAS, DISPLAY, FONTE, MANCHETE, MARGEM, MOLAS, PUNCH, Q, TRACO, TRACO_GROSSO, TXT, textoSobre } from './tokens.js';
 import { Cenario } from './cenas/cenario.jsx';
+import { Tira } from './manga.jsx';
+import { MidiaReal } from './midia-real.jsx';
 
 export const CenaCtx = createContext({ entradas: {}, reduz: false, base: '', cena: null, respostas: {} });
 export const useCena = () => useContext(CenaCtx);
@@ -163,12 +164,18 @@ export function useQuadroDaPalavra(gatilho) {
 // entrada: 'empurra' (de perto para o plano), 'desliza' (vem da direita), 'sobe' (vem de baixo), 'nenhuma'.
 // punch: escala máxima das batidas (1 = sem batidas). Conteúdo crítico fica entre y 27 e 693 (cabe no punch de 1,08).
 // plano: {s, x, y} controlado pela cena (zoom num ponto da composição); soma ao punch.
-export function Camera({ children, cenario = 'ceu', foco = null, escala = 1, entrada = 'empurra', deriva = 1, punch = PUNCH, plano = null, hud = null, semFundo = false }) {
+export function Camera({ children, cenario = 'ceu', foco = null, escala = 1, entrada = 'empurra', deriva = 1, punch = PUNCH, plano = null, hud = null, calma = 0.5 }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const dur = useDurCena();
   const { reduz, cena } = useCena();
-  const fundo = semFundo ? null : cena?.def?.fundo ?? cena?.props?.fundo ?? null;
+  const { base } = useCena();
+  const f0 = cena?.def?.fundo ?? cena?.props?.fundo ?? null;
+  const fundo = f0 && /[./\\]/.test(String(f0)) ? urlDaAula(base, f0) : f0;
+  // o lugar aparece nítido por um instante e sai de foco quando o primeiro elemento entra
+  const chegadas = Object.values(cena?.entradas || {}).filter((q) => Number.isFinite(q) && q > 6);
+  const q0 = chegadas.length ? Math.min(...chegadas) : 10;
+  const foraDeFoco = calma * (reduz ? 1 : 0.3 + 0.7 * prog(frame, q0 - 4, 16, 'pan'));
   const k = reduz ? 1 : spring({ frame, fps, config: MOLAS.calma, durationInFrames: 18 });
   const fx = foco ? foco.x * 100 : 50, fy = foco ? foco.y * 100 : 50;
   let tr = '';
@@ -185,26 +192,13 @@ export function Camera({ children, cenario = 'ceu', foco = null, escala = 1, ent
   const pl = plano && !reduz ? `translate(${(plano.x * (1 - plano.s)).toFixed(2)}px, ${(plano.y * (1 - plano.s)).toFixed(2)}px) scale(${plano.s.toFixed(4)})` : '';
   return (
     <AbsoluteFill style={{ background: COR.noite, overflow: 'hidden', fontFamily: FONTE, color: COR.tinta }}>
-      <Cenario nome={cenario} fundo={fundo} t={t} entrada={k} reduz={reduz} />
+      <Cenario nome={cenario} fundo={fundo} t={t} frame={frame} entrada={k} calma={foraDeFoco} semente={cena?.idx || 0} reduz={reduz} />
       <AbsoluteFill style={{ transform: `${tr} scale(${escala})`, transformOrigin: foco ? `${fx}% ${fy}%` : '50% 50%', opacity: op }}>
         {pl ? <AbsoluteFill style={{ transform: pl, transformOrigin: '0 0' }}>{children}</AbsoluteFill> : children}
         {hud}
       </AbsoluteFill>
+      <MidiaReal />
     </AbsoluteFill>
-  );
-}
-
-// ---------- lugar marcado ----------
-// "Fantasma" de um elemento que ainda vai entrar: contorno tracejado em giz sobre um véu escuro. A cena nunca
-// começa vazia (o olho já sabe onde as coisas vão aparecer) e some no quadro em que o elemento entra.
-export function Fantasma({ id, x, y, w, h, raio = 24, texto = null }) {
-  const frame = useCurrentFrame();
-  const q = useQuadro(id);
-  if (Number.isFinite(q) && frame >= q) return null;
-  return (
-    <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, boxSizing: 'border-box', borderRadius: raio, border: `7px dashed ${COR.giz}`,
-      background: 'rgba(10,23,40,.5)', opacity: 0.7, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none',
-      fontSize: Math.min(110, h * 0.5), fontWeight: 900, ...estiloContorno(7, COR.giz) }}>{texto}</div>
   );
 }
 
@@ -217,9 +211,8 @@ export function estiloContorno(contorno = MANCHETE.contorno, cor = COR.giz) {
   };
 }
 
-// Manchete em dois níveis: kicker pequeno (caixa alta, amarelo) + palavra-chave enorme, pesada, com contorno.
-// cor: cor de impacto da palavra (nome em COR, como 'giz', 'impacto', 'alerta', 'certo', ou #hex).
-// id: data-alvo da manchete (padrão 'titulo').
+// Manchete em dois níveis: kicker numa tira de tinta inclinada + palavra-chave enorme, condensada, com contorno.
+// cor: cor da palavra (nome em COR, como 'giz', 'impacto', 'alerta', 'certo', ou #hex). id: data-alvo (padrão 'titulo').
 export function Manchete({ kicker, palavra, cor = 'giz', id = 'titulo', alinhar = 'center', x = MARGEM, w = null, topo = MANCHETE.topo,
   q = 0, tamanho = null, style }) {
   const frame = useCurrentFrame();
@@ -227,20 +220,20 @@ export function Manchete({ kicker, palavra, cor = 'giz', id = 'titulo', alinhar 
   const { reduz } = useCena();
   if (!kicker && !palavra) return null;
   const pal = String(palavra || '').toUpperCase();
-  const tam = tamanho || (pal.length > 12 ? MANCHETE.palavraLonga : MANCHETE.palavra);
-  const kk = reduz ? (frame >= q ? 1 : 0) : prog(frame, q, 8, 'saida');
-  const kp = frame < q + 3 ? 0 : reduz ? 1 : spring({ frame: frame - q - 3, fps, config: MOLAS.pop, durationInFrames: 14 });
+  const tam = Math.round((tamanho ? tamanho * 1.22 : pal.length > 14 ? MANCHETE.palavraLonga : MANCHETE.palavra));
+  const kk = reduz ? (frame >= q ? 1 : 0) : prog(frame, q, 7, 'assenta');
+  const kp = frame < q + 2 ? 0 : reduz ? 1 : spring({ frame: frame - q - 2, fps, config: { damping: 15, stiffness: 210, mass: 0.7 }, durationInFrames: 12 });
   const largura = w ?? 1280 - 2 * x;
   return (
-    <Alvo id={id} style={{ position: 'absolute', left: x, top: topo, width: largura, textAlign: alinhar, lineHeight: 1, pointerEvents: 'none', ...style }}>
+    <Alvo id={id} style={{ position: 'absolute', left: x, top: topo, width: largura, textAlign: alinhar, lineHeight: 1, pointerEvents: 'none', fontFamily: DISPLAY, ...style }}>
       {kicker && (
-        <div style={{ fontSize: MANCHETE.kicker, fontWeight: 900, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 8,
-          ...estiloContorno(MANCHETE.contornoKicker, COR.impacto), opacity: kk, transform: `translateY(${(1 - kk) * -12}px)` }}>{kicker}</div>
+        <div style={{ display: 'inline-block', fontSize: MANCHETE.kicker, letterSpacing: '0.03em', textTransform: 'uppercase', lineHeight: 1.2, padding: '4px 22px 7px', marginBottom: 4, background: COR.tinta, color: COR.impacto,
+          clipPath: 'polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%)', opacity: kk > 0 ? 1 : 0, transform: `translateX(${((1 - kk) * -60).toFixed(1)}px)` }}>{kicker}</div>
       )}
       {pal && (
-        <div style={{ fontSize: tam, fontWeight: MANCHETE.peso, letterSpacing: '-0.005em', lineHeight: 1.0,
-          ...estiloContorno(MANCHETE.contorno, COR[cor] || cor), opacity: Math.min(1, kp * 1.6),
-          transform: `scale(${reduz ? 1 : 0.7 + 0.3 * kp})`, transformOrigin: alinhar === 'left' ? '0% 60%' : '50% 60%' }}>{pal}</div>
+        <div style={{ fontSize: tam, fontWeight: MANCHETE.peso, letterSpacing: '0.004em', lineHeight: 1.16,
+          ...estiloContorno(MANCHETE.contorno, COR[cor] || cor), opacity: kp > 0 ? 1 : 0,
+          transform: `scale(${reduz ? 1 : (1.24 - 0.24 * kp).toFixed(3)}) rotate(${((1 - kp) * -2).toFixed(2)}deg)`, transformOrigin: alinhar === 'left' ? '0% 60%' : '50% 60%' }}>{pal}</div>
       )}
     </Alvo>
   );
@@ -249,17 +242,12 @@ export function Manchete({ kicker, palavra, cor = 'giz', id = 'titulo', alinhar 
 // Título curto vira manchete (kicker opcional).
 export function TituloCena({ texto, kicker, cor }) {
   if (!texto && !kicker) return null;
-  return <Manchete kicker={kicker} palavra={texto} cor={cor} tamanho={String(texto || '').length > 16 ? 60 : 76} />;
+  return <Manchete kicker={kicker} palavra={texto} cor={cor} tamanho={String(texto || '').length > 16 ? 64 : 84} />;
 }
 
-// Placa de rótulo (tinta com letra giz e contorno grosso), presa a um objeto.
-export function Placa({ texto, ativo = false, cor = COR.tinta, tamanho = TXT.rotulo + 2, style }) {
-  if (!texto) return null;
-  return (
-    <div style={{ display: 'inline-block', padding: '6px 18px 8px', background: cor, color: textoSobre(cor, COR.giz), border: `${TRACO}px solid ${COR.tinta}`,
-      borderRadius: 12, fontSize: tamanho, fontWeight: 900, letterSpacing: '0.02em', lineHeight: 1.1, textTransform: 'uppercase', whiteSpace: 'nowrap',
-      boxShadow: `0 5px 0 ${COR.tinta}${ativo ? `, 0 0 0 5px ${COR.impacto}, 0 5px 0 5px ${COR.impacto}` : ''}`, ...style }}>{texto}</div>
-  );
+// Rótulo em tira de papel rasgado, presa a um objeto.
+export function Placa({ texto, ativo = false, cor = null, tamanho = TXT.tira, style, p = 1, mudo = false }) {
+  return <Tira texto={texto} tamanho={tamanho} p={p} estado={mudo ? 'mudo' : ativo ? 'atual' : 'normal'} cor={cor} style={style} />;
 }
 
 // Caixa "pintada": preenchimento chapado e contorno em tinta. A cor do texto se ajusta para continuar legível.
@@ -315,7 +303,7 @@ export function SetaFluxo({ x1, y1, x2, y2, p, curvaY = 0, cor = COR.fluxo, gros
       </svg>
       {rotulo && p > 0.6 && (
         <div style={{ position: 'absolute', left: meio.x - 170, top: meio.y + rotuloY, width: 340, textAlign: 'center',
-          fontSize: TXT.rotulo, fontWeight: 900, textTransform: 'uppercase', lineHeight: 1.05, ...estiloContorno(7, COR.giz), opacity: Math.min(1, (p - 0.6) * 2.5) }}>{rotulo}</div>
+          fontFamily: DISPLAY, fontSize: TXT.tira, textTransform: 'uppercase', lineHeight: 1.15, ...estiloContorno(8, COR.giz), opacity: Math.min(1, (p - 0.6) * 2.5) }}>{rotulo}</div>
       )}
     </div>
   );
@@ -333,7 +321,7 @@ export function Balao({ x, y, w, children, rabo = null, p = 1, cor = COR.papel, 
   return (
     <div data-alvo={alvo} style={{ position: 'absolute', left: x, top: y, width: w, transform: `scale(${s})`, transformOrigin: `${ox}px 100%`,
       opacity: p <= 0 ? 0 : Math.min(1, p * 1.5), ...style }}>
-      <div style={{ position: 'relative', background: cor, border: `${TRACO_GROSSO}px solid ${COR.tinta}`, borderRadius: 34, padding: '16px 28px 18px', boxShadow: `0 7px 0 ${COR.tinta}`,
+      <div style={{ position: 'relative', background: cor, border: `${TRACO_GROSSO}px solid ${COR.tinta}`, borderRadius: '46px 54px 48px 58px / 42px 50px 44px 40px', padding: '16px 30px 18px', boxShadow: `0 7px 0 ${COR.tinta}`,
         fontSize: tamanho, fontWeight: 800, lineHeight: 1.2, color: COR.tinta, textAlign: 'center' }}>
         {children}
         {rabo && (
@@ -344,25 +332,6 @@ export function Balao({ x, y, w, children, rabo = null, p = 1, cor = COR.papel, 
         )}
       </div>
     </div>
-  );
-}
-
-// ---------- brilhos ----------
-// Estrelinhas de 4 pontas em volta de um ponto; respiram devagar (nada pisca).
-export function Brilhos({ x, y, raio = 160, n = 4, p = 1, cor = COR.impacto }) {
-  const frame = useCurrentFrame();
-  const { reduz } = useCena();
-  if (p <= 0) return null;
-  return (
-    <svg style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible', pointerEvents: 'none' }} width="1" height="1">
-      {Array.from({ length: n }, (_, i) => {
-        const a = (i / n) * Math.PI * 2 + 0.6;
-        const bx = x + raio * Math.cos(a), by = y + raio * 0.8 * Math.sin(a);
-        const s = (14 + (i % 2) * 8) * Math.min(1, p) * (reduz ? 1 : 0.85 + 0.15 * Math.sin(frame / 20 + i));
-        return <path key={i} d={`M ${bx} ${by - s} Q ${bx} ${by} ${bx + s} ${by} Q ${bx} ${by} ${bx} ${by + s} Q ${bx} ${by} ${bx - s} ${by} Q ${bx} ${by} ${bx} ${by - s} Z`}
-          fill={cor} stroke={COR.tinta} strokeWidth={3} strokeLinejoin="round" />;
-      })}
-    </svg>
   );
 }
 

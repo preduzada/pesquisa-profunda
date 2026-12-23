@@ -11,7 +11,7 @@ const TAGS_AVATAR = new Set(['feliz', 'surpresa', 'pensando', 'timida', 'preocup
   'sai', 'volta', 'comemora', 'aceno', 'da_a_palavra']);
 // {gesto:<nome>}: clipe animado do avatar (ui-src/avatar/logica.js, GESTOS_CLIPE)
 const GESTOS_CLIPE = new Set(['comemora', 'aceno', 'pensando', 'surpresa', 'aponta', 'da_a_palavra', 'giro', 'explica_com_as_maos', 'concorda', 'discorda', 'risada', 'ideia', 'escreve_no_ar']);
-// tags do palco que não são {mostra}: {chamada} = quebra de padrão (zoom rápido + aro amarelo) para puxar a atenção de volta
+// tags do palco que não são {mostra}: {chamada} = quebra de padrão (zoom rápido + linhas de foco) para puxar a atenção de volta
 const TAGS_PALCO = new Set(['chamada', 'confete', 'fita', 'impacto']);
 // tags de expressão do Gemini TTS (mesma lista do main.js)
 const TAGS_TTS = ['laugh', 'laughter', 'laughs', 'chuckle', 'chuckles', 'giggle', 'snicker', 'sigh', 'sighs', 'breath', 'heavy breath',
@@ -99,6 +99,7 @@ function alvosDaCena(c) {
     case 'recap': itens(p.cartoes, 4).forEach((x, i) => por(idDe(x, 'cartao', i), x?.titulo)); break;
     default:
   }
+  itens(p.real, 3).forEach((r, i) => por(idDe(r, 'real', i), r?.etiqueta || 'foto real'));
   if (p.titulo) por('titulo', p.titulo);
   return out;
 }
@@ -119,7 +120,7 @@ function presetsUsados(c) {
   if (!PRESETS) { try { PRESETS = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'sophia', 'presets', 'presets.json'), 'utf8')); } catch { PRESETS = {}; } }
   if (!PRESETS.fundos) return [];
   const tem = (sec, n) => Object.prototype.hasOwnProperty.call(PRESETS[sec] || {}, n), out = [];
-  for (const f of [c.fundo, c.props?.fundo]) if (f && !/[./\\]/.test(String(f))) out.push(['fundo', f, tem('fundos', f) || tem('lacos', f)]);
+  for (const f of [c.fundo, c.props?.fundo]) if (f && !/[./\\]/.test(String(f))) out.push(['fundo', f, tem('fundos', f)]);
   if (c.transicao) out.push(['transição', c.transicao, tem('transicoes', c.transicao)]);
   const anda = (x) => {
     if (Array.isArray(x)) return x.forEach(anda);
@@ -135,6 +136,20 @@ function presetsUsados(c) {
 // Avisos que não bloqueiam: frase comprida, {mostra:x} sem elemento, id repetido ou com espaço.
 function avisosDaAula(aula) {
   const avisos = [];
+  // o lugar tem de ter a ver com a fala: cena sem fundo fica com um cenário genérico
+  const semFundo = aula.cenas.filter((c) => !(c.fundo || c.props?.fundo)).map((c) => c.id);
+  if (semFundo.length) avisos.push(`sem "fundo": ${semFundo.join(', ')}; escolha o lugar que combina com a fala ('sophia.py presets <assunto>')`);
+  const lugares = new Set(aula.cenas.map((c) => c.fundo || c.props?.fundo).filter(Boolean));
+  if (aula.cenas.length > 4 && !semFundo.length && lugares.size < 3) avisos.push(`só ${lugares.size} lugar(es) na aula toda; troque de lugar quando o assunto troca`);
+  let reais = 0;
+  aula.cenas.forEach((c) => itens(c.props?.real).forEach((r, i) => {
+    const onde = `${c.id}, real ${i}`, id = idDe(r, 'real', i); reais++;
+    if (!/^real\/[A-Za-z0-9_-]{1,60}\.(jpg|png|webp|mp4|webm)$/.test(String(r?.arquivo || ''))) avisos.push(`${onde}: "arquivo" deve ser real/<nome>.jpg, .png, .webp, .mp4 ou .webm (baixe com midia.py)`);
+    if (!String(r?.credito || '').trim()) avisos.push(`${onde}: falta "credito" (o midia.py entrega pronto)`);
+    if (!c.falas.some((f) => String(f.texto).includes(`{mostra:${id}}`))) avisos.push(`${onde}: ponha {mostra:${id}} na palavra que nomeia o que aparece`);
+    if (c.tipo === 'pergunta') avisos.push(`${onde}: não use mídia real em pergunta; ela cobre as respostas`);
+  }));
+  if (reais > 4) avisos.push(`${reais} mídias reais na aula; até 4 ainda são surpresa, mais que isso vira apresentação de slides`);
   aula.cenas.forEach((c) => {
     const p = c.props || {}, ids = new Set(alvosDaCena(c).map((a) => a.id));
     for (const [campo, nome, ok] of presetsUsados(c)) if (!ok) avisos.push(`${c.id}: ${campo} "${String(nome).slice(0, 40)}" não existe na biblioteca; veja 'sophia.py presets <assunto>'`);

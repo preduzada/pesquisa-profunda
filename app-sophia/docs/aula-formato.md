@@ -9,7 +9,7 @@ atualizado: 2026-12-20
 
 Uma aula é um JSON. O main gera o áudio de cada cena e os tempos de palavra; o palco (`ui-src/palco/`) desenha as cenas-modelo em cima desses tempos. Nenhum rebuild por aula: só JSON e, se precisar, imagens em `img/`.
 
-Exemplo completo e válido: `aulas/exemplo-cache.json`. Copie a estrutura dele. Exemplo curto que usa a biblioteca pronta (fundos, ícones, laço, transição, moldura e gestos): `aulas/primeira-aula.json`.
+Exemplo completo e válido: `aulas/exemplo-cache.json`. Copie a estrutura dele. Exemplo curto que usa a biblioteca pronta (fundos, ícones, foto real, transição, moldura e gestos): `aulas/primeira-aula/aula.json`.
 
 ## Passos para escrever uma aula
 
@@ -71,18 +71,32 @@ Exemplo completo e válido: `aulas/exemplo-cache.json`. Copie a estrutura dele. 
 | `props` | depende do tipo (tabela) |
 | `pose` | `explicando` \| `apontando` \| `mao` (pose base do avatar na cena) |
 | `falas` | lista; o main faz UMA chamada de TTS por cena com todas as falas |
-| `fundo` | opcional: nome de um fundo pronto de `sophia/presets/presets.json` (qualquer um dos 29; `sophia.py presets <assunto>` acha o que combina) ou caminho de imagem. Também vale em `props.fundo`. A imagem entra no lugar do cenário desenhado; texto e números continuam desenhados pelo palco. Nome desconhecido: fica o cenário desenhado. Use quando o lugar ajuda a explicar (ex.: `dentro-pc` no caminho do dado), e respeite a `area_livre` do preset |
+| `fundo` | **ponha em toda cena**: o lugar onde a fala acontece, um dos 29 de `sophia/presets/presets.json` (`sophia.py presets <assunto>` acha). Ele é vivo (chuva, vento, luz, profundidade) e sai de foco sozinho quando o primeiro elemento entra. Escolha pelo que está sendo dito, não pela beleza: dívida que cresce = `ondas-aero` (a onda), dinheiro guardado = `cofre-banco`. Troque de lugar quando o assunto troca; duas cenas seguidas no mesmo assunto ficam no mesmo lugar. Também aceita caminho de imagem da aula |
 
 **Biblioteca pronta** (`sophia.py presets <assunto>` acha pelo tema; o validador avisa nome errado):
-- `fundo` aceita também os fundos vivos, que se mexem de leve: `colina-laco`, `dentro-pc-laco`, `planta-azul-viva`, `espaco-rede`, `aquario-bolhas`, `mesa-noite-viva`. No máximo 2 por aula, e não em cena cheia de desenho: movimento atrás disputa a atenção.
-- `transicao` (campo da cena): `onda-tinta` cobre a tela no corte. Só em troca de bloco, 1 ou 2 por aula. Depois de `pergunta` ela é ignorada.
+- `transicao: "tinta"` (campo da cena): uma pincelada cobre a tela no corte. Só em troca de bloco, 1 ou 2 por aula. Depois de `pergunta` ela é ignorada. Sem o campo, as cenas trocam num corte diagonal de quadro de mangá.
 - `moldura` (em qualquer item com `desenho`, `icone` ou `imagem`): `monitor`, `moldura-celular`, `janela-antiga`, `polaroid`, `prancheta`, `post-it`, `cartao`, `pergaminho`, `balao-fala`, `placa-madeira`, `etiqueta`, `quadro-negro`. Uma por cena.
-- Efeitos na fala: `{impacto}` (anel no número ou na palavra-chave), `{fita}` (brilho numa descoberta), `{confete}` (conquista; o acerto na `pergunta` já solta sozinho). No máximo 1 por cena e 3 por aula.
+- Efeitos na fala: `{impacto}` e `{fita}` (choque de 2 quadros e linhas, no número ou na palavra que vira o jogo), `{confete}` (papel picado; o acerto na `pergunta` já solta sozinho). No máximo 1 por cena e 3 por aula.
+
+**Foto ou vídeo real** (`props.real`, em qualquer cena menos `pergunta`): entra na palavra, fica de 2 a 4 s e sai, como num documentário.
+```json
+"real": [{"id": "mata", "arquivo": "real/mata.jpg", "credito": "Fulana / Wikimedia Commons, CC BY 4.0", "etiqueta": "Uma mata inteira", "dur_s": 3, "foco": {"x": 0.6, "y": 0.5}}]
+```
+- Entra em `{mostra:mata}`, colado na palavra que nomeia o que aparece. Começa em duas cores, a cor abre a partir do `foco` (o assunto da foto, de 0 a 1) e a `etiqueta` (até 4 palavras faladas) é batida na tela. `jeito: "cheia"` ocupa a tela toda. Em vídeo, `inicio_s` escolhe o segundo em que o trecho começa (o som do vídeo fica mudo).
+- Use quando ver a coisa de verdade prova ou surpreende: tamanho, lugar, época, estrago, máquina, bicho. Ideia abstrata continua desenhada. De 1 a 4 por aula, nunca duas seguidas.
+- Deixe fala depois da palavra para os segundos caberem: a cena que acaba leva a foto junto.
+- Baixe com `midia.py` (veja a skill): ele só aceita licença livre e devolve `arquivo` e `credito` prontos. Olhe a prévia antes de escolher.
+
+**Direção de arte** (o palco já faz a parte dele; estas são as suas):
+1. Cada desenho é a coisa que a fala nomeia naquele instante. Se tirar a voz e o desenho não disser nada, troque o desenho.
+2. Todo item leva `icone` (ou `desenho`). Antes da palavra ele aparece em silhueta e cria a pergunta; na palavra, abre em cor. Por isso `{mostra}` vem colado na palavra certa.
+3. Repita o objeto quando a ideia é quantidade: `vezes: 3` em qualquer item.
+4. Um objeto, um papel: a árvore que foi "juro" não vira "banco" na cena seguinte.
+5. Um movimento forte por vez: chamada, impacto, tinta e foto real não caem na mesma frase.
 
 Campos opcionais em `props` de qualquer cena:
 - `kicker`: linha pequena em caixa alta acima da manchete.
 - `cor`: cor da palavra da manchete (`giz`, `impacto`, `alerta`, `certo` ou hex).
-- `cenario`: `ceu` \| `noite` \| `cozinha` \| `mesa` \| `placa` \| `quadro` \| `estrada`; cada tipo tem um padrão.
 
 ## Fala
 
@@ -111,15 +125,15 @@ Tudo entra 3 quadros antes da palavra (30 fps). `ordem: [ids]` nas props muda a 
 
 ## Tipos de cena e props
 
-Rótulos curtos: até 5 palavras, sem repetir o que ela fala. `desenho` usa a biblioteca embutida: `bancada geladeira mercado cpu cache ram ssd nuvem navegador foto relogio check x vassoura pasta lupa globo pacote raio carrinho boneco boneco-feliz boneco-cansado boneco-surpreso boneco-bravo`. `imagem` é caminho relativo à pasta da aula (`img/x.png`); use só quando nenhum desenho serve.
+Rótulos curtos: até 5 palavras, sem repetir o que ela fala. `icone` é um dos 142 desenhos de `sophia/presets/icones` (`sophia.py presets <palavra>`); `desenho` faz o mesmo e ainda aceita nomes antigos (`cpu`, `ram`, `check`, `boneco-feliz`...). `imagem` é caminho relativo à pasta da aula (`img/x.png`); use só quando nenhum desenho serve.
 
 | Tipo | Quando | Props | Ids de elemento (gatilho padrão) |
 |---|---|---|---|
-| `titulo` | abertura | `titulo`, `objetivo`, `termos?: [{id?, texto}]`, `desenho?` ou `imagem?` (herói à direita; padrão `raio`) | `titulo` (fixo), `objetivo`, `termo-<i>` (texto) |
+| `titulo` | abertura | `titulo`, `objetivo`, `termos?: [{id?, texto}]`, `desenho?` ou `imagem?` (herói à direita) | `titulo` (fixo), `objetivo`, `termo-<i>` (texto) |
 | `palavra` | definir termo, pré-treino | `palavras: [{id?, texto, destaque?, cor?}]` (1 a 3), `definicao?` | `palavra-<i>` (texto), `definicao` |
 | `metafora` | conceito abstrato = coisa do dia a dia | `titulo_esquerda?`, `titulo_direita?`, `pares: [{id?, coisa: {rotulo, desenho\|imagem}, conceito: {rotulo, desenho?}}]` (até 3) | `<id>` (coisa.rotulo), `<id>.conceito` (conceito.rotulo) |
 | `diagrama` | partes e relações | `titulo?`, `nos: [{id, rotulo, x, y, desenho?, cor?}]` (x,y de 0 a 1), `setas: [{id?, de, para, rotulo?, curva?}]` | `<id>` (rotulo), `seta-<i>` (rotulo) |
-| `numero` | quantidade, porcentagem | `valor`, `prefixo?`, `sufixo?`, `casas?`, `rotulo`, `fonte?`, `titulo?`, `objeto?` (`contador` padrão \| `cilindros` \| `medidor` \| `calendario`); com `cilindros`: `base: {rotulo, valor}` e `rotulo_valor` | `valor` (a contagem TERMINA nessa palavra), `rotulo` |
+| `numero` | quantidade, porcentagem | `valor`, `prefixo?`, `sufixo?`, `casas?`, `rotulo`, `fonte?`, `titulo?`, `objeto?` (`contador` padrão \| `pilhas` \| `medidor` \| `calendario`); com `pilhas`: `base: {rotulo, valor, icone}` e `rotulo_valor` (o objeto da base se repete até dar o valor; bom de 2 a 10 vezes); com `medidor`: porcentagem em 20 figuras, `icone_valor` diz qual | `valor` (a contagem TERMINA nessa palavra), `rotulo` |
 | `versus` | mito x fato, A x B | `titulo?`, `esquerda: {titulo, texto, desenho?, cor?}`, `direita: {titulo, texto, destaque?, desenho?}` (os desenhos ficam grandes; o X do `risco` cai sobre o desenho do mito e o texto do mito ganha um risco), `riscar?: true`, `destacar?: false` | `esquerda`, `risco` (se riscar), `direita`, `destaque` |
 | `passos` | procedimento, exemplo resolvido | `titulo?`, `passos: [{id?, texto, desenho?}]` (até 5) | `passo-<i>` (sem padrão: use `{mostra}` em "primeiro/depois/por fim") |
 | `lista` | 3 a 5 itens falados em sequência | `titulo?`, `itens: [{id?, texto, desenho?}]` | `item-<i>` (texto) |
@@ -131,12 +145,12 @@ Rótulos curtos: até 5 palavras, sem repetir o que ela fala. `desenho` usa a bi
 | `recap` | fechamento | `titulo?`, `cartoes: [{id?, titulo, texto, desenho?}]` (1 a 4) | `cartao-<i>` (titulo) |
 
 Props extras, todas opcionais (o `validarAula` aceita sem aviso; os ids de `data-alvo` não mudam):
-- Qualquer visual com `desenho`: pode trocar por `icone` (nome de arquivo de `sophia/presets/icones`, sem extensão); entra com o mesmo contorno em tinta e a mesma sombra dos desenhos.
+- Qualquer visual com `desenho`: pode trocar por `icone` (nome de arquivo de `sophia/presets/icones`, sem extensão).
 - `titulo`: `gancho: {lento, rapido, gatilho, lento_fim?, rapido_fim?}`: duas janelas do mesmo site, a 1ª carrega devagar e a 2ª abre de uma vez na palavra `gatilho`; `lento_fim` e `rapido_fim` são as placas depois do gatilho.
-- `metafora`: `layout: 'distancia'` (perto para longe sobre um fundo), `fundo` (nome de fundo dos presets), `coisa.ancora: {x, y, w, h}` de 0 a 1 (a coisa já está desenhada no fundo; a câmera vai até ela) e `coisa.lugar: 'fora'` (fica atrás de uma porta que abre para a rua). Nos conceitos, cada coisa recebe a placa `COISA = CONCEITO` no próprio lugar.
-- `palavra`: cada item aceita `desenho`, `icone`, `imagem` e `selo` (nome de ícone); vira carta virada com `?` que mostra o objeto na palavra dita. A `definicao` se parte em uma frase por carta.
+- `metafora`: `layout: 'distancia'` (perto para longe sobre um fundo), `fundo` (nome de fundo dos presets), `coisa.ancora: {x, y, w, h}` de 0 a 1 (a coisa já está desenhada no fundo; a câmera vai até ela) e `coisa.lugar: 'fora'` (aparece num quadro que se abre na parede e mostra a rua). Nos conceitos, cada coisa recebe a placa `COISA = CONCEITO` no próprio lugar.
+- `palavra`: cada item aceita `desenho`, `icone`, `imagem` e `selo` (nome de ícone); vira um quadro de mangá com a silhueta, que abre na palavra dita. A `definicao` se parte em uma frase por carta.
 - `pergunta`: `opcoes_desenho: [nomes]`, uma figura por opção, mostradas enquanto ela pergunta e depois dentro dos botões.
-- `numero` com `cilindros`: `base.desenho`, `desenho_valor` e `icone_valor` (figura ao lado de cada cilindro).
+- `numero` com `pilhas` e mais de 10 vezes: `icone_valor` é a figura grande do valor, com a área na proporção (`cilindros` é o nome antigo de `pilhas`).
 
 `cor` aceita nome da paleta (`ceuClaro`, `ambar`, `ambarClaro`, `grama`, `gramaLuz`, `agua`, `face`, `azul`, `perigo`) ou hex. Nada de roxo.
 

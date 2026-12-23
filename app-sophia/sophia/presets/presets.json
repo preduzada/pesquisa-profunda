@@ -1,160 +1,31 @@
 {
  "fundos": {
-  "colina": {
-   "arquivo": "fundos/colina.jpg",
-   "uso": "abertura, recapitulação, fecho",
-   "area_livre": "terço de cima",
-   "cor_media": "#305482"
-  },
-  "dentro-pc": {
-   "arquivo": "fundos/dentro-pc.jpg",
-   "uso": "hardware, memória, processador",
-   "area_livre": "terço de cima",
-   "cor_media": "#2A517E"
-  },
-  "cozinha": {
-   "arquivo": "fundos/cozinha.jpg",
-   "uso": "analogias de casa (geladeira = cache)",
-   "area_livre": "metade esquerda",
-   "cor_media": "#334458"
-  },
-  "mercado": {
-   "arquivo": "fundos/mercado.jpg",
-   "uso": "analogias de buscar longe, estoque",
-   "area_livre": "terço de cima",
-   "cor_media": "#3C536F"
-  },
-  "servidores": {
-   "arquivo": "fundos/servidores.jpg",
-   "uso": "servidor, nuvem, banco de dados",
-   "area_livre": "centro e terço de cima",
-   "cor_media": "#0E3460"
-  },
   "arquivo": {
    "arquivo": "fundos/arquivo.jpg",
    "uso": "armazenamento, disco, histórico",
-   "area_livre": "terço de cima",
-   "cor_media": "#403A3A"
-  },
-  "espaco": {
-   "arquivo": "fundos/espaco.jpg",
-   "uso": "internet, rede global, escala",
-   "area_livre": "metade de cima",
-   "cor_media": "#193C46"
-  },
-  "planta-azul": {
-   "arquivo": "fundos/planta-azul.jpg",
-   "uso": "diagramas, passos, comparação",
-   "area_livre": "centro 70%",
-   "cor_media": "#00317F"
-  },
-  "mapa-cidade": {
-   "arquivo": "fundos/mapa-cidade.jpg",
-   "uso": "rotas, redes, caminhos",
-   "area_livre": "sem área livre: use com caixa",
-   "cor_media": "#4A7055"
-  },
-  "mesa-noite": {
-   "arquivo": "fundos/mesa-noite.jpg",
-   "uso": "computador pessoal, estudo, programar",
    "area_livre": "metade esquerda",
-   "cor_media": "#343F51"
-  },
-  "sala-de-aula": {
-   "arquivo": "fundos/sala-de-aula.jpg",
-   "uso": "escola, estudo, como aprender, aula introdutória",
-   "area_livre": "metade esquerda, acima das carteiras",
-   "cor_media": "#2C374A",
+   "cor_media": "#5B472C",
    "tags": [
-    "escola",
-    "sala de aula",
-    "estudo",
-    "aprender",
-    "educação",
-    "professor",
-    "aluno",
-    "geografia",
-    "didática",
-    "prova"
-   ]
-  },
-  "laboratorio": {
-   "arquivo": "fundos/laboratorio.jpg",
-   "uso": "química, biologia, experimento, método científico, teste de hipótese",
-   "area_livre": "terço de cima, entre os armários",
-   "cor_media": "#273F5A",
-   "tags": [
-    "laboratório",
-    "ciência",
-    "química",
-    "biologia",
-    "experimento",
-    "pesquisa",
-    "microscópio",
-    "hipótese",
-    "teste",
-    "remédio"
-   ]
-  },
-  "corpo-por-dentro": {
-   "arquivo": "fundos/corpo-por-dentro.jpg",
-   "uso": "sangue, circulação, imunidade, transporte de coisas por um canal",
-   "area_livre": "centro 60%",
-   "cor_media": "#392030",
-   "tags": [
-    "corpo humano",
-    "sangue",
-    "circulação",
-    "veia",
-    "célula",
-    "imunidade",
-    "anatomia",
-    "medicina",
-    "saúde",
-    "biologia"
-   ]
-  },
-  "consultorio": {
-   "arquivo": "fundos/consultorio.jpg",
-   "uso": "saúde, consulta, sintomas, diagnóstico (também de problema técnico)",
-   "area_livre": "metade direita",
-   "cor_media": "#283B53",
-   "tags": [
-    "consultório",
-    "médico",
-    "saúde",
-    "consulta",
-    "diagnóstico",
-    "sintoma",
-    "exame",
-    "clínica",
-    "psicologia",
-    "enfermagem"
-   ]
-  },
-  "escritorio": {
-   "arquivo": "fundos/escritorio.jpg",
-   "uso": "trabalho, empresa, gestão, carreira, produtividade, burocracia",
-   "area_livre": "metade direita",
-   "cor_media": "#213652",
-   "tags": [
-    "escritório",
-    "trabalho",
-    "empresa",
-    "negócios",
-    "carreira",
-    "gestão",
-    "produtividade",
-    "reunião",
-    "documentos",
-    "administração"
-   ]
+    "documento",
+    "caixa",
+    "história",
+    "guardar"
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0.12,
+     0.0,
+     0.62,
+     0.95
+    ]
+   }
   },
   "cofre-banco": {
    "arquivo": "fundos/cofre-banco.jpg",
    "uso": "dinheiro, poupança, juros, segurança, senha, guardar algo de valor",
-   "area_livre": "40% da esquerda",
-   "cor_media": "#23364C",
+   "area_livre": "metade esquerda, na parede lisa",
+   "cor_media": "#6B462A",
    "tags": [
     "banco",
     "cofre",
@@ -166,139 +37,256 @@
     "segurança",
     "senha",
     "criptografia"
-   ]
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0.3,
+     0.15,
+     0.85,
+     0.95
+    ],
+    "luzes": [
+     [
+      0.74,
+      0.24,
+      0.28,
+      0.35
+     ]
+    ]
+   }
   },
-  "loja": {
-   "arquivo": "fundos/loja.jpg",
-   "uso": "comércio, vendas, preço, cliente, marketing, estoque pequeno",
-   "area_livre": "metade direita, acima da cesta",
-   "cor_media": "#313C4A",
+  "colina": {
+   "arquivo": "fundos/colina.jpg",
+   "uso": "abertura, recapitulação, fecho, tempo que passa",
+   "area_livre": "metade esquerda, no céu",
+   "cor_media": "#70533E",
    "tags": [
-    "loja",
-    "comércio",
-    "vendas",
-    "marketing",
-    "cliente",
-    "preço",
-    "lucro",
-    "balcão",
-    "empreender",
-    "estoque"
-   ]
-  },
-  "rua-cidade": {
-   "arquivo": "fundos/rua-cidade.jpg",
-   "uso": "vida na cidade, vizinhança, sociedade, trânsito, endereço",
-   "area_livre": "metade de cima",
-   "cor_media": "#254980",
-   "tags": [
-    "rua",
-    "cidade",
-    "bairro",
-    "sociedade",
-    "trânsito",
-    "urbanismo",
-    "vizinhos",
-    "endereço",
-    "economia",
-    "cotidiano"
-   ]
-  },
-  "floresta": {
-   "arquivo": "fundos/floresta.jpg",
-   "uso": "natureza, ecossistema, evolução, explorar o desconhecido",
-   "area_livre": "centro 55%, um pouco acima do meio",
-   "cor_media": "#174055",
-   "tags": [
-    "floresta",
-    "natureza",
-    "ecologia",
-    "meio ambiente",
+    "tempo",
+    "pôr do sol",
     "árvore",
-    "animais",
-    "evolução",
-    "botânica",
-    "explorar",
-    "sobrevivência"
-   ]
+    "abertura",
+    "fecho"
+   ],
+   "vivo": {
+    "clima": "folhas",
+    "regiao": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "balanca": [
+     [
+      0,
+      0.5,
+      0.42,
+      1,
+      0.009
+     ],
+     [
+      0.58,
+      0,
+      1,
+      0.42,
+      0.006
+     ]
+    ]
+   }
   },
-  "fundo-do-mar": {
-   "arquivo": "fundos/fundo-do-mar.jpg",
-   "uso": "oceano, vida marinha, profundidade, ir fundo num assunto, camadas",
-   "area_livre": "metade de cima",
-   "cor_media": "#1E4374",
+  "consultorio": {
+   "arquivo": "fundos/consultorio.jpg",
+   "uso": "saúde, consulta, sintomas, diagnóstico (também de problema técnico)",
+   "area_livre": "parede da direita",
+   "cor_media": "#8C867E",
    "tags": [
-    "mar",
-    "oceano",
-    "fundo do mar",
-    "peixe",
-    "coral",
-    "profundidade",
-    "mergulho",
-    "pressão",
-    "água",
-    "aprofundar"
-   ]
+    "consultório",
+    "médico",
+    "saúde",
+    "consulta",
+    "diagnóstico",
+    "sintoma",
+    "exame",
+    "clínica",
+    "psicologia",
+    "enfermagem"
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0.2,
+     0.1,
+     0.95,
+     0.9
+    ],
+    "balanca": [
+     [
+      0.72,
+      0.05,
+      1,
+      0.62,
+      0.005
+     ],
+     [
+      0.34,
+      0.12,
+      0.62,
+      0.42,
+      0.004
+     ]
+    ]
+   }
   },
-  "montanha-trilha": {
-   "arquivo": "fundos/montanha-trilha.jpg",
-   "uso": "meta, progresso, etapas até o topo, esforço, relevo",
-   "area_livre": "metade esquerda, metade de cima",
-   "cor_media": "#284D62",
+  "corpo-por-dentro": {
+   "arquivo": "fundos/corpo-por-dentro.jpg",
+   "uso": "sangue, circulação, imunidade, transporte de coisas por um canal",
+   "area_livre": "centro",
+   "cor_media": "#6C0B16",
    "tags": [
-    "montanha",
-    "trilha",
-    "meta",
-    "objetivo",
-    "progresso",
-    "etapas",
-    "desafio",
-    "hábito",
-    "geografia",
-    "jornada"
-   ]
+    "corpo humano",
+    "sangue",
+    "circulação",
+    "veia",
+    "célula",
+    "imunidade",
+    "anatomia",
+    "medicina",
+    "saúde",
+    "biologia"
+   ],
+   "vivo": {
+    "clima": "celulas",
+    "regiao": [
+     -1,
+     -1,
+     2,
+     2
+    ]
+   }
   },
-  "museu-antigo": {
-   "arquivo": "fundos/museu-antigo.jpg",
-   "uso": "história antiga, Grécia, Roma, Egito, arte, origem das coisas",
-   "area_livre": "metade de cima, entre as colunas",
-   "cor_media": "#263C58",
+  "cozinha": {
+   "arquivo": "fundos/cozinha.jpg",
+   "uso": "analogias de casa (geladeira = cache)",
+   "area_livre": "parede da esquerda",
+   "cor_media": "#867456",
    "tags": [
-    "museu",
-    "história",
-    "antiguidade",
-    "Grécia",
-    "Roma",
-    "Egito",
-    "arte",
-    "arqueologia",
-    "filosofia",
-    "origem"
-   ]
+    "casa",
+    "comida",
+    "geladeira",
+    "fogão",
+    "receita"
+   ],
+   "vivo": {
+    "clima": "vapor",
+    "regiao": [
+     0.67,
+     0.12,
+     0.83,
+     0.46
+    ],
+    "balanca": [
+     [
+      0.3,
+      0.12,
+      0.62,
+      0.44,
+      0.004
+     ]
+    ]
+   }
   },
-  "tribunal": {
-   "arquivo": "fundos/tribunal.jpg",
-   "uso": "lei, direito, julgamento, argumento contra e a favor, decisão",
-   "area_livre": "terço de cima, entre as colunas",
-   "cor_media": "#3A3438",
+  "dentro-pc": {
+   "arquivo": "fundos/dentro-pc.jpg",
+   "uso": "hardware, memória, processador",
+   "area_livre": "centro e metade esquerda",
+   "cor_media": "#33373A",
    "tags": [
-    "tribunal",
-    "justiça",
-    "lei",
-    "direito",
-    "juiz",
-    "julgamento",
-    "contrato",
-    "argumento",
-    "debate",
-    "ética"
-   ]
+    "computador",
+    "processador",
+    "memória",
+    "hardware"
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0.1,
+     0.2,
+     0.9,
+     0.9
+    ],
+    "forca": 0.6,
+    "luzes": [
+     [
+      0.75,
+      0.83,
+      0.16,
+      0.6
+     ]
+    ]
+   }
+  },
+  "escritorio": {
+   "arquivo": "fundos/escritorio.jpg",
+   "uso": "trabalho, empresa, gestão, carreira, produtividade, burocracia",
+   "area_livre": "parede da direita",
+   "cor_media": "#534443",
+   "tags": [
+    "escritório",
+    "trabalho",
+    "empresa",
+    "negócios",
+    "carreira",
+    "gestão",
+    "produtividade",
+    "reunião",
+    "documentos",
+    "administração"
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0.15,
+     0.2,
+     0.6,
+     1
+    ]
+   }
+  },
+  "espaco": {
+   "arquivo": "fundos/espaco.jpg",
+   "uso": "internet, satélite, astronomia, escala",
+   "area_livre": "metade esquerda",
+   "cor_media": "#11141E",
+   "tags": [
+    "satélite",
+    "planeta",
+    "terra",
+    "internet"
+   ],
+   "vivo": {
+    "clima": "estrelas",
+    "regiao": [
+     -1,
+     -1,
+     2,
+     2
+    ],
+    "luzes": [
+     [
+      0.735,
+      0.36,
+      0.05,
+      1.2
+     ]
+    ],
+    "camera": 1.3
+   }
   },
   "fabrica": {
    "arquivo": "fundos/fabrica.jpg",
    "uso": "processo em etapas, linha de montagem, automação, produção em série",
-   "area_livre": "metade de cima, entre a viga e os braços",
-   "cor_media": "#102D4E",
+   "area_livre": "centro, entre a esteira e a máquina",
+   "cor_media": "#483C39",
    "tags": [
     "fábrica",
     "indústria",
@@ -310,31 +298,360 @@
     "produção",
     "esteira",
     "pipeline"
-   ]
+   ],
+   "vivo": {
+    "clima": "brasa",
+    "regiao": [
+     0.42,
+     0.05,
+     1,
+     0.95
+    ],
+    "luzes": [
+     [
+      0.77,
+      0.55,
+      0.22,
+      0.6
+     ],
+     [
+      0.95,
+      0.48,
+      0.2,
+      0.6
+     ]
+    ]
+   }
   },
-  "palco-teatro": {
-   "arquivo": "fundos/palco-teatro.jpg",
-   "uso": "apresentar uma ideia, revelação, história contada, falar em público",
-   "area_livre": "centro 60%",
-   "cor_media": "#372F3B",
+  "floresta": {
+   "arquivo": "fundos/floresta.jpg",
+   "uso": "natureza, ecossistema, evolução, explorar o desconhecido",
+   "area_livre": "centro",
+   "cor_media": "#574C3B",
    "tags": [
-    "teatro",
-    "palco",
-    "apresentação",
-    "revelação",
-    "falar em público",
-    "literatura",
-    "cinema",
-    "música",
-    "cultura",
-    "narrativa"
-   ]
+    "floresta",
+    "natureza",
+    "ecologia",
+    "meio ambiente",
+    "árvore",
+    "animais",
+    "evolução",
+    "botânica",
+    "explorar",
+    "sobrevivência"
+   ],
+   "vivo": {
+    "clima": "folhas",
+    "regiao": [
+     -1,
+     -1,
+     2,
+     2
+    ],
+    "balanca": [
+     [
+      0.6,
+      0.5,
+      1,
+      0.98,
+      0.005
+     ]
+    ]
+   }
+  },
+  "fundo-do-mar": {
+   "arquivo": "fundos/fundo-do-mar.jpg",
+   "uso": "oceano, vida marinha, profundidade, ir fundo num assunto, camadas",
+   "area_livre": "metade esquerda, na água",
+   "cor_media": "#254659",
+   "tags": [
+    "mar",
+    "oceano",
+    "fundo do mar",
+    "peixe",
+    "coral",
+    "profundidade",
+    "mergulho",
+    "pressão",
+    "água",
+    "aprofundar"
+   ],
+   "vivo": {
+    "clima": "bolhas",
+    "regiao": [
+     -1,
+     -1,
+     2,
+     2
+    ],
+    "balanca": [
+     [
+      0.66,
+      0.58,
+      0.94,
+      1,
+      0.009
+     ]
+    ]
+   }
+  },
+  "laboratorio": {
+   "arquivo": "fundos/laboratorio.jpg",
+   "uso": "química, biologia, experimento, método científico, teste de hipótese",
+   "area_livre": "parede da esquerda",
+   "cor_media": "#7A614C",
+   "tags": [
+    "laboratório",
+    "ciência",
+    "química",
+    "biologia",
+    "experimento",
+    "pesquisa",
+    "microscópio",
+    "hipótese",
+    "teste",
+    "remédio"
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0.1,
+     0.15,
+     0.75,
+     1
+    ],
+    "balanca": [
+     [
+      0.48,
+      0.2,
+      0.75,
+      0.5,
+      0.004
+     ]
+    ]
+   }
+  },
+  "loja": {
+   "arquivo": "fundos/loja.jpg",
+   "uso": "comércio, vendas, preço, cliente, marketing, estoque pequeno",
+   "area_livre": "parede da direita",
+   "cor_media": "#625A53",
+   "tags": [
+    "loja",
+    "comércio",
+    "vendas",
+    "marketing",
+    "cliente",
+    "preço",
+    "lucro",
+    "balcão",
+    "empreender",
+    "estoque"
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0.55,
+     0.05,
+     1,
+     0.8
+    ],
+    "luzes": [
+     [
+      0.66,
+      0.3,
+      0.22,
+      0.35
+     ]
+    ]
+   }
+  },
+  "mapa-cidade": {
+   "arquivo": "fundos/mapa-cidade.jpg",
+   "uso": "cidade, geografia, rotas, redes, transporte, comércio",
+   "area_livre": "terço de cima, no céu",
+   "cor_media": "#7C797A",
+   "tags": [
+    "cidade",
+    "porto",
+    "rio",
+    "ponte",
+    "geografia",
+    "comércio"
+   ],
+   "vivo": {
+    "clima": "folhas",
+    "regiao": [
+     -1,
+     -1,
+     2,
+     2
+    ],
+    "forca": 0.7
+   }
+  },
+  "mercado": {
+   "arquivo": "fundos/mercado.jpg",
+   "uso": "analogias de buscar longe, estoque",
+   "area_livre": "centro, entre as barracas",
+   "cor_media": "#7A6761",
+   "tags": [
+    "feira",
+    "fruta",
+    "compra",
+    "estoque",
+    "comida"
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0.35,
+     0.1,
+     0.95,
+     0.95
+    ],
+    "balanca": [
+     [
+      0,
+      0.0,
+      0.46,
+      0.34,
+      0.004
+     ],
+     [
+      0.72,
+      0.2,
+      1,
+      0.46,
+      0.004
+     ]
+    ]
+   }
+  },
+  "mesa-noite": {
+   "arquivo": "fundos/mesa-noite.jpg",
+   "uso": "computador pessoal, estudo, programar",
+   "area_livre": "parede da esquerda",
+   "cor_media": "#36363A",
+   "tags": [
+    "estudo",
+    "computador",
+    "noite",
+    "programar",
+    "rotina"
+   ],
+   "vivo": {
+    "clima": "chuva",
+    "regiao": [
+     0.35,
+     0.07,
+     0.74,
+     0.5
+    ],
+    "balanca": [
+     [
+      0.64,
+      0.0,
+      0.85,
+      0.5,
+      -0.012
+     ],
+     [
+      0.03,
+      0.15,
+      0.28,
+      0.48,
+      -0.004
+     ]
+    ],
+    "luzes": [
+     [
+      0.88,
+      0.28,
+      0.3,
+      0.2
+     ]
+    ]
+   }
+  },
+  "montanha-trilha": {
+   "arquivo": "fundos/montanha-trilha.jpg",
+   "uso": "meta, progresso, etapas até o topo, esforço, relevo",
+   "area_livre": "metade esquerda, no céu",
+   "cor_media": "#9C666C",
+   "tags": [
+    "montanha",
+    "trilha",
+    "meta",
+    "objetivo",
+    "progresso",
+    "etapas",
+    "desafio",
+    "hábito",
+    "geografia",
+    "jornada"
+   ],
+   "vivo": {
+    "clima": "folhas",
+    "regiao": [
+     -1,
+     -1,
+     2,
+     2
+    ],
+    "forca": 0.6,
+    "balanca": [
+     [
+      0.55,
+      0.3,
+      1,
+      0.8,
+      0.006
+     ]
+    ]
+   }
+  },
+  "museu-antigo": {
+   "arquivo": "fundos/museu-antigo.jpg",
+   "uso": "história antiga, Grécia, Roma, Egito, arte, origem das coisas",
+   "area_livre": "centro, entre as colunas",
+   "cor_media": "#907F6D",
+   "tags": [
+    "museu",
+    "história",
+    "antiguidade",
+    "Grécia",
+    "Roma",
+    "Egito",
+    "arte",
+    "arqueologia",
+    "filosofia",
+    "origem"
+   ],
+   "vivo": {
+    "clima": "folhas",
+    "regiao": [
+     -1,
+     -1,
+     2,
+     2
+    ],
+    "balanca": [
+     [
+      0.0,
+      0.05,
+      0.42,
+      0.75,
+      -0.004
+     ]
+    ]
+   }
   },
   "oficina": {
    "arquivo": "fundos/oficina.jpg",
    "uso": "consertar, construir, ferramentas, mecânica, mão na massa",
-   "area_livre": "metade esquerda, acima da bancada",
-   "cor_media": "#2B384A",
+   "area_livre": "parede do fundo",
+   "cor_media": "#616157",
    "tags": [
     "oficina",
     "ferramentas",
@@ -346,31 +663,99 @@
     "manutenção",
     "faça você mesmo",
     "engenharia"
-   ]
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0,
+     0.2,
+     0.75,
+     1
+    ]
+   }
   },
-  "quadro-negro": {
-   "arquivo": "fundos/quadro-negro.jpg",
-   "uso": "explicação passo a passo, conta, fórmula, esquema, resumo",
-   "area_livre": "centro 70%",
-   "cor_media": "#22453E",
+  "ondas-aero": {
+   "arquivo": "fundos/ondas-aero.jpg",
+   "uso": "força, risco, crise, virada, algo que cresce",
+   "area_livre": "metade esquerda",
+   "cor_media": "#293D5F",
    "tags": [
-    "quadro-negro",
-    "lousa",
-    "matemática",
-    "fórmula",
-    "física",
-    "explicação",
-    "esquema",
-    "gramática",
-    "exercício",
-    "resumo"
-   ]
+    "mar",
+    "onda",
+    "crise",
+    "risco",
+    "força",
+    "virada",
+    "tempestade",
+    "crescer"
+   ],
+   "vivo": {
+    "clima": "borrifo",
+    "regiao": [
+     0.2,
+     0.05,
+     1.2,
+     1.1
+    ],
+    "balanca": [
+     [
+      0,
+      0.4,
+      1,
+      1.1,
+      0.008
+     ]
+    ]
+   }
+  },
+  "palco-teatro": {
+   "arquivo": "fundos/palco-teatro.jpg",
+   "uso": "apresentar uma ideia, revelação, história contada, falar em público",
+   "area_livre": "centro, no pano do fundo",
+   "cor_media": "#432E26",
+   "tags": [
+    "teatro",
+    "palco",
+    "apresentação",
+    "revelação",
+    "falar em público",
+    "literatura",
+    "cinema",
+    "música",
+    "cultura",
+    "narrativa"
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0.4,
+     0.0,
+     0.95,
+     0.85
+    ],
+    "balanca": [
+     [
+      0.03,
+      0.0,
+      0.27,
+      0.72,
+      -0.006
+     ],
+     [
+      0.82,
+      0,
+      0.98,
+      0.72,
+      -0.006
+     ]
+    ]
+   }
   },
   "papel-quadriculado": {
    "arquivo": "fundos/papel-quadriculado.jpg",
-   "uso": "gráfico, geometria, desenho técnico, rascunho, planejamento",
-   "area_livre": "centro 65%",
-   "cor_media": "#0A2543",
+   "uso": "planejar, medir, desenhar, projeto",
+   "area_livre": "centro, na folha",
+   "cor_media": "#957D69",
    "tags": [
     "papel quadriculado",
     "gráfico",
@@ -382,1797 +767,225 @@
     "medida",
     "desenho",
     "estatística"
-   ]
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0.1,
+     0.05,
+     0.8,
+     0.8
+    ],
+    "forca": 0.6,
+    "camera": 0.6
+   }
   },
-  "ondas-aero": {
-   "arquivo": "fundos/ondas-aero.jpg",
-   "uso": "fundo neutro para qualquer assunto, abertura, número grande, frase",
-   "area_livre": "metade de cima",
-   "cor_media": "#0A4375",
+  "planta-azul": {
+   "arquivo": "fundos/planta-azul.jpg",
+   "uso": "diagramas, passos, comparação",
+   "area_livre": "centro, na folha azul",
+   "cor_media": "#3B2F36",
    "tags": [
-    "neutro",
-    "abstrato",
-    "abertura",
-    "capa",
-    "frase",
-    "número",
-    "transição",
-    "genérico",
-    "onda",
-    "fecho"
-   ]
+    "projeto",
+    "plano",
+    "diagrama",
+    "engenharia"
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0.35,
+     0.02,
+     0.85,
+     0.75
+    ],
+    "luzes": [
+     [
+      0.72,
+      0.12,
+      0.3,
+      0.22
+     ]
+    ]
+   }
+  },
+  "quadro-negro": {
+   "arquivo": "fundos/quadro-negro.jpg",
+   "uso": "explicação passo a passo, conta, fórmula, esquema, resumo",
+   "area_livre": "centro, no quadro",
+   "cor_media": "#344A40",
+   "tags": [
+    "quadro-negro",
+    "lousa",
+    "matemática",
+    "fórmula",
+    "física",
+    "explicação",
+    "esquema",
+    "gramática",
+    "exercício",
+    "resumo"
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "camera": 0.6
+   }
+  },
+  "rua-cidade": {
+   "arquivo": "fundos/rua-cidade.jpg",
+   "uso": "vida na cidade, vizinhança, sociedade, trânsito, endereço",
+   "area_livre": "centro, no céu",
+   "cor_media": "#68717C",
+   "tags": [
+    "rua",
+    "cidade",
+    "bairro",
+    "sociedade",
+    "trânsito",
+    "urbanismo",
+    "vizinhos",
+    "endereço",
+    "economia",
+    "cotidiano"
+   ],
+   "vivo": {
+    "clima": "folhas",
+    "regiao": [
+     -1,
+     -1,
+     2,
+     2
+    ],
+    "balanca": [
+     [
+      0.1,
+      0.45,
+      0.36,
+      0.98,
+      0.005
+     ]
+    ]
+   }
+  },
+  "sala-de-aula": {
+   "arquivo": "fundos/sala-de-aula.jpg",
+   "uso": "escola, estudo, como aprender, aula introdutória",
+   "area_livre": "metade esquerda, no quadro",
+   "cor_media": "#7B5226",
+   "tags": [
+    "escola",
+    "sala de aula",
+    "estudo",
+    "aprender",
+    "educação",
+    "professor",
+    "aluno",
+    "geografia",
+    "didática",
+    "prova"
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0.05,
+     0.1,
+     0.95,
+     1
+    ],
+    "balanca": [
+     [
+      0.6,
+      0.15,
+      0.77,
+      0.5,
+      -0.01
+     ],
+     [
+      0.88,
+      0,
+      1,
+      0.55,
+      -0.01
+     ]
+    ]
+   }
+  },
+  "servidores": {
+   "arquivo": "fundos/servidores.jpg",
+   "uso": "servidor, nuvem, banco de dados",
+   "area_livre": "centro do corredor",
+   "cor_media": "#3A3E41",
+   "tags": [
+    "nuvem",
+    "servidor",
+    "internet",
+    "dados"
+   ],
+   "vivo": {
+    "clima": "vapor",
+    "regiao": [
+     0.1,
+     0.5,
+     0.95,
+     1.05
+    ],
+    "luzes": [
+     [
+      0.25,
+      0.5,
+      0.1,
+      0.9
+     ],
+     [
+      0.9,
+      0.5,
+      0.16,
+      0.8
+     ]
+    ]
+   }
+  },
+  "tribunal": {
+   "arquivo": "fundos/tribunal.jpg",
+   "uso": "lei, direito, julgamento, argumento contra e a favor, decisão",
+   "area_livre": "parede da esquerda",
+   "cor_media": "#4E4747",
+   "tags": [
+    "tribunal",
+    "justiça",
+    "lei",
+    "direito",
+    "juiz",
+    "julgamento",
+    "contrato",
+    "argumento",
+    "debate",
+    "ética"
+   ],
+   "vivo": {
+    "clima": "poeira",
+    "regiao": [
+     0.02,
+     0.05,
+     0.8,
+     1
+    ]
+   }
   }
  },
  "icones": {
-  "chip": {
-   "arquivo": "icones/chip.png",
-   "w": 383,
-   "h": 384
-  },
-  "gaveteiro": {
-   "arquivo": "icones/gaveteiro.png",
-   "w": 384,
-   "h": 361
-  },
-  "pasta": {
-   "arquivo": "icones/pasta.png",
-   "w": 384,
-   "h": 359
-  },
-  "disco": {
-   "arquivo": "icones/disco.png",
-   "w": 283,
-   "h": 384
-  },
-  "cronometro": {
-   "arquivo": "icones/cronometro.png",
-   "w": 304,
-   "h": 384
-  },
-  "lupa": {
-   "arquivo": "icones/lupa.png",
-   "w": 379,
-   "h": 384
-  },
-  "nuvem": {
-   "arquivo": "icones/nuvem.png",
-   "w": 384,
-   "h": 259
-  },
-  "chave": {
-   "arquivo": "icones/chave.png",
-   "w": 380,
-   "h": 384
-  },
-  "lampada": {
-   "arquivo": "icones/lampada.png",
-   "w": 234,
-   "h": 384
-  },
-  "banco-dados": {
-   "arquivo": "icones/banco-dados.png",
-   "w": 341,
-   "h": 384
-  },
-  "servidor": {
-   "arquivo": "icones/servidor.png",
-   "w": 289,
-   "h": 384
-  },
-  "roteador": {
-   "arquivo": "icones/roteador.png",
-   "w": 384,
-   "h": 313
-  },
-  "celular": {
-   "arquivo": "icones/celular.png",
-   "w": 232,
-   "h": 384
-  },
-  "notebook": {
-   "arquivo": "icones/notebook.png",
-   "w": 384,
-   "h": 295
-  },
-  "cadeado": {
-   "arquivo": "icones/cadeado.png",
-   "w": 310,
-   "h": 384
-  },
-  "cesta": {
-   "arquivo": "icones/cesta.png",
-   "w": 384,
-   "h": 357
-  },
-  "geladeira": {
-   "arquivo": "icones/geladeira.png",
-   "w": 243,
-   "h": 384
-  },
-  "ampulheta": {
-   "arquivo": "icones/ampulheta.png",
-   "w": 233,
-   "h": 384
-  },
-  "seta": {
-   "arquivo": "icones/seta.png",
-   "w": 384,
-   "h": 326
-  },
   "alerta": {
-   "arquivo": "icones/alerta.png",
-   "w": 384,
-   "h": 333
-  },
-  "certo": {
-   "arquivo": "icones/certo.png",
-   "w": 384,
-   "h": 334
-  },
-  "errado": {
-   "arquivo": "icones/errado.png",
-   "w": 379,
-   "h": 384
-  },
-  "trofeu": {
-   "arquivo": "icones/trofeu.png",
-   "w": 384,
-   "h": 327
-  },
-  "foguete": {
-   "arquivo": "icones/foguete.png",
-   "w": 328,
-   "h": 384
-  },
-  "cerebro": {
-   "arquivo": "icones/cerebro.png",
-   "w": 384,
-   "h": 350
-  },
-  "balao": {
-   "arquivo": "icones/balao.png",
-   "w": 384,
-   "h": 319
-  },
-  "rapido": {
-   "arquivo": "icones/rapido.png",
-   "w": 316,
-   "h": 384
-  },
-  "cofrinho": {
-   "arquivo": "icones/cofrinho.png",
-   "w": 360,
-   "h": 384,
-   "familia": "dinheiro",
-   "uso": "poupança, guardar aos poucos",
-   "tags": [
-    "poupança",
-    "guardar dinheiro",
-    "economia",
-    "porquinho",
-    "reserva",
-    "investimento"
-   ]
-  },
-  "moedas": {
-   "arquivo": "icones/moedas.png",
-   "w": 339,
-   "h": 384,
-   "familia": "dinheiro",
-   "uso": "preço, custo, troco",
-   "tags": [
-    "moeda",
-    "dinheiro",
-    "custo",
-    "preço",
-    "valor",
-    "salário",
-    "lucro"
-   ]
-  },
-  "dinheiro": {
-   "arquivo": "icones/dinheiro.png",
-   "w": 384,
-   "h": 295,
-   "familia": "dinheiro",
-   "uso": "pagamento, renda, capital",
-   "tags": [
-    "dinheiro",
-    "cédula",
-    "nota",
-    "pagamento",
-    "renda",
-    "salário",
-    "orçamento"
-   ]
-  },
-  "carteira": {
-   "arquivo": "icones/carteira.png",
-   "w": 384,
-   "h": 353,
-   "familia": "dinheiro",
-   "uso": "gastos pessoais, orçamento do mês",
-   "tags": [
-    "carteira",
-    "gastos",
-    "bolso",
-    "orçamento",
-    "finanças pessoais"
-   ]
-  },
-  "cartao-banco": {
-   "arquivo": "icones/cartao-banco.png",
-   "w": 384,
-   "h": 281,
-   "familia": "dinheiro",
-   "uso": "crédito, compra on-line, dívida",
-   "tags": [
-    "cartão",
-    "crédito",
-    "débito",
-    "dívida",
-    "compra online",
-    "juros"
-   ]
-  },
-  "cofre": {
-   "arquivo": "icones/cofre.png",
-   "w": 384,
-   "h": 380,
-   "familia": "dinheiro",
-   "uso": "guardar com segurança, patrimônio, dado protegido",
-   "tags": [
-    "cofre",
-    "segurança",
-    "guardar",
-    "patrimônio",
-    "proteção",
-    "senha"
-   ]
-  },
-  "banco": {
-   "arquivo": "icones/banco.png",
-   "w": 384,
-   "h": 374,
-   "familia": "dinheiro",
-   "uso": "instituição, governo, empréstimo",
-   "tags": [
-    "banco",
-    "instituição",
-    "governo",
-    "museu",
-    "empréstimo",
-    "economia",
-    "tribunal"
-   ]
-  },
-  "grafico-barras": {
-   "arquivo": "icones/grafico-barras.png",
-   "w": 384,
-   "h": 350,
-   "familia": "dinheiro",
-   "uso": "crescimento, resultado, estatística",
-   "tags": [
-    "gráfico",
-    "crescimento",
-    "estatística",
-    "resultado",
-    "vendas",
-    "dados",
-    "inflação"
-   ]
-  },
-  "sacola": {
-   "arquivo": "icones/sacola.png",
-   "w": 361,
-   "h": 384,
-   "familia": "dinheiro",
-   "uso": "compra, varejo, consumo",
-   "tags": [
-    "sacola",
-    "compras",
-    "loja",
-    "varejo",
-    "consumo",
-    "cliente",
-    "produto"
-   ]
-  },
-  "coracao": {
-   "arquivo": "icones/coracao.png",
-   "w": 299,
-   "h": 384,
-   "familia": "saude",
-   "uso": "circulação, coração como órgão, cuidado",
-   "tags": [
-    "coração",
-    "circulação",
-    "sangue",
-    "órgão",
-    "saúde",
-    "cuidado",
-    "amor"
-   ]
-  },
-  "pulmoes": {
-   "arquivo": "icones/pulmoes.png",
-   "w": 384,
-   "h": 371,
-   "familia": "saude",
-   "uso": "respiração, oxigênio",
-   "tags": [
-    "pulmão",
-    "respiração",
-    "oxigênio",
-    "ar",
-    "órgão",
-    "asma"
-   ]
-  },
-  "cerebro-azul": {
-   "arquivo": "icones/cerebro-azul.png",
-   "w": 384,
-   "h": 350,
-   "familia": "saude",
-   "uso": "mente, memória, aprender (substitui o cerebro roxo)",
-   "tags": [
-    "cérebro",
-    "mente",
-    "memória",
-    "aprender",
-    "neurologia",
-    "psicologia",
-    "TDAH",
-    "inteligência"
-   ]
-  },
-  "osso": {
-   "arquivo": "icones/osso.png",
-   "w": 359,
-   "h": 384,
-   "familia": "saude",
-   "uso": "esqueleto, estrutura, fratura",
-   "tags": [
-    "osso",
-    "esqueleto",
-    "estrutura",
-    "corpo",
-    "fratura",
-    "cálcio"
-   ]
-  },
-  "dente": {
-   "arquivo": "icones/dente.png",
-   "w": 327,
-   "h": 384,
-   "familia": "saude",
-   "uso": "higiene, dentista, mastigação",
-   "tags": [
-    "dente",
-    "dentista",
-    "higiene",
-    "boca",
-    "cárie",
-    "digestão"
-   ]
-  },
-  "remedio": {
-   "arquivo": "icones/remedio.png",
-   "w": 384,
-   "h": 355,
-   "familia": "saude",
-   "uso": "tratamento, dose, solução",
-   "tags": [
-    "remédio",
-    "comprimido",
-    "cápsula",
-    "tratamento",
-    "dose",
-    "farmácia",
-    "cura"
-   ]
-  },
-  "estetoscopio": {
-   "arquivo": "icones/estetoscopio.png",
-   "w": 343,
-   "h": 384,
-   "familia": "saude",
-   "uso": "médico, diagnóstico, examinar",
-   "tags": [
-    "estetoscópio",
-    "médico",
-    "consulta",
-    "diagnóstico",
-    "exame",
-    "hospital"
-   ]
-  },
-  "termometro": {
-   "arquivo": "icones/termometro.png",
-   "w": 349,
-   "h": 384,
-   "familia": "saude",
-   "uso": "temperatura, febre, medir",
-   "tags": [
-    "termômetro",
-    "temperatura",
-    "febre",
-    "calor",
-    "medir",
-    "clima"
-   ]
-  },
-  "olho": {
-   "arquivo": "icones/olho.png",
-   "w": 384,
-   "h": 383,
-   "familia": "saude",
-   "uso": "visão, observar, atenção",
-   "tags": [
-    "olho",
-    "visão",
-    "ver",
-    "observar",
-    "atenção",
-    "percepção",
-    "anatomia"
-   ]
-  },
-  "livro": {
-   "arquivo": "icones/livro.png",
-   "w": 384,
-   "h": 250,
-   "familia": "escola",
-   "uso": "leitura, conteúdo, teoria",
-   "tags": [
-    "livro",
-    "leitura",
-    "estudo",
-    "teoria",
-    "literatura",
-    "conhecimento"
-   ]
-  },
-  "pilha-livros": {
-   "arquivo": "icones/pilha-livros.png",
-   "w": 384,
-   "h": 369,
-   "familia": "escola",
-   "uso": "muito conteúdo, biblioteca, fontes",
-   "tags": [
-    "livros",
-    "pilha",
-    "biblioteca",
-    "conteúdo",
-    "pesquisa",
-    "fontes",
-    "acúmulo"
-   ]
-  },
-  "caderno": {
-   "arquivo": "icones/caderno.png",
-   "w": 313,
-   "h": 384,
-   "familia": "escola",
-   "uso": "anotar, exercício, resumo",
-   "tags": [
-    "caderno",
-    "anotação",
-    "exercício",
-    "resumo",
-    "lição",
-    "escrever"
-   ]
-  },
-  "lapis": {
-   "arquivo": "icones/lapis.png",
-   "w": 323,
-   "h": 384,
-   "familia": "escola",
-   "uso": "escrever, rascunho, editar",
-   "tags": [
-    "lápis",
-    "escrever",
-    "desenhar",
-    "rascunho",
-    "editar",
-    "redação"
-   ]
-  },
-  "caneta": {
-   "arquivo": "icones/caneta.png",
-   "w": 350,
-   "h": 384,
-   "familia": "escola",
-   "uso": "assinar, versão final, contrato",
-   "tags": [
-    "caneta",
-    "assinar",
-    "escrever",
-    "contrato",
-    "final"
-   ]
-  },
-  "mochila": {
-   "arquivo": "icones/mochila.png",
-   "w": 382,
-   "h": 384,
-   "familia": "escola",
-   "uso": "escola, levar consigo, memória de trabalho",
-   "tags": [
-    "mochila",
-    "escola",
-    "aluno",
-    "carregar",
-    "bagagem",
-    "memória de trabalho"
-   ]
-  },
-  "capelo": {
-   "arquivo": "icones/capelo.png",
-   "w": 384,
-   "h": 290,
-   "familia": "escola",
-   "uso": "formatura, conclusão, especialista",
-   "tags": [
-    "capelo",
-    "formatura",
-    "diploma",
-    "faculdade",
-    "conclusão",
-    "curso"
-   ]
-  },
-  "calculadora": {
-   "arquivo": "icones/calculadora.png",
-   "w": 334,
-   "h": 384,
-   "familia": "escola",
-   "uso": "matemática, conta, cálculo",
-   "tags": [
-    "calculadora",
-    "matemática",
-    "conta",
-    "cálculo",
-    "soma",
-    "contabilidade"
-   ]
-  },
-  "globo-terrestre": {
-   "arquivo": "icones/globo-terrestre.png",
-   "w": 313,
-   "h": 384,
-   "familia": "escola",
-   "uso": "geografia, mundo, países",
-   "tags": [
-    "globo",
-    "geografia",
-    "mundo",
-    "países",
-    "Terra",
-    "mapa",
-    "internacional"
-   ]
-  },
-  "maca": {
-   "arquivo": "icones/maca.png",
-   "w": 331,
-   "h": 384,
-   "familia": "comida",
-   "uso": "fruta, exemplo de unidade, gravidade",
-   "tags": [
-    "maçã",
-    "fruta",
-    "alimento",
-    "saudável",
-    "gravidade",
-    "unidade"
-   ]
-  },
-  "pao": {
-   "arquivo": "icones/pao.png",
-   "w": 384,
-   "h": 316,
-   "familia": "comida",
-   "uso": "receita, produção, carboidrato",
-   "tags": [
-    "pão",
-    "trigo",
-    "padaria",
-    "receita",
-    "carboidrato",
-    "alimento"
-   ]
-  },
-  "queijo": {
-   "arquivo": "icones/queijo.png",
-   "w": 384,
-   "h": 347,
-   "familia": "comida",
-   "uso": "laticínio, fermentação, fatia",
-   "tags": [
-    "queijo",
-    "leite",
-    "laticínio",
-    "fermentação",
-    "fatia",
-    "gordura"
-   ]
-  },
-  "ovo-frito": {
-   "arquivo": "icones/ovo-frito.png",
-   "w": 384,
-   "h": 309,
-   "familia": "comida",
-   "uso": "proteína, transformação pelo calor",
-   "tags": [
-    "ovo",
-    "proteína",
-    "fritar",
-    "café da manhã",
-    "calor",
-    "transformação"
-   ]
-  },
-  "cenoura": {
-   "arquivo": "icones/cenoura.png",
-   "w": 375,
-   "h": 384,
-   "familia": "comida",
-   "uso": "vegetal, vitamina, incentivo",
-   "tags": [
-    "cenoura",
-    "legume",
-    "vegetal",
-    "vitamina",
-    "horta",
-    "incentivo"
-   ]
-  },
-  "cafe": {
-   "arquivo": "icones/cafe.png",
-   "w": 384,
-   "h": 306,
-   "familia": "comida",
-   "uso": "pausa, energia, rotina da manhã",
-   "tags": [
-    "café",
-    "xícara",
-    "pausa",
-    "cafeína",
-    "energia",
-    "manhã",
-    "bebida quente"
-   ]
-  },
-  "pizza": {
-   "arquivo": "icones/pizza.png",
-   "w": 384,
-   "h": 340,
-   "familia": "comida",
-   "uso": "frações, dividir em partes",
-   "tags": [
-    "pizza",
-    "fração",
-    "dividir",
-    "partes",
-    "porcentagem",
-    "comida"
-   ]
-  },
-  "copo-agua": {
-   "arquivo": "icones/copo-agua.png",
-   "w": 293,
-   "h": 384,
-   "familia": "comida",
-   "uso": "hidratação, volume, capacidade",
-   "tags": [
-    "água",
-    "copo",
-    "hidratação",
-    "volume",
-    "capacidade",
-    "líquido",
-    "beber"
-   ]
-  },
-  "panela": {
-   "arquivo": "icones/panela.png",
-   "w": 384,
-   "h": 310,
-   "familia": "comida",
-   "uso": "cozinhar, processo, mistura",
-   "tags": [
-    "panela",
-    "cozinhar",
-    "receita",
-    "processo",
-    "mistura",
-    "calor",
-    "ferver"
-   ]
-  },
-  "casa": {
-   "arquivo": "icones/casa.png",
-   "w": 384,
-   "h": 382,
-   "familia": "casa",
-   "uso": "lar, endereço, base",
-   "tags": [
-    "casa",
-    "lar",
-    "moradia",
-    "endereço",
-    "imóvel",
-    "família",
-    "início"
-   ]
-  },
-  "porta": {
-   "arquivo": "icones/porta.png",
-   "w": 276,
-   "h": 384,
-   "familia": "casa",
-   "uso": "entrada, acesso, oportunidade, porta de rede",
-   "tags": [
-    "porta",
-    "entrada",
-    "saída",
-    "acesso",
-    "oportunidade",
-    "porta de rede"
-   ]
-  },
-  "cama": {
-   "arquivo": "icones/cama.png",
-   "w": 384,
-   "h": 330,
-   "familia": "casa",
-   "uso": "sono, descanso, modo de espera",
-   "tags": [
-    "cama",
-    "sono",
-    "dormir",
-    "descanso",
-    "noite",
-    "suspensão"
-   ]
-  },
-  "sofa": {
-   "arquivo": "icones/sofa.png",
-   "w": 384,
-   "h": 277,
-   "familia": "casa",
-   "uso": "conforto, sala, lazer",
-   "tags": [
-    "sofá",
-    "sala",
-    "conforto",
-    "lazer",
-    "móvel",
-    "descanso"
-   ]
-  },
-  "torneira": {
-   "arquivo": "icones/torneira.png",
-   "w": 327,
-   "h": 384,
-   "familia": "casa",
-   "uso": "fluxo, vazão, água",
-   "tags": [
-    "torneira",
-    "água",
-    "fluxo",
-    "vazão",
-    "largura de banda",
-    "desperdício"
-   ]
-  },
-  "tomada": {
-   "arquivo": "icones/tomada.png",
-   "w": 384,
-   "h": 271,
-   "familia": "casa",
-   "uso": "energia, ligar, eletricidade",
-   "tags": [
-    "tomada",
-    "plugue",
-    "energia",
-    "eletricidade",
-    "ligar",
-    "conexão"
-   ]
-  },
-  "vassoura": {
-   "arquivo": "icones/vassoura.png",
-   "w": 320,
-   "h": 384,
-   "familia": "casa",
-   "uso": "limpar, organizar, faxina",
-   "tags": [
-    "vassoura",
-    "limpar",
-    "faxina",
-    "organizar",
-    "limpeza de cache"
-   ]
-  },
-  "maquina-lavar": {
-   "arquivo": "icones/maquina-lavar.png",
-   "w": 325,
-   "h": 384,
-   "familia": "casa",
-   "uso": "ciclo, processo automático, lavar",
-   "tags": [
-    "máquina de lavar",
-    "ciclo",
-    "lavar",
-    "roupa",
-    "processo",
-    "automático"
-   ]
-  },
-  "lixeira": {
-   "arquivo": "icones/lixeira.png",
-   "w": 336,
-   "h": 384,
-   "familia": "casa",
-   "uso": "descartar, apagar, reciclar",
-   "tags": [
-    "lixeira",
-    "lixo",
-    "apagar",
-    "descartar",
-    "excluir",
-    "reciclar"
-   ]
-  },
-  "maleta": {
-   "arquivo": "icones/maleta.png",
-   "w": 384,
-   "h": 375,
-   "familia": "trabalho",
-   "uso": "trabalho, negócio, carreira",
-   "tags": [
-    "maleta",
-    "trabalho",
-    "negócio",
-    "carreira",
-    "emprego",
-    "empresa"
-   ]
-  },
-  "impressora": {
-   "arquivo": "icones/impressora.png",
-   "w": 384,
-   "h": 321,
-   "familia": "trabalho",
-   "uso": "imprimir, saída, periférico",
-   "tags": [
-    "impressora",
-    "imprimir",
-    "papel",
-    "periférico",
-    "escritório",
-    "saída"
-   ]
-  },
-  "documento": {
-   "arquivo": "icones/documento.png",
-   "w": 317,
-   "h": 384,
-   "familia": "trabalho",
-   "uso": "arquivo, contrato, relatório",
-   "tags": [
-    "documento",
-    "arquivo",
-    "contrato",
-    "relatório",
-    "papel",
-    "texto"
-   ]
-  },
-  "cracha": {
-   "arquivo": "icones/cracha.png",
-   "w": 248,
-   "h": 384,
-   "familia": "trabalho",
-   "uso": "identidade, permissão, funcionário",
-   "tags": [
-    "crachá",
-    "identidade",
-    "permissão",
-    "acesso",
-    "funcionário",
-    "login"
-   ]
-  },
-  "engrenagem": {
-   "arquivo": "icones/engrenagem.png",
-   "w": 384,
-   "h": 377,
-   "familia": "trabalho",
-   "uso": "configuração, mecanismo, como funciona",
-   "tags": [
-    "engrenagem",
-    "configuração",
-    "mecanismo",
-    "funcionamento",
-    "máquina",
-    "ajustes"
-   ]
-  },
-  "martelo": {
-   "arquivo": "icones/martelo.png",
-   "w": 328,
-   "h": 384,
-   "familia": "trabalho",
-   "uso": "construir, consertar, ferramenta",
-   "tags": [
-    "martelo",
-    "construir",
-    "consertar",
-    "ferramenta",
-    "obra",
-    "prego"
-   ]
-  },
-  "chave-inglesa": {
-   "arquivo": "icones/chave-inglesa.png",
-   "w": 352,
-   "h": 384,
-   "familia": "trabalho",
-   "uso": "manutenção, ajuste, conserto",
-   "tags": [
-    "chave inglesa",
-    "manutenção",
-    "ajuste",
-    "conserto",
-    "ferramenta",
-    "mecânica"
-   ]
-  },
-  "capacete": {
-   "arquivo": "icones/capacete.png",
-   "w": 384,
-   "h": 294,
-   "familia": "trabalho",
-   "uso": "segurança do trabalho, obra, em construção",
-   "tags": [
-    "capacete",
-    "segurança",
-    "obra",
-    "construção",
-    "engenharia",
-    "proteção"
-   ]
-  },
-  "cadeira-escritorio": {
-   "arquivo": "icones/cadeira-escritorio.png",
-   "w": 293,
-   "h": 384,
-   "familia": "trabalho",
-   "uso": "escritório, cargo, posto de trabalho",
-   "tags": [
-    "cadeira",
-    "escritório",
-    "cargo",
-    "vaga",
-    "posto",
-    "ergonomia"
-   ]
-  },
-  "sol": {
-   "arquivo": "icones/sol.png",
-   "w": 384,
-   "h": 382,
-   "familia": "natureza",
-   "uso": "dia, energia, calor",
-   "tags": [
-    "sol",
-    "dia",
-    "luz",
-    "calor",
-    "verão",
-    "energia solar",
-    "clima"
-   ]
-  },
-  "lua": {
-   "arquivo": "icones/lua.png",
-   "w": 355,
-   "h": 384,
-   "familia": "natureza",
-   "uso": "noite, sono, fases",
-   "tags": [
-    "lua",
-    "noite",
-    "sono",
-    "fases",
-    "maré",
-    "astronomia"
-   ]
-  },
-  "chuva": {
-   "arquivo": "icones/chuva.png",
-   "w": 384,
-   "h": 349,
-   "familia": "natureza",
-   "uso": "água, clima, ciclo da água",
-   "tags": [
-    "chuva",
-    "nuvem",
-    "água",
-    "clima",
-    "tempo",
-    "ciclo da água"
-   ]
-  },
-  "fogo": {
-   "arquivo": "icones/fogo.png",
-   "w": 321,
-   "h": 384,
-   "familia": "natureza",
-   "uso": "calor, combustão, urgência",
-   "tags": [
-    "fogo",
-    "chama",
-    "calor",
-    "combustão",
-    "energia",
-    "urgência",
-    "perigo"
-   ]
-  },
-  "floco-neve": {
-   "arquivo": "icones/floco-neve.png",
-   "w": 354,
-   "h": 384,
-   "familia": "natureza",
-   "uso": "frio, congelar, inverno",
-   "tags": [
-    "floco de neve",
-    "frio",
-    "gelo",
-    "inverno",
-    "congelar",
-    "ar-condicionado"
-   ]
-  },
-  "arvore": {
-   "arquivo": "icones/arvore.png",
-   "w": 375,
-   "h": 384,
-   "familia": "natureza",
-   "uso": "crescimento, estrutura em árvore, floresta",
-   "tags": [
-    "árvore",
-    "floresta",
-    "crescimento",
-    "natureza",
-    "ramificação",
-    "hierarquia"
-   ]
-  },
-  "folha": {
-   "arquivo": "icones/folha.png",
-   "w": 339,
-   "h": 384,
-   "familia": "natureza",
-   "uso": "planta, fotossíntese, ecologia",
-   "tags": [
-    "folha",
-    "planta",
-    "fotossíntese",
-    "ecologia",
-    "sustentável",
-    "verde"
-   ]
-  },
-  "flor": {
-   "arquivo": "icones/flor.png",
-   "w": 314,
-   "h": 384,
-   "familia": "natureza",
-   "uso": "polinização, primavera, beleza",
-   "tags": [
-    "flor",
-    "primavera",
-    "polinização",
-    "jardim",
-    "reprodução",
-    "beleza"
-   ]
-  },
-  "montanha": {
-   "arquivo": "icones/montanha.png",
-   "w": 384,
-   "h": 295,
-   "familia": "natureza",
-   "uso": "desafio, relevo, objetivo alto",
-   "tags": [
-    "montanha",
-    "relevo",
-    "desafio",
-    "meta",
-    "geografia",
-    "altitude"
-   ]
-  },
-  "carro": {
-   "arquivo": "icones/carro.png",
-   "w": 384,
-   "h": 287,
-   "familia": "transporte",
-   "uso": "transporte, velocidade, analogia de motor",
-   "tags": [
-    "carro",
-    "automóvel",
-    "transporte",
-    "velocidade",
-    "motor",
-    "trânsito"
-   ]
-  },
-  "onibus": {
-   "arquivo": "icones/onibus.png",
-   "w": 384,
-   "h": 294,
-   "familia": "transporte",
-   "uso": "levar muitos de uma vez, transporte público",
-   "tags": [
-    "ônibus",
-    "transporte público",
-    "passageiros",
-    "lote",
-    "barramento"
-   ]
-  },
-  "bicicleta": {
-   "arquivo": "icones/bicicleta.png",
-   "w": 384,
-   "h": 279,
-   "familia": "transporte",
-   "uso": "esforço próprio, hábito, equilíbrio",
-   "tags": [
-    "bicicleta",
-    "pedalar",
-    "equilíbrio",
-    "hábito",
-    "exercício",
-    "aprender"
-   ]
-  },
-  "aviao": {
-   "arquivo": "icones/aviao.png",
-   "w": 384,
-   "h": 235,
-   "familia": "transporte",
-   "uso": "viagem longa, rapidez, exportação",
-   "tags": [
-    "avião",
-    "viagem",
-    "voo",
-    "rápido",
-    "internacional",
-    "turismo"
-   ]
-  },
-  "trem": {
-   "arquivo": "icones/trem.png",
-   "w": 384,
-   "h": 257,
-   "familia": "transporte",
-   "uso": "sequência, vagões, linha",
-   "tags": [
-    "trem",
-    "vagão",
-    "sequência",
-    "trilho",
-    "linha",
-    "fila",
-    "revolução industrial"
-   ]
-  },
-  "navio": {
-   "arquivo": "icones/navio.png",
-   "w": 384,
-   "h": 292,
-   "familia": "transporte",
-   "uso": "carga, comércio, contêiner",
-   "tags": [
-    "navio",
-    "carga",
-    "contêiner",
-    "comércio",
-    "exportação",
-    "mar",
-    "Docker"
-   ]
-  },
-  "caminhao": {
-   "arquivo": "icones/caminhao.png",
-   "w": 384,
-   "h": 317,
-   "familia": "transporte",
-   "uso": "entrega, logística, download",
-   "tags": [
-    "caminhão",
-    "entrega",
-    "frete",
-    "logística",
-    "carga",
-    "transporte de dados"
-   ]
-  },
-  "mala-viagem": {
-   "arquivo": "icones/mala-viagem.png",
-   "w": 233,
-   "h": 384,
-   "familia": "transporte",
-   "uso": "viagem, levar, pacote",
-   "tags": [
-    "mala",
-    "viagem",
-    "bagagem",
-    "férias",
-    "pacote",
-    "mudança"
-   ]
-  },
-  "semaforo": {
-   "arquivo": "icones/semaforo.png",
-   "w": 171,
-   "h": 384,
-   "familia": "transporte",
-   "uso": "parar e seguir, regra, controle",
-   "tags": [
-    "semáforo",
-    "trânsito",
-    "parar",
-    "seguir",
-    "regra",
-    "controle",
-    "sinal"
-   ]
-  },
-  "envelope": {
-   "arquivo": "icones/envelope.png",
-   "w": 384,
-   "h": 283,
-   "familia": "comunicacao",
-   "uso": "e-mail, mensagem, pacote de dados",
-   "tags": [
-    "envelope",
-    "e-mail",
-    "carta",
-    "mensagem",
-    "correio",
-    "pacote de dados"
-   ]
-  },
-  "telefone": {
-   "arquivo": "icones/telefone.png",
-   "w": 354,
-   "h": 384,
-   "familia": "comunicacao",
-   "uso": "ligação, atendimento, contato",
-   "tags": [
-    "telefone",
-    "ligação",
-    "contato",
-    "atendimento",
-    "conversa",
-    "suporte"
-   ]
-  },
-  "megafone": {
-   "arquivo": "icones/megafone.png",
-   "w": 384,
-   "h": 365,
-   "familia": "comunicacao",
-   "uso": "anúncio, marketing, avisar",
-   "tags": [
-    "megafone",
-    "anúncio",
-    "marketing",
-    "avisar",
-    "divulgação",
-    "propaganda"
-   ]
-  },
-  "microfone": {
-   "arquivo": "icones/microfone.png",
-   "w": 248,
-   "h": 384,
-   "familia": "comunicacao",
-   "uso": "voz, gravação, podcast",
-   "tags": [
-    "microfone",
-    "voz",
-    "gravação",
-    "podcast",
-    "falar",
-    "entrevista",
-    "som"
-   ]
-  },
-  "fone-ouvido": {
-   "arquivo": "icones/fone-ouvido.png",
-   "w": 364,
-   "h": 384,
-   "familia": "comunicacao",
-   "uso": "ouvir, foco, música",
-   "tags": [
-    "fone",
-    "ouvir",
-    "música",
-    "foco",
-    "áudio",
-    "som"
-   ]
-  },
-  "camera": {
-   "arquivo": "icones/camera.png",
-   "w": 384,
-   "h": 323,
-   "familia": "comunicacao",
-   "uso": "foto, registro, imagem",
-   "tags": [
-    "câmera",
-    "foto",
-    "imagem",
-    "registro",
-    "fotografia",
-    "lente"
-   ]
-  },
-  "antena": {
-   "arquivo": "icones/antena.png",
-   "w": 325,
-   "h": 384,
-   "familia": "comunicacao",
-   "uso": "sinal, transmissão, rádio",
-   "tags": [
-    "antena",
-    "sinal",
-    "transmissão",
-    "rádio",
-    "satélite",
-    "Wi-Fi",
-    "receber"
-   ]
-  },
-  "pessoa": {
-   "arquivo": "icones/pessoa.png",
-   "w": 326,
-   "h": 384,
-   "familia": "comunicacao",
-   "uso": "usuário, cliente, indivíduo",
-   "tags": [
-    "pessoa",
-    "usuário",
-    "cliente",
-    "aluno",
-    "perfil",
-    "conta"
-   ]
-  },
-  "grupo": {
-   "arquivo": "icones/grupo.png",
-   "w": 384,
-   "h": 310,
-   "familia": "comunicacao",
-   "uso": "equipe, sociedade, público",
-   "tags": [
-    "grupo",
-    "equipe",
-    "pessoas",
-    "sociedade",
-    "público",
-    "comunidade",
-    "time"
-   ]
-  },
-  "microscopio": {
-   "arquivo": "icones/microscopio.png",
-   "w": 286,
-   "h": 384,
-   "familia": "ciencia",
-   "uso": "ver o muito pequeno, investigar",
-   "tags": [
-    "microscópio",
-    "ciência",
-    "laboratório",
-    "biologia",
-    "célula",
-    "investigar"
-   ]
-  },
-  "frasco": {
-   "arquivo": "icones/frasco.png",
-   "w": 324,
-   "h": 384,
-   "familia": "ciencia",
-   "uso": "química, experimento, mistura",
-   "tags": [
-    "frasco",
-    "química",
-    "experimento",
-    "laboratório",
-    "mistura",
-    "reação",
-    "teste"
-   ]
-  },
-  "atomo": {
-   "arquivo": "icones/atomo.png",
-   "w": 357,
-   "h": 384,
-   "familia": "ciencia",
-   "uso": "matéria, física, partícula",
-   "tags": [
-    "átomo",
-    "física",
-    "química",
-    "partícula",
-    "matéria",
-    "elétron",
-    "energia nuclear"
-   ]
-  },
-  "dna": {
-   "arquivo": "icones/dna.png",
-   "w": 249,
-   "h": 384,
-   "familia": "ciencia",
-   "uso": "genética, herança, código",
-   "tags": [
-    "DNA",
-    "genética",
-    "gene",
-    "herança",
-    "biologia",
-    "evolução",
-    "código"
-   ]
-  },
-  "ima": {
-   "arquivo": "icones/ima.png",
-   "w": 384,
-   "h": 366,
-   "familia": "ciencia",
-   "uso": "atração, magnetismo",
-   "tags": [
-    "ímã",
-    "magnetismo",
-    "atração",
-    "polo",
-    "física",
-    "atrair clientes"
-   ]
-  },
-  "telescopio": {
-   "arquivo": "icones/telescopio.png",
-   "w": 338,
-   "h": 384,
-   "familia": "ciencia",
-   "uso": "ver longe, astronomia, futuro",
-   "tags": [
-    "telescópio",
-    "astronomia",
-    "espaço",
-    "observar",
-    "longe",
-    "visão de futuro"
-   ]
-  },
-  "planeta": {
-   "arquivo": "icones/planeta.png",
-   "w": 384,
-   "h": 292,
-   "familia": "ciencia",
-   "uso": "espaço, sistema solar, órbita",
-   "tags": [
-    "planeta",
-    "espaço",
-    "sistema solar",
-    "órbita",
-    "astronomia",
-    "anel"
-   ]
-  },
-  "balanca": {
-   "arquivo": "icones/balanca.png",
-   "w": 384,
-   "h": 358,
-   "familia": "ciencia",
-   "uso": "comparar, justiça, equilíbrio",
-   "tags": [
-    "balança",
-    "comparar",
-    "justiça",
-    "direito",
-    "equilíbrio",
-    "peso",
-    "decisão"
-   ]
-  },
-  "celula": {
-   "arquivo": "icones/celula.png",
-   "w": 384,
-   "h": 367,
-   "familia": "ciencia",
-   "uso": "biologia, unidade da vida",
-   "tags": [
-    "célula",
-    "biologia",
-    "núcleo",
-    "organela",
-    "vida",
-    "corpo"
-   ]
-  },
-  "rosto-feliz": {
-   "arquivo": "icones/rosto-feliz.png",
-   "w": 377,
-   "h": 384,
-   "familia": "emocoes",
-   "uso": "alegria, satisfação, acerto",
-   "tags": [
-    "feliz",
-    "alegria",
-    "sorriso",
-    "satisfação",
-    "emoção",
-    "bom"
-   ]
-  },
-  "rosto-triste": {
-   "arquivo": "icones/rosto-triste.png",
-   "w": 382,
-   "h": 384,
-   "familia": "emocoes",
-   "uso": "tristeza, frustração, perda",
-   "tags": [
-    "triste",
-    "tristeza",
-    "frustração",
-    "perda",
-    "emoção",
-    "ruim"
-   ]
-  },
-  "rosto-bravo": {
-   "arquivo": "icones/rosto-bravo.png",
-   "w": 383,
-   "h": 384,
-   "familia": "emocoes",
-   "uso": "raiva, conflito, irritação",
-   "tags": [
-    "raiva",
-    "bravo",
-    "irritação",
-    "conflito",
-    "emoção",
-    "estresse"
-   ]
-  },
-  "rosto-surpreso": {
-   "arquivo": "icones/rosto-surpreso.png",
-   "w": 382,
-   "h": 384,
-   "familia": "emocoes",
-   "uso": "surpresa, espanto, descoberta",
-   "tags": [
-    "surpresa",
-    "espanto",
-    "susto",
-    "descoberta",
-    "emoção",
-    "curiosidade"
-   ]
-  },
-  "coracao-partido": {
-   "arquivo": "icones/coracao-partido.png",
-   "w": 384,
-   "h": 325,
-   "familia": "emocoes",
-   "uso": "decepção, término, perda",
-   "tags": [
-    "coração partido",
-    "decepção",
-    "término",
-    "perda",
-    "tristeza",
-    "saudade"
-   ]
-  },
-  "quebra-cabeca": {
-   "arquivo": "icones/quebra-cabeca.png",
-   "w": 384,
-   "h": 382,
-   "familia": "emocoes",
-   "uso": "encaixe, parte do todo, resolver",
-   "tags": [
-    "quebra-cabeça",
-    "peça",
-    "encaixe",
-    "solução",
-    "problema",
-    "integração"
-   ]
-  },
-  "escudo": {
-   "arquivo": "icones/escudo.png",
-   "w": 332,
-   "h": 384,
-   "familia": "emocoes",
-   "uso": "proteção, defesa, imunidade",
-   "tags": [
-    "escudo",
-    "proteção",
-    "defesa",
-    "segurança",
-    "antivírus",
-    "imunidade"
-   ]
-  },
-  "estrela": {
-   "arquivo": "icones/estrela.png",
-   "w": 384,
-   "h": 361,
-   "familia": "emocoes",
-   "uso": "destaque, favorito, qualidade",
-   "tags": [
-    "estrela",
-    "destaque",
-    "favorito",
-    "qualidade",
-    "nota",
-    "sucesso"
-   ]
-  },
-  "bateria-fraca": {
-   "arquivo": "icones/bateria-fraca.png",
-   "w": 241,
-   "h": 384,
-   "familia": "emocoes",
-   "uso": "cansaço, pouca energia, esgotamento",
-   "tags": [
-    "bateria",
-    "cansaço",
-    "energia baixa",
-    "esgotamento",
-    "burnout",
-    "sono"
-   ]
-  },
-  "calendario": {
-   "arquivo": "icones/calendario.png",
-   "w": 338,
-   "h": 384,
-   "familia": "tempo",
-   "uso": "data, prazo, planejamento",
-   "tags": [
-    "calendário",
-    "data",
-    "prazo",
-    "mês",
-    "planejamento",
-    "agenda"
-   ]
-  },
-  "relogio": {
-   "arquivo": "icones/relogio.png",
-   "w": 360,
-   "h": 384,
-   "familia": "tempo",
-   "uso": "hora, duração, rotina",
-   "tags": [
-    "relógio",
-    "hora",
-    "tempo",
-    "duração",
-    "rotina",
-    "horário"
-   ]
-  },
-  "despertador": {
-   "arquivo": "icones/despertador.png",
-   "w": 288,
-   "h": 384,
-   "familia": "tempo",
-   "uso": "lembrete, acordar, hora marcada",
-   "tags": [
-    "despertador",
-    "alarme",
-    "acordar",
-    "lembrete",
-    "manhã",
-    "notificação"
-   ]
-  },
-  "lista-tarefas": {
-   "arquivo": "icones/lista-tarefas.png",
-   "w": 312,
-   "h": 384,
-   "familia": "tempo",
-   "uso": "passos, tarefas feitas, checklist",
-   "tags": [
-    "lista",
-    "tarefas",
-    "checklist",
-    "passos",
-    "organização",
-    "pendências"
-   ]
-  },
-  "alvo": {
-   "arquivo": "icones/alvo.png",
-   "w": 384,
-   "h": 362,
-   "familia": "tempo",
-   "uso": "objetivo, foco, precisão",
-   "tags": [
-    "alvo",
-    "objetivo",
-    "meta",
-    "foco",
-    "precisão",
-    "estratégia"
-   ]
-  },
-  "bandeira": {
-   "arquivo": "icones/bandeira.png",
-   "w": 350,
-   "h": 384,
-   "familia": "tempo",
-   "uso": "marco, chegada, etapa concluída",
-   "tags": [
-    "bandeira",
-    "marco",
-    "chegada",
-    "etapa",
-    "conquista",
-    "final"
-   ]
-  },
-  "escada": {
-   "arquivo": "icones/escada.png",
-   "w": 384,
-   "h": 377,
-   "familia": "tempo",
-   "uso": "progresso por degraus, níveis",
-   "tags": [
-    "escada",
-    "degraus",
-    "progresso",
-    "níveis",
-    "etapas",
-    "subir",
-    "evolução"
-   ]
-  },
-  "sino": {
-   "arquivo": "icones/sino.png",
-   "w": 356,
-   "h": 384,
-   "familia": "tempo",
-   "uso": "aviso, notificação, lembrete",
-   "tags": [
-    "sino",
-    "aviso",
-    "notificação",
-    "lembrete",
-    "alerta",
-    "chamada"
-   ]
+   "arquivo": "icones/alerta.webp",
+   "w": 494,
+   "h": 449
   },
   "alfinete-mapa": {
-   "arquivo": "icones/alfinete-mapa.png",
-   "w": 289,
-   "h": 384,
    "familia": "tempo",
    "uso": "localização, ponto de partida, destino",
    "tags": [
@@ -2183,123 +996,1826 @@
     "lugar",
     "GPS",
     "endereço"
-   ]
+   ],
+   "arquivo": "icones/alfinete-mapa.webp",
+   "w": 494,
+   "h": 224
+  },
+  "alvo": {
+   "familia": "tempo",
+   "uso": "objetivo, foco, precisão",
+   "tags": [
+    "alvo",
+    "objetivo",
+    "meta",
+    "foco",
+    "precisão",
+    "estratégia"
+   ],
+   "arquivo": "icones/alvo.webp",
+   "w": 494,
+   "h": 457
+  },
+  "ampulheta": {
+   "arquivo": "icones/ampulheta.webp",
+   "w": 317,
+   "h": 494
+  },
+  "antena": {
+   "familia": "comunicacao",
+   "uso": "sinal, transmissão, rádio",
+   "tags": [
+    "antena",
+    "sinal",
+    "transmissão",
+    "rádio",
+    "satélite",
+    "Wi-Fi",
+    "receber"
+   ],
+   "arquivo": "icones/antena.webp",
+   "w": 317,
+   "h": 494
+  },
+  "arvore": {
+   "familia": "natureza",
+   "uso": "crescimento, estrutura em árvore, floresta",
+   "tags": [
+    "árvore",
+    "floresta",
+    "crescimento",
+    "natureza",
+    "ramificação",
+    "hierarquia"
+   ],
+   "arquivo": "icones/arvore.webp",
+   "w": 494,
+   "h": 347
+  },
+  "atomo": {
+   "familia": "ciencia",
+   "uso": "matéria, física, partícula",
+   "tags": [
+    "átomo",
+    "física",
+    "química",
+    "partícula",
+    "matéria",
+    "elétron",
+    "energia nuclear"
+   ],
+   "arquivo": "icones/atomo.webp",
+   "w": 412,
+   "h": 494
+  },
+  "aviao": {
+   "familia": "transporte",
+   "uso": "viagem longa, rapidez, exportação",
+   "tags": [
+    "avião",
+    "viagem",
+    "voo",
+    "rápido",
+    "internacional",
+    "turismo"
+   ],
+   "arquivo": "icones/aviao.webp",
+   "w": 494,
+   "h": 315
+  },
+  "balanca": {
+   "familia": "ciencia",
+   "uso": "comparar, justiça, equilíbrio",
+   "tags": [
+    "balança",
+    "comparar",
+    "justiça",
+    "direito",
+    "equilíbrio",
+    "peso",
+    "decisão"
+   ],
+   "arquivo": "icones/balanca.webp",
+   "w": 494,
+   "h": 404
+  },
+  "balao": {
+   "arquivo": "icones/balao.webp",
+   "w": 410,
+   "h": 494
+  },
+  "banco-dados": {
+   "arquivo": "icones/banco-dados.webp",
+   "w": 414,
+   "h": 494
+  },
+  "banco": {
+   "familia": "dinheiro",
+   "uso": "instituição, governo, empréstimo",
+   "tags": [
+    "banco",
+    "instituição",
+    "governo",
+    "museu",
+    "empréstimo",
+    "economia",
+    "tribunal"
+   ],
+   "arquivo": "icones/banco.webp",
+   "w": 494,
+   "h": 452
+  },
+  "bandeira": {
+   "familia": "tempo",
+   "uso": "marco, chegada, etapa concluída",
+   "tags": [
+    "bandeira",
+    "marco",
+    "chegada",
+    "etapa",
+    "conquista",
+    "final"
+   ],
+   "arquivo": "icones/bandeira.webp",
+   "w": 460,
+   "h": 494
+  },
+  "barraca": {
+   "arquivo": "icones/barraca.webp",
+   "w": 494,
+   "h": 359
+  },
+  "bateria-fraca": {
+   "familia": "emocoes",
+   "uso": "cansaço, pouca energia, esgotamento",
+   "tags": [
+    "bateria",
+    "cansaço",
+    "energia baixa",
+    "esgotamento",
+    "burnout",
+    "sono"
+   ],
+   "arquivo": "icones/bateria-fraca.webp",
+   "w": 193,
+   "h": 494
+  },
+  "bicicleta": {
+   "familia": "transporte",
+   "uso": "esforço próprio, hábito, equilíbrio",
+   "tags": [
+    "bicicleta",
+    "pedalar",
+    "equilíbrio",
+    "hábito",
+    "exercício",
+    "aprender"
+   ],
+   "arquivo": "icones/bicicleta.webp",
+   "w": 494,
+   "h": 338
+  },
+  "cadeado": {
+   "arquivo": "icones/cadeado.webp",
+   "w": 325,
+   "h": 494
+  },
+  "cadeira-escritorio": {
+   "familia": "trabalho",
+   "uso": "escritório, cargo, posto de trabalho",
+   "tags": [
+    "cadeira",
+    "escritório",
+    "cargo",
+    "vaga",
+    "posto",
+    "ergonomia"
+   ],
+   "arquivo": "icones/cadeira-escritorio.webp",
+   "w": 381,
+   "h": 494
+  },
+  "caderno": {
+   "familia": "escola",
+   "uso": "anotar, exercício, resumo",
+   "tags": [
+    "caderno",
+    "anotação",
+    "exercício",
+    "resumo",
+    "lição",
+    "escrever"
+   ],
+   "arquivo": "icones/caderno.webp",
+   "w": 494,
+   "h": 449
+  },
+  "cafe": {
+   "familia": "comida",
+   "uso": "pausa, energia, rotina da manhã",
+   "tags": [
+    "café",
+    "xícara",
+    "pausa",
+    "cafeína",
+    "energia",
+    "manhã",
+    "bebida quente"
+   ],
+   "arquivo": "icones/cafe.webp",
+   "w": 371,
+   "h": 494
+  },
+  "caixa-papelao": {
+   "arquivo": "icones/caixa-papelao.webp",
+   "w": 494,
+   "h": 302
+  },
+  "calculadora": {
+   "familia": "escola",
+   "uso": "matemática, conta, cálculo",
+   "tags": [
+    "calculadora",
+    "matemática",
+    "conta",
+    "cálculo",
+    "soma",
+    "contabilidade"
+   ],
+   "arquivo": "icones/calculadora.webp",
+   "w": 494,
+   "h": 451
+  },
+  "calendario": {
+   "familia": "tempo",
+   "uso": "data, prazo, planejamento",
+   "tags": [
+    "calendário",
+    "data",
+    "prazo",
+    "mês",
+    "planejamento",
+    "agenda"
+   ],
+   "arquivo": "icones/calendario.webp",
+   "w": 349,
+   "h": 494
+  },
+  "cama": {
+   "familia": "casa",
+   "uso": "sono, descanso, modo de espera",
+   "tags": [
+    "cama",
+    "sono",
+    "dormir",
+    "descanso",
+    "noite",
+    "suspensão"
+   ],
+   "arquivo": "icones/cama.webp",
+   "w": 494,
+   "h": 438
+  },
+  "camera": {
+   "familia": "comunicacao",
+   "uso": "foto, registro, imagem",
+   "tags": [
+    "câmera",
+    "foto",
+    "imagem",
+    "registro",
+    "fotografia",
+    "lente"
+   ],
+   "arquivo": "icones/camera.webp",
+   "w": 494,
+   "h": 296
+  },
+  "caminhao": {
+   "familia": "transporte",
+   "uso": "entrega, logística, download",
+   "tags": [
+    "caminhão",
+    "entrega",
+    "frete",
+    "logística",
+    "carga",
+    "transporte de dados"
+   ],
+   "arquivo": "icones/caminhao.webp",
+   "w": 494,
+   "h": 397
+  },
+  "caneta": {
+   "familia": "escola",
+   "uso": "assinar, versão final, contrato",
+   "tags": [
+    "caneta",
+    "assinar",
+    "escrever",
+    "contrato",
+    "final"
+   ],
+   "arquivo": "icones/caneta.webp",
+   "w": 481,
+   "h": 494
+  },
+  "capacete": {
+   "familia": "trabalho",
+   "uso": "segurança do trabalho, obra, em construção",
+   "tags": [
+    "capacete",
+    "segurança",
+    "obra",
+    "construção",
+    "engenharia",
+    "proteção"
+   ],
+   "arquivo": "icones/capacete.webp",
+   "w": 494,
+   "h": 325
+  },
+  "capelo": {
+   "familia": "escola",
+   "uso": "formatura, conclusão, especialista",
+   "tags": [
+    "capelo",
+    "formatura",
+    "diploma",
+    "faculdade",
+    "conclusão",
+    "curso"
+   ],
+   "arquivo": "icones/capelo.webp",
+   "w": 494,
+   "h": 388
+  },
+  "carrinho-compras": {
+   "arquivo": "icones/carrinho-compras.webp",
+   "w": 494,
+   "h": 402
+  },
+  "carro": {
+   "familia": "transporte",
+   "uso": "transporte, velocidade, analogia de motor",
+   "tags": [
+    "carro",
+    "automóvel",
+    "transporte",
+    "velocidade",
+    "motor",
+    "trânsito"
+   ],
+   "arquivo": "icones/carro.webp",
+   "w": 494,
+   "h": 316
+  },
+  "cartao-banco": {
+   "familia": "dinheiro",
+   "uso": "crédito, compra on-line, dívida",
+   "tags": [
+    "cartão",
+    "crédito",
+    "débito",
+    "dívida",
+    "compra online",
+    "juros"
+   ],
+   "arquivo": "icones/cartao-banco.webp",
+   "w": 494,
+   "h": 368
+  },
+  "carteira": {
+   "familia": "dinheiro",
+   "uso": "gastos pessoais, orçamento do mês",
+   "tags": [
+    "carteira",
+    "gastos",
+    "bolso",
+    "orçamento",
+    "finanças pessoais"
+   ],
+   "arquivo": "icones/carteira.webp",
+   "w": 494,
+   "h": 481
+  },
+  "casa": {
+   "familia": "casa",
+   "uso": "lar, endereço, base",
+   "tags": [
+    "casa",
+    "lar",
+    "moradia",
+    "endereço",
+    "imóvel",
+    "família",
+    "início"
+   ],
+   "arquivo": "icones/casa.webp",
+   "w": 485,
+   "h": 494
+  },
+  "celula": {
+   "familia": "ciencia",
+   "uso": "biologia, unidade da vida",
+   "tags": [
+    "célula",
+    "biologia",
+    "núcleo",
+    "organela",
+    "vida",
+    "corpo"
+   ],
+   "arquivo": "icones/celula.webp",
+   "w": 494,
+   "h": 388
+  },
+  "celular": {
+   "arquivo": "icones/celular.webp",
+   "w": 311,
+   "h": 494
+  },
+  "cenoura": {
+   "familia": "comida",
+   "uso": "vegetal, vitamina, incentivo",
+   "tags": [
+    "cenoura",
+    "legume",
+    "vegetal",
+    "vitamina",
+    "horta",
+    "incentivo"
+   ],
+   "arquivo": "icones/cenoura.webp",
+   "w": 494,
+   "h": 478
+  },
+  "cerebro": {
+   "arquivo": "icones/cerebro.webp",
+   "w": 494,
+   "h": 460
+  },
+  "certo": {
+   "arquivo": "icones/certo.webp",
+   "w": 494,
+   "h": 430
+  },
+  "cesta": {
+   "arquivo": "icones/cesta.webp",
+   "w": 494,
+   "h": 428
+  },
+  "chave-inglesa": {
+   "familia": "trabalho",
+   "uso": "manutenção, ajuste, conserto",
+   "tags": [
+    "chave inglesa",
+    "manutenção",
+    "ajuste",
+    "conserto",
+    "ferramenta",
+    "mecânica"
+   ],
+   "arquivo": "icones/chave-inglesa.webp",
+   "w": 494,
+   "h": 273
+  },
+  "chave": {
+   "arquivo": "icones/chave.webp",
+   "w": 494,
+   "h": 293
+  },
+  "chip": {
+   "arquivo": "icones/chip.webp",
+   "w": 494,
+   "h": 390
+  },
+  "chuva": {
+   "familia": "natureza",
+   "uso": "água, clima, ciclo da água",
+   "tags": [
+    "chuva",
+    "nuvem",
+    "água",
+    "clima",
+    "tempo",
+    "ciclo da água"
+   ],
+   "arquivo": "icones/chuva.webp",
+   "w": 494,
+   "h": 425
+  },
+  "cofre": {
+   "familia": "dinheiro",
+   "uso": "guardar com segurança, patrimônio, dado protegido",
+   "tags": [
+    "cofre",
+    "segurança",
+    "guardar",
+    "patrimônio",
+    "proteção",
+    "senha"
+   ],
+   "arquivo": "icones/cofre.webp",
+   "w": 494,
+   "h": 481
+  },
+  "cofrinho": {
+   "familia": "dinheiro",
+   "uso": "poupança, guardar aos poucos",
+   "tags": [
+    "poupança",
+    "guardar dinheiro",
+    "economia",
+    "porquinho",
+    "reserva",
+    "investimento"
+   ],
+   "arquivo": "icones/cofrinho.webp",
+   "w": 482,
+   "h": 494
+  },
+  "copo-agua": {
+   "familia": "comida",
+   "uso": "hidratação, volume, capacidade",
+   "tags": [
+    "água",
+    "copo",
+    "hidratação",
+    "volume",
+    "capacidade",
+    "líquido",
+    "beber"
+   ],
+   "arquivo": "icones/copo-agua.webp",
+   "w": 417,
+   "h": 494
+  },
+  "coracao-partido": {
+   "familia": "emocoes",
+   "uso": "decepção, término, perda",
+   "tags": [
+    "coração partido",
+    "decepção",
+    "término",
+    "perda",
+    "tristeza",
+    "saudade"
+   ],
+   "arquivo": "icones/coracao-partido.webp",
+   "w": 460,
+   "h": 494
+  },
+  "coracao": {
+   "familia": "saude",
+   "uso": "circulação, coração como órgão, cuidado",
+   "tags": [
+    "coração",
+    "circulação",
+    "sangue",
+    "órgão",
+    "saúde",
+    "cuidado",
+    "amor"
+   ],
+   "arquivo": "icones/coracao.webp",
+   "w": 454,
+   "h": 494
+  },
+  "cracha": {
+   "familia": "trabalho",
+   "uso": "identidade, permissão, funcionário",
+   "tags": [
+    "crachá",
+    "identidade",
+    "permissão",
+    "acesso",
+    "funcionário",
+    "login"
+   ],
+   "arquivo": "icones/cracha.webp",
+   "w": 276,
+   "h": 494
+  },
+  "cronometro": {
+   "arquivo": "icones/cronometro.webp",
+   "w": 393,
+   "h": 494
+  },
+  "dente": {
+   "familia": "saude",
+   "uso": "higiene, dentista, mastigação",
+   "tags": [
+    "dente",
+    "dentista",
+    "higiene",
+    "boca",
+    "cárie",
+    "digestão"
+   ],
+   "arquivo": "icones/dente.webp",
+   "w": 433,
+   "h": 494
+  },
+  "despertador": {
+   "familia": "tempo",
+   "uso": "lembrete, acordar, hora marcada",
+   "tags": [
+    "despertador",
+    "alarme",
+    "acordar",
+    "lembrete",
+    "manhã",
+    "notificação"
+   ],
+   "arquivo": "icones/despertador.webp",
+   "w": 428,
+   "h": 494
+  },
+  "dinheiro": {
+   "familia": "dinheiro",
+   "uso": "pagamento, renda, capital",
+   "tags": [
+    "dinheiro",
+    "cédula",
+    "nota",
+    "pagamento",
+    "renda",
+    "salário",
+    "orçamento"
+   ],
+   "arquivo": "icones/dinheiro.webp",
+   "w": 494,
+   "h": 428
+  },
+  "disco": {
+   "arquivo": "icones/disco.webp",
+   "w": 494,
+   "h": 414
+  },
+  "dna": {
+   "familia": "ciencia",
+   "uso": "genética, herança, código",
+   "tags": [
+    "DNA",
+    "genética",
+    "gene",
+    "herança",
+    "biologia",
+    "evolução",
+    "código"
+   ],
+   "arquivo": "icones/dna.webp",
+   "w": 264,
+   "h": 494
+  },
+  "documento": {
+   "familia": "trabalho",
+   "uso": "arquivo, contrato, relatório",
+   "tags": [
+    "documento",
+    "arquivo",
+    "contrato",
+    "relatório",
+    "papel",
+    "texto"
+   ],
+   "arquivo": "icones/documento.webp",
+   "w": 385,
+   "h": 494
+  },
+  "engrenagem": {
+   "familia": "trabalho",
+   "uso": "configuração, mecanismo, como funciona",
+   "tags": [
+    "engrenagem",
+    "configuração",
+    "mecanismo",
+    "funcionamento",
+    "máquina",
+    "ajustes"
+   ],
+   "arquivo": "icones/engrenagem.webp",
+   "w": 494,
+   "h": 488
+  },
+  "envelope": {
+   "familia": "comunicacao",
+   "uso": "e-mail, mensagem, pacote de dados",
+   "tags": [
+    "envelope",
+    "e-mail",
+    "carta",
+    "mensagem",
+    "correio",
+    "pacote de dados"
+   ],
+   "arquivo": "icones/envelope.webp",
+   "w": 494,
+   "h": 488
+  },
+  "errado": {
+   "arquivo": "icones/errado.webp",
+   "w": 482,
+   "h": 494
+  },
+  "escada": {
+   "familia": "tempo",
+   "uso": "progresso por degraus, níveis",
+   "tags": [
+    "escada",
+    "degraus",
+    "progresso",
+    "níveis",
+    "etapas",
+    "subir",
+    "evolução"
+   ],
+   "arquivo": "icones/escada.webp",
+   "w": 476,
+   "h": 494
+  },
+  "escudo": {
+   "familia": "emocoes",
+   "uso": "proteção, defesa, imunidade",
+   "tags": [
+    "escudo",
+    "proteção",
+    "defesa",
+    "segurança",
+    "antivírus",
+    "imunidade"
+   ],
+   "arquivo": "icones/escudo.webp",
+   "w": 494,
+   "h": 493
+  },
+  "estetoscopio": {
+   "familia": "saude",
+   "uso": "médico, diagnóstico, examinar",
+   "tags": [
+    "estetoscópio",
+    "médico",
+    "consulta",
+    "diagnóstico",
+    "exame",
+    "hospital"
+   ],
+   "arquivo": "icones/estetoscopio.webp",
+   "w": 478,
+   "h": 494
+  },
+  "estrela": {
+   "familia": "emocoes",
+   "uso": "destaque, favorito, qualidade",
+   "tags": [
+    "estrela",
+    "destaque",
+    "favorito",
+    "qualidade",
+    "nota",
+    "sucesso"
+   ],
+   "arquivo": "icones/estrela.webp",
+   "w": 494,
+   "h": 491
+  },
+  "floco-neve": {
+   "familia": "natureza",
+   "uso": "frio, congelar, inverno",
+   "tags": [
+    "floco de neve",
+    "frio",
+    "gelo",
+    "inverno",
+    "congelar",
+    "ar-condicionado"
+   ],
+   "arquivo": "icones/floco-neve.webp",
+   "w": 460,
+   "h": 494
+  },
+  "flor": {
+   "familia": "natureza",
+   "uso": "polinização, primavera, beleza",
+   "tags": [
+    "flor",
+    "primavera",
+    "polinização",
+    "jardim",
+    "reprodução",
+    "beleza"
+   ],
+   "arquivo": "icones/flor.webp",
+   "w": 494,
+   "h": 470
+  },
+  "fogo": {
+   "familia": "natureza",
+   "uso": "calor, combustão, urgência",
+   "tags": [
+    "fogo",
+    "chama",
+    "calor",
+    "combustão",
+    "energia",
+    "urgência",
+    "perigo"
+   ],
+   "arquivo": "icones/fogo.webp",
+   "w": 421,
+   "h": 494
+  },
+  "foguete": {
+   "arquivo": "icones/foguete.webp",
+   "w": 490,
+   "h": 494
+  },
+  "folha": {
+   "familia": "natureza",
+   "uso": "planta, fotossíntese, ecologia",
+   "tags": [
+    "folha",
+    "planta",
+    "fotossíntese",
+    "ecologia",
+    "sustentável",
+    "verde"
+   ],
+   "arquivo": "icones/folha.webp",
+   "w": 450,
+   "h": 494
+  },
+  "fone-ouvido": {
+   "familia": "comunicacao",
+   "uso": "ouvir, foco, música",
+   "tags": [
+    "fone",
+    "ouvir",
+    "música",
+    "foco",
+    "áudio",
+    "som"
+   ],
+   "arquivo": "icones/fone-ouvido.webp",
+   "w": 439,
+   "h": 494
+  },
+  "fotografa": {
+   "arquivo": "icones/fotografa.webp",
+   "w": 428,
+   "h": 494
+  },
+  "frasco": {
+   "familia": "ciencia",
+   "uso": "química, experimento, mistura",
+   "tags": [
+    "frasco",
+    "química",
+    "experimento",
+    "laboratório",
+    "mistura",
+    "reação",
+    "teste"
+   ],
+   "arquivo": "icones/frasco.webp",
+   "w": 360,
+   "h": 494
+  },
+  "gaveteiro": {
+   "arquivo": "icones/gaveteiro.webp",
+   "w": 494,
+   "h": 484
+  },
+  "geladeira": {
+   "arquivo": "icones/geladeira.webp",
+   "w": 270,
+   "h": 494
+  },
+  "globo-terrestre": {
+   "familia": "escola",
+   "uso": "geografia, mundo, países",
+   "tags": [
+    "globo",
+    "geografia",
+    "mundo",
+    "países",
+    "Terra",
+    "mapa",
+    "internacional"
+   ],
+   "arquivo": "icones/globo-terrestre.webp",
+   "w": 357,
+   "h": 494
+  },
+  "grafico-barras": {
+   "familia": "dinheiro",
+   "uso": "crescimento, resultado, estatística",
+   "tags": [
+    "gráfico",
+    "crescimento",
+    "estatística",
+    "resultado",
+    "vendas",
+    "dados",
+    "inflação"
+   ],
+   "arquivo": "icones/grafico-barras.webp",
+   "w": 494,
+   "h": 430
+  },
+  "grupo": {
+   "familia": "comunicacao",
+   "uso": "equipe, sociedade, público",
+   "tags": [
+    "grupo",
+    "equipe",
+    "pessoas",
+    "sociedade",
+    "público",
+    "comunidade",
+    "time"
+   ],
+   "arquivo": "icones/grupo.webp",
+   "w": 465,
+   "h": 494
+  },
+  "ima": {
+   "familia": "ciencia",
+   "uso": "atração, magnetismo",
+   "tags": [
+    "ímã",
+    "magnetismo",
+    "atração",
+    "polo",
+    "física",
+    "atrair clientes"
+   ],
+   "arquivo": "icones/ima.webp",
+   "w": 405,
+   "h": 494
+  },
+  "impressora": {
+   "familia": "trabalho",
+   "uso": "imprimir, saída, periférico",
+   "tags": [
+    "impressora",
+    "imprimir",
+    "papel",
+    "periférico",
+    "escritório",
+    "saída"
+   ],
+   "arquivo": "icones/impressora.webp",
+   "w": 494,
+   "h": 413
+  },
+  "lampada": {
+   "arquivo": "icones/lampada.webp",
+   "w": 305,
+   "h": 494
+  },
+  "lapis": {
+   "familia": "escola",
+   "uso": "escrever, rascunho, editar",
+   "tags": [
+    "lápis",
+    "escrever",
+    "desenhar",
+    "rascunho",
+    "editar",
+    "redação"
+   ],
+   "arquivo": "icones/lapis.webp",
+   "w": 494,
+   "h": 481
+  },
+  "lista-tarefas": {
+   "familia": "tempo",
+   "uso": "passos, tarefas feitas, checklist",
+   "tags": [
+    "lista",
+    "tarefas",
+    "checklist",
+    "passos",
+    "organização",
+    "pendências"
+   ],
+   "arquivo": "icones/lista-tarefas.webp",
+   "w": 409,
+   "h": 494
+  },
+  "livro": {
+   "familia": "escola",
+   "uso": "leitura, conteúdo, teoria",
+   "tags": [
+    "livro",
+    "leitura",
+    "estudo",
+    "teoria",
+    "literatura",
+    "conhecimento"
+   ],
+   "arquivo": "icones/livro.webp",
+   "w": 494,
+   "h": 386
+  },
+  "lixeira": {
+   "familia": "casa",
+   "uso": "descartar, apagar, reciclar",
+   "tags": [
+    "lixeira",
+    "lixo",
+    "apagar",
+    "descartar",
+    "excluir",
+    "reciclar"
+   ],
+   "arquivo": "icones/lixeira.webp",
+   "w": 494,
+   "h": 356
+  },
+  "lua": {
+   "familia": "natureza",
+   "uso": "noite, sono, fases",
+   "tags": [
+    "lua",
+    "noite",
+    "sono",
+    "fases",
+    "maré",
+    "astronomia"
+   ],
+   "arquivo": "icones/lua.webp",
+   "w": 481,
+   "h": 494
+  },
+  "lupa": {
+   "arquivo": "icones/lupa.webp",
+   "w": 454,
+   "h": 494
+  },
+  "maca": {
+   "familia": "comida",
+   "uso": "fruta, exemplo de unidade, gravidade",
+   "tags": [
+    "maçã",
+    "fruta",
+    "alimento",
+    "saudável",
+    "gravidade",
+    "unidade"
+   ],
+   "arquivo": "icones/maca.webp",
+   "w": 494,
+   "h": 482
+  },
+  "mala-viagem": {
+   "familia": "transporte",
+   "uso": "viagem, levar, pacote",
+   "tags": [
+    "mala",
+    "viagem",
+    "bagagem",
+    "férias",
+    "pacote",
+    "mudança"
+   ],
+   "arquivo": "icones/mala-viagem.webp",
+   "w": 371,
+   "h": 494
+  },
+  "maleta": {
+   "familia": "trabalho",
+   "uso": "trabalho, negócio, carreira",
+   "tags": [
+    "maleta",
+    "trabalho",
+    "negócio",
+    "carreira",
+    "emprego",
+    "empresa"
+   ],
+   "arquivo": "icones/maleta.webp",
+   "w": 494,
+   "h": 430
+  },
+  "maquina-lavar": {
+   "familia": "casa",
+   "uso": "ciclo, processo automático, lavar",
+   "tags": [
+    "máquina de lavar",
+    "ciclo",
+    "lavar",
+    "roupa",
+    "processo",
+    "automático"
+   ],
+   "arquivo": "icones/maquina-lavar.webp",
+   "w": 419,
+   "h": 494
+  },
+  "martelo": {
+   "familia": "trabalho",
+   "uso": "construir, consertar, ferramenta",
+   "tags": [
+    "martelo",
+    "construir",
+    "consertar",
+    "ferramenta",
+    "obra",
+    "prego"
+   ],
+   "arquivo": "icones/martelo.webp",
+   "w": 494,
+   "h": 288
+  },
+  "megafone": {
+   "familia": "comunicacao",
+   "uso": "anúncio, marketing, avisar",
+   "tags": [
+    "megafone",
+    "anúncio",
+    "marketing",
+    "avisar",
+    "divulgação",
+    "propaganda"
+   ],
+   "arquivo": "icones/megafone.webp",
+   "w": 494,
+   "h": 471
+  },
+  "memoria-ram": {
+   "arquivo": "icones/memoria-ram.webp",
+   "w": 494,
+   "h": 244
+  },
+  "microfone": {
+   "familia": "comunicacao",
+   "uso": "voz, gravação, podcast",
+   "tags": [
+    "microfone",
+    "voz",
+    "gravação",
+    "podcast",
+    "falar",
+    "entrevista",
+    "som"
+   ],
+   "arquivo": "icones/microfone.webp",
+   "w": 494,
+   "h": 491
+  },
+  "microscopio": {
+   "familia": "ciencia",
+   "uso": "ver o muito pequeno, investigar",
+   "tags": [
+    "microscópio",
+    "ciência",
+    "laboratório",
+    "biologia",
+    "célula",
+    "investigar"
+   ],
+   "arquivo": "icones/microscopio.webp",
+   "w": 273,
+   "h": 494
+  },
+  "mochila": {
+   "familia": "escola",
+   "uso": "escola, levar consigo, memória de trabalho",
+   "tags": [
+    "mochila",
+    "escola",
+    "aluno",
+    "carregar",
+    "bagagem",
+    "memória de trabalho"
+   ],
+   "arquivo": "icones/mochila.webp",
+   "w": 425,
+   "h": 494
+  },
+  "moedas": {
+   "familia": "dinheiro",
+   "uso": "preço, custo, troco",
+   "tags": [
+    "moeda",
+    "dinheiro",
+    "custo",
+    "preço",
+    "valor",
+    "salário",
+    "lucro"
+   ],
+   "arquivo": "icones/moedas.webp",
+   "w": 494,
+   "h": 341
+  },
+  "montanha": {
+   "familia": "natureza",
+   "uso": "desafio, relevo, objetivo alto",
+   "tags": [
+    "montanha",
+    "relevo",
+    "desafio",
+    "meta",
+    "geografia",
+    "altitude"
+   ],
+   "arquivo": "icones/montanha.webp",
+   "w": 494,
+   "h": 416
+  },
+  "navio": {
+   "familia": "transporte",
+   "uso": "carga, comércio, contêiner",
+   "tags": [
+    "navio",
+    "carga",
+    "contêiner",
+    "comércio",
+    "exportação",
+    "mar",
+    "Docker"
+   ],
+   "arquivo": "icones/navio.webp",
+   "w": 494,
+   "h": 328
+  },
+  "notebook": {
+   "arquivo": "icones/notebook.webp",
+   "w": 494,
+   "h": 453
+  },
+  "nuvem": {
+   "arquivo": "icones/nuvem.webp",
+   "w": 494,
+   "h": 307
+  },
+  "olho": {
+   "familia": "saude",
+   "uso": "visão, observar, atenção",
+   "tags": [
+    "olho",
+    "visão",
+    "ver",
+    "observar",
+    "atenção",
+    "percepção",
+    "anatomia"
+   ],
+   "arquivo": "icones/olho.webp",
+   "w": 479,
+   "h": 494
+  },
+  "onibus": {
+   "familia": "transporte",
+   "uso": "levar muitos de uma vez, transporte público",
+   "tags": [
+    "ônibus",
+    "transporte público",
+    "passageiros",
+    "lote",
+    "barramento"
+   ],
+   "arquivo": "icones/onibus.webp",
+   "w": 494,
+   "h": 315
+  },
+  "osso": {
+   "familia": "saude",
+   "uso": "esqueleto, estrutura, fratura",
+   "tags": [
+    "osso",
+    "esqueleto",
+    "estrutura",
+    "corpo",
+    "fratura",
+    "cálcio"
+   ],
+   "arquivo": "icones/osso.webp",
+   "w": 490,
+   "h": 494
+  },
+  "ovo-frito": {
+   "familia": "comida",
+   "uso": "proteína, transformação pelo calor",
+   "tags": [
+    "ovo",
+    "proteína",
+    "fritar",
+    "café da manhã",
+    "calor",
+    "transformação"
+   ],
+   "arquivo": "icones/ovo-frito.webp",
+   "w": 494,
+   "h": 427
+  },
+  "panela": {
+   "familia": "comida",
+   "uso": "cozinhar, processo, mistura",
+   "tags": [
+    "panela",
+    "cozinhar",
+    "receita",
+    "processo",
+    "mistura",
+    "calor",
+    "ferver"
+   ],
+   "arquivo": "icones/panela.webp",
+   "w": 494,
+   "h": 356
+  },
+  "pao": {
+   "familia": "comida",
+   "uso": "receita, produção, carboidrato",
+   "tags": [
+    "pão",
+    "trigo",
+    "padaria",
+    "receita",
+    "carboidrato",
+    "alimento"
+   ],
+   "arquivo": "icones/pao.webp",
+   "w": 494,
+   "h": 362
+  },
+  "pasta": {
+   "arquivo": "icones/pasta.webp",
+   "w": 494,
+   "h": 439
+  },
+  "pessoa": {
+   "familia": "comunicacao",
+   "uso": "usuário, cliente, indivíduo",
+   "tags": [
+    "pessoa",
+    "usuário",
+    "cliente",
+    "aluno",
+    "perfil",
+    "conta"
+   ],
+   "arquivo": "icones/pessoa.webp",
+   "w": 197,
+   "h": 494
+  },
+  "pilha-livros": {
+   "familia": "escola",
+   "uso": "muito conteúdo, biblioteca, fontes",
+   "tags": [
+    "livros",
+    "pilha",
+    "biblioteca",
+    "conteúdo",
+    "pesquisa",
+    "fontes",
+    "acúmulo"
+   ],
+   "arquivo": "icones/pilha-livros.webp",
+   "w": 494,
+   "h": 458
+  },
+  "pizza": {
+   "familia": "comida",
+   "uso": "frações, dividir em partes",
+   "tags": [
+    "pizza",
+    "fração",
+    "dividir",
+    "partes",
+    "porcentagem",
+    "comida"
+   ],
+   "arquivo": "icones/pizza.webp",
+   "w": 494,
+   "h": 472
+  },
+  "planeta": {
+   "familia": "ciencia",
+   "uso": "espaço, sistema solar, órbita",
+   "tags": [
+    "planeta",
+    "espaço",
+    "sistema solar",
+    "órbita",
+    "astronomia",
+    "anel"
+   ],
+   "arquivo": "icones/planeta.webp",
+   "w": 494,
+   "h": 367
+  },
+  "porta": {
+   "familia": "casa",
+   "uso": "entrada, acesso, oportunidade, porta de rede",
+   "tags": [
+    "porta",
+    "entrada",
+    "saída",
+    "acesso",
+    "oportunidade",
+    "porta de rede"
+   ],
+   "arquivo": "icones/porta.webp",
+   "w": 354,
+   "h": 494
+  },
+  "pulmoes": {
+   "familia": "saude",
+   "uso": "respiração, oxigênio",
+   "tags": [
+    "pulmão",
+    "respiração",
+    "oxigênio",
+    "ar",
+    "órgão",
+    "asma"
+   ],
+   "arquivo": "icones/pulmoes.webp",
+   "w": 494,
+   "h": 475
+  },
+  "quebra-cabeca": {
+   "familia": "emocoes",
+   "uso": "encaixe, parte do todo, resolver",
+   "tags": [
+    "quebra-cabeça",
+    "peça",
+    "encaixe",
+    "solução",
+    "problema",
+    "integração"
+   ],
+   "arquivo": "icones/quebra-cabeca.webp",
+   "w": 494,
+   "h": 328
+  },
+  "queijo": {
+   "familia": "comida",
+   "uso": "laticínio, fermentação, fatia",
+   "tags": [
+    "queijo",
+    "leite",
+    "laticínio",
+    "fermentação",
+    "fatia",
+    "gordura"
+   ],
+   "arquivo": "icones/queijo.webp",
+   "w": 494,
+   "h": 453
+  },
+  "raio": {
+   "arquivo": "icones/raio.webp",
+   "w": 494,
+   "h": 434
+  },
+  "rapido": {
+   "arquivo": "icones/rapido.webp",
+   "w": 393,
+   "h": 494
+  },
+  "relogio": {
+   "familia": "tempo",
+   "uso": "hora, duração, rotina",
+   "tags": [
+    "relógio",
+    "hora",
+    "tempo",
+    "duração",
+    "rotina",
+    "horário"
+   ],
+   "arquivo": "icones/relogio.webp",
+   "w": 485,
+   "h": 494
+  },
+  "remedio": {
+   "familia": "saude",
+   "uso": "tratamento, dose, solução",
+   "tags": [
+    "remédio",
+    "comprimido",
+    "cápsula",
+    "tratamento",
+    "dose",
+    "farmácia",
+    "cura"
+   ],
+   "arquivo": "icones/remedio.webp",
+   "w": 448,
+   "h": 494
+  },
+  "rosto-bravo": {
+   "familia": "emocoes",
+   "uso": "raiva, conflito, irritação",
+   "tags": [
+    "raiva",
+    "bravo",
+    "irritação",
+    "conflito",
+    "emoção",
+    "estresse"
+   ],
+   "arquivo": "icones/rosto-bravo.webp",
+   "w": 447,
+   "h": 494
+  },
+  "rosto-feliz": {
+   "familia": "emocoes",
+   "uso": "alegria, satisfação, acerto",
+   "tags": [
+    "feliz",
+    "alegria",
+    "sorriso",
+    "satisfação",
+    "emoção",
+    "bom"
+   ],
+   "arquivo": "icones/rosto-feliz.webp",
+   "w": 447,
+   "h": 494
+  },
+  "rosto-surpreso": {
+   "familia": "emocoes",
+   "uso": "surpresa, espanto, descoberta",
+   "tags": [
+    "surpresa",
+    "espanto",
+    "susto",
+    "descoberta",
+    "emoção",
+    "curiosidade"
+   ],
+   "arquivo": "icones/rosto-surpreso.webp",
+   "w": 451,
+   "h": 494
+  },
+  "rosto-triste": {
+   "familia": "emocoes",
+   "uso": "tristeza, frustração, perda",
+   "tags": [
+    "triste",
+    "tristeza",
+    "frustração",
+    "perda",
+    "emoção",
+    "ruim"
+   ],
+   "arquivo": "icones/rosto-triste.webp",
+   "w": 451,
+   "h": 494
+  },
+  "roteador": {
+   "arquivo": "icones/roteador.webp",
+   "w": 494,
+   "h": 440
+  },
+  "sacola": {
+   "familia": "dinheiro",
+   "uso": "compra, varejo, consumo",
+   "tags": [
+    "sacola",
+    "compras",
+    "loja",
+    "varejo",
+    "consumo",
+    "cliente",
+    "produto"
+   ],
+   "arquivo": "icones/sacola.webp",
+   "w": 380,
+   "h": 494
+  },
+  "semaforo": {
+   "familia": "transporte",
+   "uso": "parar e seguir, regra, controle",
+   "tags": [
+    "semáforo",
+    "trânsito",
+    "parar",
+    "seguir",
+    "regra",
+    "controle",
+    "sinal"
+   ],
+   "arquivo": "icones/semaforo.webp",
+   "w": 183,
+   "h": 494
+  },
+  "semente": {
+   "arquivo": "icones/semente.webp",
+   "w": 412,
+   "h": 453
+  },
+  "servidor": {
+   "arquivo": "icones/servidor.webp",
+   "w": 332,
+   "h": 494
+  },
+  "seta": {
+   "arquivo": "icones/seta.webp",
+   "w": 494,
+   "h": 399
+  },
+  "sino": {
+   "familia": "tempo",
+   "uso": "aviso, notificação, lembrete",
+   "tags": [
+    "sino",
+    "aviso",
+    "notificação",
+    "lembrete",
+    "alerta",
+    "chamada"
+   ],
+   "arquivo": "icones/sino.webp",
+   "w": 383,
+   "h": 494
+  },
+  "sofa": {
+   "familia": "casa",
+   "uso": "conforto, sala, lazer",
+   "tags": [
+    "sofá",
+    "sala",
+    "conforto",
+    "lazer",
+    "móvel",
+    "descanso"
+   ],
+   "arquivo": "icones/sofa.webp",
+   "w": 494,
+   "h": 279
+  },
+  "sol": {
+   "familia": "natureza",
+   "uso": "dia, energia, calor",
+   "tags": [
+    "sol",
+    "dia",
+    "luz",
+    "calor",
+    "verão",
+    "energia solar",
+    "clima"
+   ],
+   "arquivo": "icones/sol.webp",
+   "w": 494,
+   "h": 470
+  },
+  "telefone": {
+   "familia": "comunicacao",
+   "uso": "ligação, atendimento, contato",
+   "tags": [
+    "telefone",
+    "ligação",
+    "contato",
+    "atendimento",
+    "conversa",
+    "suporte"
+   ],
+   "arquivo": "icones/telefone.webp",
+   "w": 494,
+   "h": 408
+  },
+  "telescopio": {
+   "familia": "ciencia",
+   "uso": "ver longe, astronomia, futuro",
+   "tags": [
+    "telescópio",
+    "astronomia",
+    "espaço",
+    "observar",
+    "longe",
+    "visão de futuro"
+   ],
+   "arquivo": "icones/telescopio.webp",
+   "w": 492,
+   "h": 494
+  },
+  "termometro": {
+   "familia": "saude",
+   "uso": "temperatura, febre, medir",
+   "tags": [
+    "termômetro",
+    "temperatura",
+    "febre",
+    "calor",
+    "medir",
+    "clima"
+   ],
+   "arquivo": "icones/termometro.webp",
+   "w": 174,
+   "h": 494
+  },
+  "tomada": {
+   "familia": "casa",
+   "uso": "energia, ligar, eletricidade",
+   "tags": [
+    "tomada",
+    "plugue",
+    "energia",
+    "eletricidade",
+    "ligar",
+    "conexão"
+   ],
+   "arquivo": "icones/tomada.webp",
+   "w": 494,
+   "h": 312
+  },
+  "torneira": {
+   "familia": "casa",
+   "uso": "fluxo, vazão, água",
+   "tags": [
+    "torneira",
+    "água",
+    "fluxo",
+    "vazão",
+    "largura de banda",
+    "desperdício"
+   ],
+   "arquivo": "icones/torneira.webp",
+   "w": 446,
+   "h": 494
+  },
+  "trabalhador": {
+   "arquivo": "icones/trabalhador.webp",
+   "w": 445,
+   "h": 494
+  },
+  "trem": {
+   "familia": "transporte",
+   "uso": "sequência, vagões, linha",
+   "tags": [
+    "trem",
+    "vagão",
+    "sequência",
+    "trilho",
+    "linha",
+    "fila",
+    "revolução industrial"
+   ],
+   "arquivo": "icones/trem.webp",
+   "w": 494,
+   "h": 375
+  },
+  "trofeu": {
+   "arquivo": "icones/trofeu.webp",
+   "w": 394,
+   "h": 494
+  },
+  "vassoura": {
+   "familia": "casa",
+   "uso": "limpar, organizar, faxina",
+   "tags": [
+    "vassoura",
+    "limpar",
+    "faxina",
+    "organizar",
+    "limpeza de cache"
+   ],
+   "arquivo": "icones/vassoura.webp",
+   "w": 404,
+   "h": 494
   }
  },
  "molduras": {
-  "janela-antiga": {
-   "arquivo": "molduras/janela-antiga.png",
-   "w": 870,
-   "h": 663,
+  "balao-fala": {
+   "arquivo": "molduras/balao-fala.webp",
+   "w": 734,
+   "h": 563,
    "area_util": {
-    "x": 0.05,
-    "y": 0.22,
-    "w": 0.9,
-    "h": 0.72
+    "x": 0.09,
+    "y": 0.1,
+    "w": 0.85,
+    "h": 0.62
    },
    "tinta": "escura",
-   "uso": "programa antigo, código, mensagem do sistema",
+   "uso": "fala, pergunta, diálogo",
    "tags": [
-    "janela",
-    "programa",
-    "sistema",
-    "código",
-    "computador antigo",
-    "tela"
-   ]
-  },
-  "monitor": {
-   "arquivo": "molduras/monitor.png",
-   "w": 898,
-   "h": 702,
-   "area_util": {
-    "x": 0.048,
-    "y": 0.078,
-    "w": 0.902,
-    "h": 0.655
-   },
-   "tinta": "clara",
-   "uso": "mostrar tela, vídeo, site",
-   "tags": [
-    "monitor",
-    "tela",
-    "computador",
-    "site",
-    "vídeo",
-    "televisão"
-   ]
-  },
-  "moldura-celular": {
-   "arquivo": "molduras/moldura-celular.png",
-   "w": 502,
-   "h": 915,
-   "area_util": {
-    "x": 0.094,
-    "y": 0.144,
-    "w": 0.815,
-    "h": 0.693
-   },
-   "tinta": "clara",
-   "uso": "aplicativo, mensagem, rede social",
-   "tags": [
-    "celular",
-    "aplicativo",
-    "tela",
-    "mensagem",
-    "rede social",
-    "smartphone"
-   ]
-  },
-  "prancheta": {
-   "arquivo": "molduras/prancheta.png",
-   "w": 686,
-   "h": 944,
-   "area_util": {
-    "x": 0.1,
-    "y": 0.26,
-    "w": 0.8,
-    "h": 0.67
-   },
-   "tinta": "escura",
-   "uso": "lista de passos, ficha, receita médica",
-   "tags": [
-    "prancheta",
-    "lista",
-    "ficha",
-    "formulário",
-    "passos",
-    "checklist"
-   ]
-  },
-  "post-it": {
-   "arquivo": "molduras/post-it.png",
-   "w": 733,
-   "h": 817,
-   "area_util": {
-    "x": 0.07,
-    "y": 0.28,
-    "w": 0.82,
-    "h": 0.5
-   },
-   "tinta": "escura",
-   "uso": "lembrete, uma ideia curta",
-   "tags": [
-    "post-it",
-    "lembrete",
-    "recado",
-    "nota",
-    "ideia"
+    "balão",
+    "fala",
+    "diálogo",
+    "pergunta",
+    "conversa",
+    "citação"
    ]
   },
   "cartao": {
-   "arquivo": "molduras/cartao.png",
-   "w": 914,
-   "h": 605,
+   "arquivo": "molduras/cartao.webp",
+   "w": 734,
+   "h": 571,
    "area_util": {
-    "x": 0.085,
-    "y": 0.115,
-    "w": 0.83,
-    "h": 0.77
+    "x": 0.05,
+    "y": 0.34,
+    "w": 0.9,
+    "h": 0.58
    },
    "tinta": "escura",
    "uso": "definição, conceito, carta de memória",
@@ -2312,35 +2828,98 @@
     "carta"
    ]
   },
-  "polaroid": {
-   "arquivo": "molduras/polaroid.png",
-   "w": 735,
-   "h": 890,
+  "etiqueta": {
+   "arquivo": "molduras/etiqueta.webp",
+   "w": 734,
+   "h": 378,
    "area_util": {
-    "x": 0.084,
-    "y": 0.092,
-    "w": 0.833,
-    "h": 0.667
+    "x": 0.35,
+    "y": 0.1,
+    "w": 0.59,
+    "h": 0.8
    },
    "tinta": "clara",
-   "uso": "foto, lembrança, exemplo real",
+   "uso": "preço, nome, categoria",
    "tags": [
-    "polaroid",
-    "foto",
-    "lembrança",
-    "imagem",
-    "exemplo",
-    "história"
+    "etiqueta",
+    "preço",
+    "nome",
+    "categoria",
+    "rótulo",
+    "marcação"
+   ]
+  },
+  "janela-antiga": {
+   "arquivo": "molduras/janela-antiga.webp",
+   "w": 734,
+   "h": 604,
+   "area_util": {
+    "x": 0.07,
+    "y": 0.245,
+    "w": 0.87,
+    "h": 0.67
+   },
+   "tinta": "escura",
+   "uso": "programa antigo, código, mensagem do sistema",
+   "tags": [
+    "janela",
+    "programa",
+    "sistema",
+    "código",
+    "computador antigo",
+    "tela"
+   ]
+  },
+  "moldura-celular": {
+   "arquivo": "molduras/moldura-celular.webp",
+   "w": 428,
+   "h": 734,
+   "area_util": {
+    "x": 0.125,
+    "y": 0.167,
+    "w": 0.765,
+    "h": 0.645
+   },
+   "tinta": "escura",
+   "uso": "aplicativo, mensagem, rede social",
+   "tags": [
+    "celular",
+    "aplicativo",
+    "tela",
+    "mensagem",
+    "rede social",
+    "smartphone"
+   ]
+  },
+  "monitor": {
+   "arquivo": "molduras/monitor.webp",
+   "w": 734,
+   "h": 601,
+   "area_util": {
+    "x": 0.077,
+    "y": 0.115,
+    "w": 0.865,
+    "h": 0.575
+   },
+   "tinta": "clara",
+   "uso": "mostrar tela, vídeo, site",
+   "tags": [
+    "monitor",
+    "tela",
+    "computador",
+    "site",
+    "vídeo",
+    "televisão"
    ]
   },
   "pergaminho": {
-   "arquivo": "molduras/pergaminho.png",
-   "w": 884,
-   "h": 921,
+   "arquivo": "molduras/pergaminho.webp",
+   "w": 734,
+   "h": 734,
    "area_util": {
-    "x": 0.18,
-    "y": 0.21,
-    "w": 0.63,
+    "x": 0.195,
+    "y": 0.19,
+    "w": 0.61,
     "h": 0.62
    },
    "tinta": "escura",
@@ -2354,38 +2933,17 @@
     "mapa do tesouro"
    ]
   },
-  "balao-fala": {
-   "arquivo": "molduras/balao-fala.png",
-   "w": 939,
-   "h": 662,
+  "placa-madeira": {
+   "arquivo": "molduras/placa-madeira.webp",
+   "w": 734,
+   "h": 578,
    "area_util": {
-    "x": 0.12,
-    "y": 0.13,
-    "w": 0.76,
-    "h": 0.61
+    "x": 0.04,
+    "y": 0.37,
+    "w": 0.92,
+    "h": 0.57
    },
    "tinta": "escura",
-   "uso": "fala, pergunta, diálogo",
-   "tags": [
-    "balão",
-    "fala",
-    "diálogo",
-    "pergunta",
-    "conversa",
-    "citação"
-   ]
-  },
-  "placa-madeira": {
-   "arquivo": "molduras/placa-madeira.png",
-   "w": 901,
-   "h": 691,
-   "area_util": {
-    "x": 0.14,
-    "y": 0.05,
-    "w": 0.72,
-    "h": 0.6
-   },
-   "tinta": "clara",
    "uso": "direção, título de lugar, aviso",
    "tags": [
     "placa",
@@ -2396,36 +2954,77 @@
     "lugar"
    ]
   },
-  "etiqueta": {
-   "arquivo": "molduras/etiqueta.png",
-   "w": 960,
-   "h": 495,
+  "polaroid": {
+   "arquivo": "molduras/polaroid.webp",
+   "w": 592,
+   "h": 734,
    "area_util": {
-    "x": 0.33,
-    "y": 0.1,
-    "w": 0.6,
-    "h": 0.8
+    "x": 0.11,
+    "y": 0.095,
+    "w": 0.795,
+    "h": 0.655
+   },
+   "tinta": "clara",
+   "uso": "foto, lembrança, exemplo real",
+   "tags": [
+    "polaroid",
+    "foto",
+    "lembrança",
+    "imagem",
+    "exemplo",
+    "história"
+   ]
+  },
+  "post-it": {
+   "arquivo": "molduras/post-it.webp",
+   "w": 696,
+   "h": 698,
+   "area_util": {
+    "x": 0.055,
+    "y": 0.19,
+    "w": 0.885,
+    "h": 0.44
    },
    "tinta": "escura",
-   "uso": "preço, nome, categoria",
+   "uso": "lembrete, uma ideia curta",
    "tags": [
-    "etiqueta",
-    "preço",
-    "nome",
-    "categoria",
-    "rótulo",
-    "marcação"
+    "post-it",
+    "lembrete",
+    "recado",
+    "nota",
+    "ideia"
+   ]
+  },
+  "prancheta": {
+   "arquivo": "molduras/prancheta.webp",
+   "w": 547,
+   "h": 734,
+   "area_util": {
+    "x": 0.105,
+    "y": 0.3,
+    "w": 0.79,
+    "h": 0.61
+   },
+   "tinta": "escura",
+   "uso": "lista de passos, ficha, receita médica",
+   "tags": [
+    "prancheta",
+    "lista",
+    "ficha",
+    "formulário",
+    "passos",
+    "checklist"
    ]
   },
   "quadro-negro": {
-   "arquivo": "molduras/quadro-negro.png",
-   "w": 960,
-   "h": 664,
+   "arquivo": "molduras/quadro-negro.webp",
+   "w": 734,
+   "h": 518,
    "area_util": {
-    "x": 0.085,
-    "y": 0.1,
-    "w": 0.835,
-    "h": 0.68
+    "x": 0.105,
+    "y": 0.145,
+    "w": 0.8,
+    "h": 0.7
    },
    "tinta": "clara",
    "uso": "aula, fórmula, explicação",
@@ -2439,209 +3038,23 @@
    ]
   }
  },
- "lacos": {
-  "colina-laco": {
-   "arquivo": "fundos/colina-laco.webm",
-   "parado": "fundos/colina.jpg"
-  },
-  "dentro-pc-laco": {
-   "arquivo": "fundos/dentro-pc-laco.webm",
-   "parado": "fundos/dentro-pc.jpg"
-  },
-  "planta-azul-viva": {
-   "arquivo": "lacos/planta-azul-viva.webm",
-   "modo": "fundo",
-   "uso": "diagramas, passos e comparações com fundo vivo; compassos giram nos cantos e luz corre na moldura",
-   "tags": [
-    "projeto",
-    "planta",
-    "engenharia",
-    "diagrama",
-    "passo a passo",
-    "construção",
-    "plano",
-    "estrutura",
-    "medida",
-    "técnico"
-   ],
-   "area_livre": "centro 70%",
-   "parado": "fundos/planta-azul.jpg",
-   "w": 1280,
-   "h": 720,
-   "fps": 24.0,
-   "quadros": 72,
-   "dur_s": 3.0,
-   "cor_media": "#042F7B"
-  },
-  "espaco-rede": {
-   "arquivo": "lacos/espaco-rede.webm",
-   "modo": "fundo",
-   "uso": "internet, rede global, globalização; os pontos da rede pulsam e os satélites flutuam",
-   "tags": [
-    "internet",
-    "rede",
-    "mundo",
-    "planeta",
-    "satélite",
-    "conexão",
-    "geografia",
-    "comunicação",
-    "comércio global",
-    "espaço"
-   ],
-   "area_livre": "metade de cima",
-   "parado": "fundos/espaco.jpg",
-   "w": 1280,
-   "h": 720,
-   "fps": 24.0,
-   "quadros": 72,
-   "dur_s": 3.0,
-   "cor_media": "#1A3D43"
-  },
-  "aquario-bolhas": {
-   "arquivo": "lacos/aquario-bolhas.webm",
-   "modo": "fundo",
-   "uso": "pausa, espera, troca de bloco, natureza e água; bolhas sobem nos dois lados",
-   "tags": [
-    "água",
-    "mar",
-    "oceano",
-    "aquário",
-    "bolhas",
-    "pausa",
-    "calma",
-    "biologia",
-    "profundidade",
-    "respirar"
-   ],
-   "area_livre": "centro 65%",
-   "parado": "lacos/aquario-parado.jpg",
-   "w": 1280,
-   "h": 720,
-   "fps": 24.0,
-   "quadros": 72,
-   "dur_s": 3.0,
-   "cor_media": "#143968"
-  },
-  "mesa-noite-viva": {
-   "arquivo": "lacos/mesa-noite-viva.webm",
-   "modo": "fundo",
-   "uso": "estudo, trabalho no computador, rotina; vapor da caneca, bilhetes e folhas se mexem de leve",
-   "tags": [
-    "estudo",
-    "computador",
-    "trabalho",
-    "noite",
-    "foco",
-    "escrivaninha",
-    "rotina",
-    "bilhete",
-    "luminária",
-    "programar"
-   ],
-   "area_livre": "metade esquerda, acima da mesa",
-   "parado": "fundos/mesa-noite.jpg",
-   "w": 1280,
-   "h": 720,
-   "fps": 24.0,
-   "quadros": 72,
-   "dur_s": 3.0,
-   "cor_media": "#343D50"
-  }
- },
  "transicoes": {
-  "confete-acerto": {
-   "arquivo": "transicoes/confete-acerto.webm",
-   "modo": "alfa",
-   "mistura": "alfa",
-   "uso": "resposta certa, conquista, fim de aula; por cima de tudo, uma vez só",
+  "corte": {
+   "uso": "troca de assunto: o quadro de mangá corta a tela na diagonal (já é o padrão entre cenas)",
    "tags": [
-    "acerto",
-    "parabéns",
-    "comemoração",
-    "vitória",
-    "festa",
-    "conquista",
-    "resposta certa",
-    "fim"
-   ],
-   "w": 1280,
-   "h": 720,
-   "fps": 30,
-   "quadros": 72,
-   "dur_s": 2.4,
-   "pico_quadro": 29
-  },
-  "onda-tinta": {
-   "arquivo": "transicoes/onda-tinta.webm",
-   "modo": "alfa",
-   "mistura": "alfa",
-   "uso": "troca de cena ou de bloco: troque o conteúdo de baixo no pico_quadro, quando a tinta cobre a tela inteira",
-   "tags": [
-    "transição",
     "corte",
-    "troca de assunto",
-    "próximo bloco",
-    "tinta",
-    "pintura",
-    "varredura",
-    "mudança"
-   ],
-   "w": 1280,
-   "h": 720,
-   "fps": 30,
-   "quadros": 36,
-   "dur_s": 1.2,
-   "pico_quadro": 17,
-   "cobre_tudo_quadros": [
-    16,
-    19
+    "troca"
    ]
   },
-  "fita-luz": {
-   "arquivo": "transicoes/fita-luz.webm",
-   "modo": "screen",
-   "mistura": "screen",
-   "uso": "realçar título, ideia nova ou descoberta; não cobre a tela, então não esconde corte; só sobre fundo escuro ou médio",
+  "tinta": {
+   "uso": "troca de bloco: pincelada de tinta cobre a tela no corte; 1 ou 2 por aula",
    "tags": [
-    "brilho",
-    "ideia",
-    "descoberta",
-    "magia",
-    "destaque",
-    "novidade",
-    "fluxo",
-    "estrelas"
-   ],
-   "w": 1280,
-   "h": 720,
-   "fps": 30,
-   "quadros": 59,
-   "dur_s": 1.967,
-   "pico_quadro": 29
-  },
-  "anel-energia": {
-   "arquivo": "transicoes/anel-energia.webm",
-   "modo": "screen",
-   "mistura": "screen",
-   "uso": "impacto no centro: número herói, palavra-chave, revelação; nasce no meio e sai pelas bordas; só sobre fundo escuro ou médio",
-   "tags": [
-    "impacto",
-    "energia",
-    "onda de choque",
-    "revelação",
-    "explosão",
-    "pulso",
-    "sinal",
-    "eco"
-   ],
-   "w": 1280,
-   "h": 720,
-   "fps": 30,
-   "quadros": 25,
-   "dur_s": 0.833,
-   "pico_quadro": 10
+    "tinta",
+    "bloco",
+    "mudança"
+   ]
   }
  },
- "regras": "Sem texto nas imagens: título, número e rótulo são do palco. Escreva só sobre area_livre / area_util."
+ "credito": "Arte criada com IA (Higgsfield Anime Studio) para este projeto e recortada por script.",
+ "regras": "Sem texto nas imagens: título, número e rótulo são do palco. O fundo é um lugar do assunto, nunca enfeite. Escreva só sobre area_livre / area_util."
 }

@@ -1,533 +1,541 @@
 {
-  "formato": "sophia-aula/1",
-  "id": "cache-1",
-  "titulo": "O que é cache",
-  "objetivo": "Ao final você sabe dizer o que é cache e por que deixa o PC rápido.",
-  "duracao_alvo_s": 200,
-  "cenas": [
-    {
-      "id": "c1",
-      "tipo": "titulo",
-      "pose": "mao",
-      "props": {
-        "kicker": "O que é",
-        "titulo": "Cache",
-        "desenho": "navegador",
-        "objetivo": "Explicar em 3 minutos",
-        "termos": [
-          {
-            "id": "t-acerto",
-            "texto": "acerto"
-          },
-          {
-            "id": "t-falta",
-            "texto": "falta"
-          }
-        ],
-        "gancho": {
-          "lento": "1ª vez",
-          "rapido": "2ª vez",
-          "gatilho": "segunda"
-        }
-      },
-      "falas": [
-        {
-          "texto": "Oi, {{nome}}! <chuckle> {feliz} {olha:aluno} Por que um site abre mais rápido na segunda vez?",
-          "conceitos": [],
-          "parada": true
-        },
-        {
-          "texto": "{explica} {olha:palco} O culpado tem nome: cache. {mostra:objetivo} Daqui a três minutos você explica isso pra qualquer um. {aponta} E daqui a pouco eu te mostro o truque do site.",
-          "conceitos": [
-            "cache"
-          ],
-          "parada": true
-        },
-        {
-          "texto": "{aponta} No caminho vão aparecer duas palavras: {mostra:t-acerto} acerto e {mostra:t-falta} falta.",
-          "conceitos": [
-            "acerto",
-            "falta"
-          ],
-          "parada": true
-        }
-      ],
-      "fundo": "mesa-noite"
-    },
-    {
-      "id": "c2",
-      "tipo": "metafora",
-      "pose": "apontando",
-      "props": {
-        "titulo_esquerda": "Na cozinha",
-        "titulo_direita": "No PC",
-        "layout": "distancia",
-        "fundo": "cozinha",
-        "pares": [
-          {
-            "id": "bancada",
-            "coisa": {
-              "rotulo": "Bancada",
-              "desenho": "bancada",
-              "ancora": {
-                "x": 0.335,
-                "y": 0.665,
-                "w": 0.505,
-                "h": 0.27
-              }
-            },
-            "conceito": {
-              "rotulo": "Cache",
-              "desenho": "cache"
-            }
-          },
-          {
-            "id": "geladeira",
-            "coisa": {
-              "rotulo": "Geladeira",
-              "desenho": "geladeira",
-              "ancora": {
-                "x": 0.838,
-                "y": 0.29,
-                "w": 0.16,
-                "h": 0.645
-              }
-            },
-            "conceito": {
-              "rotulo": "RAM",
-              "desenho": "ram"
-            }
-          },
-          {
-            "id": "mercado",
-            "coisa": {
-              "rotulo": "Mercado",
-              "desenho": "mercado",
-              "lugar": "fora"
-            },
-            "conceito": {
-              "rotulo": "SSD",
-              "desenho": "ssd"
-            }
-          }
-        ]
-      },
-      "falas": [
-        {
-          "texto": "{aponta} {olha:palco} Pensa numa cozinha. {mostra:bancada} O que você usa toda hora fica na bancada, do lado da mão.",
-          "conceitos": [
-            "bancada"
-          ],
-          "parada": true
-        },
-        {
-          "texto": "{mostra:geladeira} O resto vai pra geladeira, um pouco mais longe. {mostra:mercado} E o que acabou só tem no mercado, lá longe. <chuckle>",
-          "conceitos": [
-            "geladeira",
-            "mercado"
-          ],
-          "parada": true
-        },
-        {
-          "texto": "{sacada} No PC é a mesma coisa. {mostra:bancada.conceito} A bancada é o cache, {mostra:geladeira.conceito} a geladeira é a RAM {mostra:mercado.conceito} e o mercado é o SSD, o disco.",
-          "conceitos": [
-            "cache",
-            "ram",
-            "ssd"
-          ],
-          "parada": true
-        }
-      ]
-    },
-    {
-      "id": "c3",
-      "tipo": "numero",
-      "pose": "explicando",
-      "props": {
-        "objeto": "cilindros",
-        "kicker": "Cache x RAM",
-        "valor": 100,
-        "sufixo": "×",
-        "base": {
-          "rotulo": "Cache",
-          "valor": 1,
-          "desenho": "bancada"
-        },
-        "rotulo_valor": "RAM",
-        "rotulo": "mais lento",
-        "fonte": "varia por PC",
-        "desenho_valor": "geladeira",
-        "icone_valor": "geladeira"
-      },
-      "falas": [
-        {
-          "texto": "{chamada} {surpresa} {olha:aluno} Agora olha o tamanho da diferença. Pegar um dado na RAM é umas {mostra:valor} cem {mostra:rotulo} vezes mais lento do que no cache.",
-          "conceitos": [
-            "cem",
-            "lento"
-          ]
-        },
-        {
-          "texto": "{explica} Varia de PC pra PC, mas a ideia é essa. {feliz} {aponta} Por isso o PC parece rápido: quase sempre o que ele precisa já está na bancada.",
-          "conceitos": [
-            "bancada"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "c4",
-      "tipo": "diagrama",
-      "pose": "apontando",
-      "props": {
-        "titulo": "Primeiro no cache",
-        "nos": [
-          {
-            "id": "cpu",
-            "rotulo": "Processador",
-            "desenho": "cpu",
-            "x": 0,
-            "y": 0.5
-          },
-          {
-            "id": "cache",
-            "rotulo": "Cache",
-            "desenho": "cache",
-            "x": 0.34,
-            "y": 0.5
-          },
-          {
-            "id": "ram",
-            "rotulo": "RAM",
-            "desenho": "ram",
-            "x": 0.67,
-            "y": 0.5
-          },
-          {
-            "id": "ssd",
-            "rotulo": "SSD",
-            "desenho": "ssd",
-            "x": 1,
-            "y": 0.5
-          }
-        ],
-        "setas": [
-          {
-            "id": "s1",
-            "de": "cpu",
-            "para": "cache",
-            "rotulo": "1º"
-          },
-          {
-            "id": "s2",
-            "de": "cache",
-            "para": "ram",
-            "rotulo": "2º"
-          },
-          {
-            "id": "s3",
-            "de": "ram",
-            "para": "ssd",
-            "rotulo": "3º"
-          }
-        ],
-        "ordem": [
-          "cpu",
-          "s1",
-          "cache",
-          "s2",
-          "ram",
-          "s3",
-          "ssd"
-        ]
-      },
-      "falas": [
-        {
-          "texto": "{explica} {mostra:cpu} O processador é quem cozinha. Quando precisa de um dado, {mostra:s1} ele olha primeiro no {mostra:cache} cache.",
-          "conceitos": [
-            "processador",
-            "cache"
-          ],
-          "parada": true
-        },
-        {
-          "texto": "{aponta} Não achou? {mostra:s2} Vai na {mostra:ram} RAM, a geladeira. {mostra:s3} Também não tem? {mostra:ssd} Aí vai no SSD, o mercado, o mais lento dos três.",
-          "conceitos": [
-            "ram",
-            "ssd"
-          ],
-          "parada": true
-        }
-      ],
-      "fundo": "planta-azul"
-    },
-    {
-      "id": "q1",
-      "tipo": "pergunta",
-      "pose": "mao",
-      "props": {
-        "pergunta": "Na cozinha, quem faz o papel do cache?",
-        "opcoes": [
-          "A bancada",
-          "A geladeira",
-          "O mercado"
-        ],
-        "certa": 0,
-        "feedback_certo": "Isso! A bancada fica do lado da mão, igual o cache fica do lado do processador.",
-        "feedback_errado": "Não. O cache é a bancada: pequena, mas pertinho de quem cozinha.",
-        "opcoes_desenho": [
-          "bancada",
-          "geladeira",
-          "mercado"
-        ]
-      },
-      "falas": [
-        {
-          "texto": "{feliz} {olha:aluno} Rapidinho, pra ver se colou. Na cozinha, quem faz o papel do cache?",
-          "conceitos": [
-            "cache"
-          ],
-          "parada": true
-        }
-      ]
-    },
-    {
-      "id": "c5",
-      "tipo": "palavra",
-      "pose": "explicando",
-      "props": {
-        "kicker": "Os nomes",
-        "palavras": [
-          {
-            "id": "acerto",
-            "texto": "acerto",
-            "cor": "certo",
-            "desenho": "bancada",
-            "selo": "certo"
-          },
-          {
-            "id": "falta",
-            "texto": "falta",
-            "cor": "alerta",
-            "desenho": "geladeira",
-            "selo": "ampulheta"
-          }
-        ],
-        "definicao": "Acerto: perto. Falta: longe."
-      },
-      "falas": [
-        {
-          "texto": "{explica} Agora os dois nomes. {mostra:acerto} Acerto é quando a cópia já está ali, no lugar mais perto: a bancada.",
-          "conceitos": [
-            "acerto"
-          ],
-          "parada": true
-        },
-        {
-          "texto": "{mostra:falta} Falta é quando não está, e o processador vai buscar mais longe: primeiro na geladeira. {mostra:definicao} Resumindo: acerto, perto. Falta, longe.",
-          "conceitos": [
-            "falta"
-          ],
-          "parada": true
-        }
-      ]
-    },
-    {
-      "id": "c6",
-      "tipo": "passos",
-      "pose": "apontando",
-      "props": {
-        "kicker": "Outra escala",
-        "titulo": "No navegador",
-        "passos": [
-          {
-            "id": "p1",
-            "texto": "1ª visita: falta",
-            "desenho": "globo"
-          },
-          {
-            "id": "p2",
-            "texto": "Cópia no SSD",
-            "desenho": "ssd"
-          },
-          {
-            "id": "p3",
-            "texto": "2ª visita: acerto",
-            "icone": "rapido",
-            "desenho": "check"
-          }
-        ]
-      },
-      "falas": [
-        {
-          "texto": "{chamada} {sacada} {olha:aluno} Agora vem o truque do site. {explica} {olha:palco} No navegador vale a mesma regra, em outra escala. {gesto:aponta} A internet é como buscar em outra cidade, bem mais longe que o mercado.",
-          "conceitos": [
-            "internet"
-          ],
-          "parada": true
-        },
-        {
-          "texto": "{mostra:p1} Você abre um site novo. É falta: ele busca tudo na internet, lá na outra cidade.",
-          "conceitos": [
-            "falta"
-          ],
-          "parada": true
-        },
-        {
-          "texto": "{aponta} {mostra:p2} Depois, o navegador guarda uma cópia no SSD do seu PC, o nosso mercado. {gesto:aponta} Bem mais perto que outra cidade.",
-          "conceitos": [
-            "cópia",
-            "ssd"
-          ],
-          "parada": true
-        },
-        {
-          "texto": "{olha:aluno} E na segunda visita? Pensa aí um segundinho. <long pause>",
-          "conceitos": [],
-          "parada": true
-        },
-        {
-          "texto": "{sacada} {olha:palco} {mostra:p3} Ele abre da cópia que já está no SSD. É acerto, nem precisa viajar até a outra cidade. {olha:aluno} {gesto:surpresa} E já já vem um hábito que deixa o PC mais lento achando que acelera.",
-          "conceitos": [
-            "acerto"
-          ],
-          "parada": true
-        }
-      ]
-    },
-    {
-      "id": "c7",
-      "tipo": "versus",
-      "pose": "explicando",
-      "props": {
-        "esquerda": {
-          "titulo": "Mito",
-          "texto": "PC vai voar",
-          "desenho": "vassoura"
-        },
-        "direita": {
-          "titulo": "Na real",
-          "texto": "Fica mais lento",
-          "desenho": "boneco-cansado",
-          "destaque": "Só se travar"
-        },
-        "riscar": true
-      },
-      "falas": [
-        {
-          "texto": "{brava_fofa} Agora um mito que eu vejo direto. {mostra:esquerda} Tem gente que limpa o cache achando que o PC vai voar.",
-          "conceitos": [
-            "mito"
-          ]
-        },
-        {
-          "texto": "{mostra:risco} Não vai. {mostra:direita} Na real, logo depois fica até mais lento, porque tudo tem que ser buscado longe de novo.",
-          "conceitos": [
-            "lento"
-          ]
-        },
-        {
-          "texto": "{explica} {mostra:destaque} Limpar só vale se um site travar ou mostrar coisa velha.",
-          "conceitos": [
-            "travar"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "q2",
-      "tipo": "pergunta",
-      "pose": "mao",
-      "props": {
-        "pergunta": "O processador não achou o dado no cache. Onde ele procura agora?",
-        "opcoes": [
-          "Na RAM",
-          "No SSD",
-          "Na internet"
-        ],
-        "certa": 0,
-        "feedback_certo": "Isso! Depois da bancada vem a geladeira, que é a RAM.",
-        "feedback_errado": "Não. O próximo lugar é a RAM, a geladeira. Só se faltar lá ele vai até o SSD.",
-        "opcoes_desenho": [
-          "ram",
-          "ssd",
-          "globo"
-        ]
-      },
-      "falas": [
-        {
-          "texto": "{neutra} {olha:aluno} Mais uma, voltando pro processador. Ele não achou o dado no cache. Onde ele procura agora?",
-          "conceitos": [
-            "cache",
-            "ram"
-          ],
-          "parada": true
-        }
-      ]
-    },
-    {
-      "id": "c8",
-      "tipo": "recap",
-      "pose": "explicando",
-      "props": {
-        "titulo": "Cache",
-        "cartoes": [
-          {
-            "id": "r1",
-            "titulo": "Cache",
-            "texto": "Cópia perto",
-            "desenho": "bancada"
-          },
-          {
-            "id": "r2",
-            "titulo": "Acerto",
-            "texto": "Perto: rápido",
-            "desenho": "check"
-          },
-          {
-            "id": "r3",
-            "titulo": "Falta",
-            "texto": "Longe: lento",
-            "desenho": "geladeira"
-          },
-          {
-            "id": "r4",
-            "titulo": "Limpar",
-            "texto": "Só se travar",
-            "desenho": "vassoura"
-          }
-        ]
-      },
-      "falas": [
-        {
-          "texto": "{feliz} Fechando. {mostra:r1} Cache é uma cópia mais perto do que a fonte. {mostra:r2} Achou ali, é acerto: perto e rápido. {mostra:r3} Não achou, é falta: vai buscar mais longe, e fica lento.",
-          "conceitos": [
-            "cache",
-            "acerto",
-            "falta"
-          ],
-          "parada": true
-        },
-        {
-          "texto": "{mostra:r4} Limpar o cache? Só se um site travar. <short pause> {olha:aluno} {gesto:da_a_palavra} Agora me diz numa frase, do seu jeito: o que é cache? <long pause>",
-          "conceitos": [
-            "cache"
-          ],
-          "parada": true
-        },
-        {
-          "texto": "{sacada} {estrelinhas} Lembra do site que abria mais rápido na segunda vez? Era isso: a cópia já estava perto.",
-          "conceitos": [
-            "cópia"
-          ],
-          "parada": true
-        },
-        {
-          "texto": "{mao} Amanhã, tenta lembrar disso sem olhar. {aceno} E daqui a uma semana, de novo. Assim fixa.",
-          "conceitos": [],
-          "parada": true
-        }
-      ]
+ "formato": "sophia-aula/1",
+ "id": "cache-1",
+ "titulo": "O que é cache",
+ "objetivo": "Ao final você sabe dizer o que é cache e por que deixa o PC rápido.",
+ "duracao_alvo_s": 200,
+ "cenas": [
+  {
+   "id": "c1",
+   "tipo": "titulo",
+   "pose": "mao",
+   "props": {
+    "kicker": "O que é",
+    "titulo": "Cache",
+    "desenho": "navegador",
+    "objetivo": "Explicar em 3 minutos",
+    "termos": [
+     {
+      "id": "t-acerto",
+      "texto": "acerto"
+     },
+     {
+      "id": "t-falta",
+      "texto": "falta"
+     }
+    ],
+    "gancho": {
+     "lento": "1ª vez",
+     "rapido": "2ª vez",
+     "gatilho": "segunda"
     }
-  ]
+   },
+   "falas": [
+    {
+     "texto": "Oi, {{nome}}! <chuckle> {feliz} {olha:aluno} Por que um site abre mais rápido na segunda vez?",
+     "conceitos": [],
+     "parada": true
+    },
+    {
+     "texto": "{explica} {olha:palco} O culpado tem nome: cache. {mostra:objetivo} Daqui a três minutos você explica isso pra qualquer um. {aponta} E daqui a pouco eu te mostro o truque do site.",
+     "conceitos": [
+      "cache"
+     ],
+     "parada": true
+    },
+    {
+     "texto": "{aponta} No caminho vão aparecer duas palavras: {mostra:t-acerto} acerto e {mostra:t-falta} falta.",
+     "conceitos": [
+      "acerto",
+      "falta"
+     ],
+     "parada": true
+    }
+   ],
+   "fundo": "mesa-noite"
+  },
+  {
+   "id": "c2",
+   "tipo": "metafora",
+   "pose": "apontando",
+   "props": {
+    "titulo_esquerda": "Na cozinha",
+    "titulo_direita": "No PC",
+    "layout": "distancia",
+    "fundo": "cozinha",
+    "pares": [
+     {
+      "id": "bancada",
+      "coisa": {
+       "rotulo": "Bancada",
+       "desenho": "bancada",
+       "ancora": {
+        "x": 0.36,
+        "y": 0.5,
+        "w": 0.42,
+        "h": 0.18
+       }
+      },
+      "conceito": {
+       "rotulo": "Cache",
+       "desenho": "cache"
+      }
+     },
+     {
+      "id": "geladeira",
+      "coisa": {
+       "rotulo": "Geladeira",
+       "desenho": "geladeira",
+       "ancora": {
+        "x": 0.838,
+        "y": 0.29,
+        "w": 0.16,
+        "h": 0.645
+       }
+      },
+      "conceito": {
+       "rotulo": "RAM",
+       "desenho": "ram"
+      }
+     },
+     {
+      "id": "mercado",
+      "coisa": {
+       "rotulo": "Mercado",
+       "desenho": "mercado",
+       "lugar": "fora"
+      },
+      "conceito": {
+       "rotulo": "SSD",
+       "desenho": "ssd"
+      }
+     }
+    ]
+   },
+   "falas": [
+    {
+     "texto": "{aponta} {olha:palco} Pensa numa cozinha. {mostra:bancada} O que você usa toda hora fica na bancada, do lado da mão.",
+     "conceitos": [
+      "bancada"
+     ],
+     "parada": true
+    },
+    {
+     "texto": "{mostra:geladeira} O resto vai pra geladeira, um pouco mais longe. {mostra:mercado} E o que acabou só tem no mercado, lá longe. <chuckle>",
+     "conceitos": [
+      "geladeira",
+      "mercado"
+     ],
+     "parada": true
+    },
+    {
+     "texto": "{sacada} No PC é a mesma coisa. {mostra:bancada.conceito} A bancada é o cache, {mostra:geladeira.conceito} a geladeira é a RAM {mostra:mercado.conceito} e o mercado é o SSD, o disco.",
+     "conceitos": [
+      "cache",
+      "ram",
+      "ssd"
+     ],
+     "parada": true
+    }
+   ],
+   "fundo": "cozinha"
+  },
+  {
+   "id": "c3",
+   "tipo": "numero",
+   "pose": "explicando",
+   "props": {
+    "objeto": "cilindros",
+    "kicker": "Cache x RAM",
+    "valor": 100,
+    "sufixo": "×",
+    "base": {
+     "rotulo": "Cache",
+     "valor": 1,
+     "desenho": "bancada"
+    },
+    "rotulo_valor": "RAM",
+    "rotulo": "mais lento",
+    "fonte": "varia por PC",
+    "desenho_valor": "geladeira",
+    "icone_valor": "geladeira"
+   },
+   "falas": [
+    {
+     "texto": "{chamada} {surpresa} {olha:aluno} Agora olha o tamanho da diferença. Pegar um dado na RAM é umas {mostra:valor} cem {mostra:rotulo} vezes mais lento do que no cache.",
+     "conceitos": [
+      "cem",
+      "lento"
+     ]
+    },
+    {
+     "texto": "{explica} Varia de PC pra PC, mas a ideia é essa. {feliz} {aponta} Por isso o PC parece rápido: quase sempre o que ele precisa já está na bancada.",
+     "conceitos": [
+      "bancada"
+     ]
+    }
+   ],
+   "fundo": "dentro-pc"
+  },
+  {
+   "id": "c4",
+   "tipo": "diagrama",
+   "pose": "apontando",
+   "props": {
+    "titulo": "Primeiro no cache",
+    "nos": [
+     {
+      "id": "cpu",
+      "rotulo": "Processador",
+      "desenho": "cpu",
+      "x": 0,
+      "y": 0.5
+     },
+     {
+      "id": "cache",
+      "rotulo": "Cache",
+      "desenho": "cache",
+      "x": 0.34,
+      "y": 0.5
+     },
+     {
+      "id": "ram",
+      "rotulo": "RAM",
+      "desenho": "ram",
+      "x": 0.67,
+      "y": 0.5
+     },
+     {
+      "id": "ssd",
+      "rotulo": "SSD",
+      "desenho": "ssd",
+      "x": 1,
+      "y": 0.5
+     }
+    ],
+    "setas": [
+     {
+      "id": "s1",
+      "de": "cpu",
+      "para": "cache",
+      "rotulo": "1º"
+     },
+     {
+      "id": "s2",
+      "de": "cache",
+      "para": "ram",
+      "rotulo": "2º"
+     },
+     {
+      "id": "s3",
+      "de": "ram",
+      "para": "ssd",
+      "rotulo": "3º"
+     }
+    ],
+    "ordem": [
+     "cpu",
+     "s1",
+     "cache",
+     "s2",
+     "ram",
+     "s3",
+     "ssd"
+    ]
+   },
+   "falas": [
+    {
+     "texto": "{explica} {mostra:cpu} O processador é quem cozinha. Quando precisa de um dado, {mostra:s1} ele olha primeiro no {mostra:cache} cache.",
+     "conceitos": [
+      "processador",
+      "cache"
+     ],
+     "parada": true
+    },
+    {
+     "texto": "{aponta} Não achou? {mostra:s2} Vai na {mostra:ram} RAM, a geladeira. {mostra:s3} Também não tem? {mostra:ssd} Aí vai no SSD, o mercado, o mais lento dos três.",
+     "conceitos": [
+      "ram",
+      "ssd"
+     ],
+     "parada": true
+    }
+   ],
+   "fundo": "planta-azul"
+  },
+  {
+   "id": "q1",
+   "tipo": "pergunta",
+   "pose": "mao",
+   "props": {
+    "pergunta": "Na cozinha, quem faz o papel do cache?",
+    "opcoes": [
+     "A bancada",
+     "A geladeira",
+     "O mercado"
+    ],
+    "certa": 0,
+    "feedback_certo": "Isso! A bancada fica do lado da mão, igual o cache fica do lado do processador.",
+    "feedback_errado": "Não. O cache é a bancada: pequena, mas pertinho de quem cozinha.",
+    "opcoes_desenho": [
+     "bancada",
+     "geladeira",
+     "mercado"
+    ]
+   },
+   "falas": [
+    {
+     "texto": "{feliz} {olha:aluno} Rapidinho, pra ver se colou. Na cozinha, quem faz o papel do cache?",
+     "conceitos": [
+      "cache"
+     ],
+     "parada": true
+    }
+   ],
+   "fundo": "cozinha"
+  },
+  {
+   "id": "c5",
+   "tipo": "palavra",
+   "pose": "explicando",
+   "props": {
+    "kicker": "Os nomes",
+    "palavras": [
+     {
+      "id": "acerto",
+      "texto": "acerto",
+      "cor": "certo",
+      "desenho": "bancada",
+      "selo": "certo"
+     },
+     {
+      "id": "falta",
+      "texto": "falta",
+      "cor": "alerta",
+      "desenho": "geladeira",
+      "selo": "ampulheta"
+     }
+    ],
+    "definicao": "Acerto: perto. Falta: longe."
+   },
+   "falas": [
+    {
+     "texto": "{explica} Agora os dois nomes. {mostra:acerto} Acerto é quando a cópia já está ali, no lugar mais perto: a bancada.",
+     "conceitos": [
+      "acerto"
+     ],
+     "parada": true
+    },
+    {
+     "texto": "{mostra:falta} Falta é quando não está, e o processador vai buscar mais longe: primeiro na geladeira. {mostra:definicao} Resumindo: acerto, perto. Falta, longe.",
+     "conceitos": [
+      "falta"
+     ],
+     "parada": true
+    }
+   ],
+   "fundo": "dentro-pc"
+  },
+  {
+   "id": "c6",
+   "tipo": "passos",
+   "pose": "apontando",
+   "props": {
+    "kicker": "Outra escala",
+    "titulo": "No navegador",
+    "passos": [
+     {
+      "id": "p1",
+      "texto": "1ª visita: falta",
+      "desenho": "globo"
+     },
+     {
+      "id": "p2",
+      "texto": "Cópia no SSD",
+      "desenho": "ssd"
+     },
+     {
+      "id": "p3",
+      "texto": "2ª visita: acerto",
+      "icone": "rapido",
+      "desenho": "check"
+     }
+    ]
+   },
+   "falas": [
+    {
+     "texto": "{chamada} {sacada} {olha:aluno} Agora vem o truque do site. {explica} {olha:palco} No navegador vale a mesma regra, em outra escala. {gesto:aponta} A internet é como buscar em outra cidade, bem mais longe que o mercado.",
+     "conceitos": [
+      "internet"
+     ],
+     "parada": true
+    },
+    {
+     "texto": "{mostra:p1} Você abre um site novo. É falta: ele busca tudo na internet, lá na outra cidade.",
+     "conceitos": [
+      "falta"
+     ],
+     "parada": true
+    },
+    {
+     "texto": "{aponta} {mostra:p2} Depois, o navegador guarda uma cópia no SSD do seu PC, o nosso mercado. {gesto:aponta} Bem mais perto que outra cidade.",
+     "conceitos": [
+      "cópia",
+      "ssd"
+     ],
+     "parada": true
+    },
+    {
+     "texto": "{olha:aluno} E na segunda visita? Pensa aí um segundinho. <long pause>",
+     "conceitos": [],
+     "parada": true
+    },
+    {
+     "texto": "{sacada} {olha:palco} {mostra:p3} Ele abre da cópia que já está no SSD. É acerto, nem precisa viajar até a outra cidade. {olha:aluno} {gesto:surpresa} E já já vem um hábito que deixa o PC mais lento achando que acelera.",
+     "conceitos": [
+      "acerto"
+     ],
+     "parada": true
+    }
+   ],
+   "fundo": "mapa-cidade"
+  },
+  {
+   "id": "c7",
+   "tipo": "versus",
+   "pose": "explicando",
+   "props": {
+    "esquerda": {
+     "titulo": "Mito",
+     "texto": "PC vai voar",
+     "desenho": "vassoura"
+    },
+    "direita": {
+     "titulo": "Na real",
+     "texto": "Fica mais lento",
+     "desenho": "boneco-cansado",
+     "destaque": "Só se travar"
+    },
+    "riscar": true
+   },
+   "falas": [
+    {
+     "texto": "{brava_fofa} Agora um mito que eu vejo direto. {mostra:esquerda} Tem gente que limpa o cache achando que o PC vai voar.",
+     "conceitos": [
+      "mito"
+     ]
+    },
+    {
+     "texto": "{mostra:risco} Não vai. {mostra:direita} Na real, logo depois fica até mais lento, porque tudo tem que ser buscado longe de novo.",
+     "conceitos": [
+      "lento"
+     ]
+    },
+    {
+     "texto": "{explica} {mostra:destaque} Limpar só vale se um site travar ou mostrar coisa velha.",
+     "conceitos": [
+      "travar"
+     ]
+    }
+   ],
+   "fundo": "oficina"
+  },
+  {
+   "id": "q2",
+   "tipo": "pergunta",
+   "pose": "mao",
+   "props": {
+    "pergunta": "O processador não achou o dado no cache. Onde ele procura agora?",
+    "opcoes": [
+     "Na RAM",
+     "No SSD",
+     "Na internet"
+    ],
+    "certa": 0,
+    "feedback_certo": "Isso! Depois da bancada vem a geladeira, que é a RAM.",
+    "feedback_errado": "Não. O próximo lugar é a RAM, a geladeira. Só se faltar lá ele vai até o SSD.",
+    "opcoes_desenho": [
+     "ram",
+     "ssd",
+     "globo"
+    ]
+   },
+   "falas": [
+    {
+     "texto": "{neutra} {olha:aluno} Mais uma, voltando pro processador. Ele não achou o dado no cache. Onde ele procura agora?",
+     "conceitos": [
+      "cache",
+      "ram"
+     ],
+     "parada": true
+    }
+   ],
+   "fundo": "dentro-pc"
+  },
+  {
+   "id": "c8",
+   "tipo": "recap",
+   "pose": "explicando",
+   "props": {
+    "titulo": "Cache",
+    "cartoes": [
+     {
+      "id": "r1",
+      "titulo": "Cache",
+      "texto": "Cópia perto",
+      "desenho": "bancada"
+     },
+     {
+      "id": "r2",
+      "titulo": "Acerto",
+      "texto": "Perto: rápido",
+      "desenho": "check"
+     },
+     {
+      "id": "r3",
+      "titulo": "Falta",
+      "texto": "Longe: lento",
+      "desenho": "geladeira"
+     },
+     {
+      "id": "r4",
+      "titulo": "Limpar",
+      "texto": "Só se travar",
+      "desenho": "vassoura"
+     }
+    ]
+   },
+   "falas": [
+    {
+     "texto": "{feliz} Fechando. {mostra:r1} Cache é uma cópia mais perto do que a fonte. {mostra:r2} Achou ali, é acerto: perto e rápido. {mostra:r3} Não achou, é falta: vai buscar mais longe, e fica lento.",
+     "conceitos": [
+      "cache",
+      "acerto",
+      "falta"
+     ],
+     "parada": true
+    },
+    {
+     "texto": "{mostra:r4} Limpar o cache? Só se um site travar. <short pause> {olha:aluno} {gesto:da_a_palavra} Agora me diz numa frase, do seu jeito: o que é cache? <long pause>",
+     "conceitos": [
+      "cache"
+     ],
+     "parada": true
+    },
+    {
+     "texto": "{sacada} {estrelinhas} Lembra do site que abria mais rápido na segunda vez? Era isso: a cópia já estava perto.",
+     "conceitos": [
+      "cópia"
+     ],
+     "parada": true
+    },
+    {
+     "texto": "{mao} Amanhã, tenta lembrar disso sem olhar. {aceno} E daqui a uma semana, de novo. Assim fixa.",
+     "conceitos": [],
+     "parada": true
+    }
+   ],
+   "fundo": "colina"
+  }
+ ]
 }

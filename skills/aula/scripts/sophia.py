@@ -129,7 +129,7 @@ def presets(termos):
     d = ler(APP / "sophia/presets/presets.json", {}) or {}; g = ler(APP / "sophia/clipes/clipes.json", {}) or {}
     d["gestos"] = {v["gesto"]: v for v in g.values()}
     alvo = [lim(t).rstrip("s") for t in termos if len(t) > 2]
-    for sec in ("fundos", "lacos", "icones", "molduras", "transicoes", "gestos"):
+    for sec in ("fundos", "icones", "molduras", "transicoes", "gestos"):
         x = d.get(sec) or {}
         if not alvo: print(f"{sec}: {', '.join(x)}"); continue
         nota = lambda n, v: sum((3 if a in lim(n) else 0) + (2 if any(a in lim(t) for t in v.get("tags", [])) else 0) + (1 if a in lim(v.get("uso", "")) else 0) for a in alvo)

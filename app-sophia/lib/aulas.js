@@ -11,7 +11,8 @@ const { wavDe, lerWav, silencios, duracaoMp3Edge } = require('./audio');
 const { estimarCena, alinhar, tagsComTempo } = require('./tempos');
 
 const IMG_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.avif']);
-const MAX_PASTA_BYTES = 40 * 1024 * 1024, MAX_PASTA_ARQS = 300;
+const REAL_EXT = new Set(['.jpg', '.png', '.webp', '.mp4', '.webm', '.json']); // real/: foto, vídeo e creditos.json (midia.py)
+const MAX_PASTA_BYTES = 160 * 1024 * 1024, MAX_PASTA_ARQS = 300;
 const VERSAO_CACHE = 2; // 2: estilo em speech_metadata (antes ele era lido em voz alta)
 const SEPARADOR_FALAS = ' <long pause> ';
 
@@ -46,24 +47,26 @@ function criarAulas(ctx, { tts, transcritor, estilo }) {
     return { ok: true, id: aula.id, titulo: aula.titulo };
   }
 
-  // copia aula.json e img/** de uma pasta (só imagens, sem atalhos, com limite de tamanho)
+  // copia img/** e real/** de uma pasta (só mídia, sem atalhos nem pasta oculta, com limite de tamanho)
   function copiarPasta(origem, destino) {
     let bytes = 0, arqs = 0;
-    const copiar = (de, para) => {
+    const copiar = (de, para, exts) => {
       fs.mkdirSync(para, { recursive: true });
       for (const e of fs.readdirSync(de, { withFileTypes: true })) {
         const a = path.join(de, e.name), b = path.join(para, e.name);
         const st = fs.lstatSync(a);
-        if (st.isSymbolicLink()) continue;
-        if (st.isDirectory()) { copiar(a, b); continue; }
-        if (!IMG_EXT.has(path.extname(e.name).toLowerCase())) continue;
+        if (st.isSymbolicLink() || e.name.startsWith('.')) continue;
+        if (st.isDirectory()) { copiar(a, b, exts); continue; }
+        if (!exts.has(path.extname(e.name).toLowerCase())) continue;
         bytes += st.size; arqs++;
         if (bytes > MAX_PASTA_BYTES || arqs > MAX_PASTA_ARQS) throw new Error('pasta de imagens grande demais');
         fs.copyFileSync(a, b);
       }
     };
-    const img = path.join(origem, 'img');
-    if (fs.existsSync(img) && fs.lstatSync(img).isDirectory()) copiar(img, path.join(destino, 'img'));
+    for (const [sub, exts] of [['img', IMG_EXT], ['real', REAL_EXT]]) {
+      const p = path.join(origem, sub);
+      if (fs.existsSync(p) && fs.lstatSync(p).isDirectory()) copiar(p, path.join(destino, sub), exts);
+    }
   }
 
   // corpo do HTTP: {tipo:'aula', aula:{...}} ou {tipo:'aula', pasta:'C:/...'}

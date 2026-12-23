@@ -24,7 +24,7 @@ Leva de 2 a 5 minutos. Não precisa de administrador nem de conta nova. Usa uns 
 | Gemini | grátis | a S✰phia fala com emoção e ouve sua pergunta no microfone | voz mais neutra; pergunta digitada |
 | Brave Search | cota grátis, pode pedir cartão | mais um buscador, menos chance de perder uma fonte | a pesquisa usa o Exa e a busca do Claude |
 | Jev | pago por uso | poupa a cota do Claude em pesquisa grande | mesma resposta, gastando mais cota |
-| Higgsfield | pago | imagem e vídeo novos para uma aula | biblioteca pronta: 29 cenários, 135 ícones, 12 molduras |
+| Higgsfield | pago | imagem e vídeo novos para uma aula | biblioteca pronta: 29 cenários vivos, 142 ícones, 12 molduras, e fotos reais de licença livre |
 
 ## PC de empresa
 
@@ -46,4 +46,4 @@ Peça ao Claude: "atualiza o /estudo", "conserta o /estudo", "liga outra conta n
 
 ## Licença
 
-Código: MIT. A S✰phia e as artes podem ser usadas com este projeto. O motor de vídeo é o [Remotion](https://www.remotion.dev/docs/license), grátis para pessoas e empresas de até 3 funcionários; empresa maior precisa da licença dele. Outros créditos em [CREDITOS.md](CREDITOS.md).
+Código: MIT. As artes foram feitas com IA (Higgsfield) e podem ser usadas com este projeto. O motor de vídeo é o [Remotion](https://www.remotion.dev/docs/license), grátis para pessoas e empresas de até 3 funcionários; empresa maior precisa da licença dele. Outros créditos em [CREDITOS.md](CREDITOS.md).

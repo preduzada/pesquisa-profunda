@@ -1,0 +1,30 @@
+{
+ "formato": "sophia-aula/1",
+ "id": "primeira-aula",
+ "titulo": "Juro sobre juro",
+ "objetivo": "Ao final você sabe por que o juro faz o dinheiro e a dívida crescerem.",
+ "duracao_alvo_s": 65,
+ "cenas": [
+  {"id": "c1", "tipo": "titulo", "pose": "explicando", "fundo": "mesa-noite",
+   "props": {"kicker": "Mil reais guardados", "titulo": "Viram quanto?", "icone": "cofrinho", "termos": [{"id": "dez", "texto": "dez anos"}]},
+   "falas": [{"texto": "{animada} {olha:aluno} Oi, {{nome}}! Mil reais guardados por {mostra:dez} dez anos viram quanto? {surpresa} Quase todo mundo chuta baixo.", "conceitos": ["dez anos"], "parada": true},
+             {"texto": "{neutra} {gesto:explica_com_as_maos} Eu sou a Sophia, e em um minuto você vai entender o truque.", "conceitos": ["truque"], "parada": true}]},
+  {"id": "c2", "tipo": "passos", "pose": "explicando", "fundo": "colina",
+   "props": {"titulo": "Uma semente", "passos": [{"id": "semente", "texto": "Semente", "icone": "semente"}, {"id": "arvore", "texto": "Árvore", "icone": "arvore"}, {"id": "novas", "texto": "Mais sementes", "icone": "semente", "vezes": 3}],
+             "real": [{"id": "mata", "arquivo": "real/mata.jpg", "credito": "Sultan Sunnny / Wikimedia Commons, CC BY-SA 4.0", "etiqueta": "Uma mata inteira", "dur_s": 3.2, "foco": {"x": 0.62, "y": 0.6}}]},
+   "falas": [{"texto": "{neutra} {olha:palco} Você planta uma {mostra:semente} semente. Ela vira {mostra:arvore} árvore, e a árvore dá {mostra:novas} mais sementes. {encantada} Deixa o tempo passar, e aquela semente virou uma {mostra:mata} mata inteira. Você plantou uma vez só.", "conceitos": ["semente", "mata inteira"], "parada": true}]},
+  {"id": "c3", "tipo": "palavra", "pose": "apontando", "fundo": "cofre-banco", "transicao": "tinta",
+   "props": {"kicker": "O nome disso", "palavras": [{"id": "juro", "texto": "Juro composto", "icone": "moedas"}], "definicao": "O juro também rende juro"},
+   "falas": [{"texto": "{sacada} {aponta} Com dinheiro é igual. O nome disso é {mostra:juro} juro composto: o juro {mostra:definicao} também rende juro.", "conceitos": ["juro composto"], "parada": true}]},
+  {"id": "c4", "tipo": "numero", "pose": "apontando", "fundo": "cofre-banco",
+   "props": {"objeto": "pilhas", "kicker": "1% ao mês", "valor": 3300, "prefixo": "R$ ", "base": {"rotulo": "Mil reais", "valor": 1000, "icone": "moedas"}, "rotulo_valor": "Dez anos", "rotulo": "em dez anos"},
+   "falas": [{"texto": "{chamada} {olha:aluno} Agora a resposta. {aponta} Mil reais, a um por cento ao mês, viram {mostra:valor} {impacto} três mil e trezentos {mostra:rotulo} em dez anos. {surpresa} Sem pôr mais nada!", "conceitos": ["três mil e trezentos"], "parada": true}]},
+  {"id": "q1", "tipo": "pergunta", "pose": "mao", "fundo": "ondas-aero",
+   "props": {"pergunta": "Numa dívida, o juro composto...", "opcoes": ["Some sozinho", "Cresce contra você", "Fica parado"], "certa": 1, "opcoes_desenho": [{"icone": "nuvem"}, {"icone": "fogo"}, {"icone": "ampulheta"}], "feedback_certo": "Isso! Cresce o que você deve.", "feedback_errado": "Ele também cresce, contra você."},
+   "falas": [{"texto": "{mao} {olha:aluno} {neutra} Sua vez. E numa dívida, o que o juro composto faz?", "conceitos": ["dívida"], "parada": true}]},
+  {"id": "c5", "tipo": "lista", "pose": "explicando", "fundo": "montanha-trilha",
+   "props": {"titulo": "Leva com você", "itens": [{"id": "cedo", "texto": "Guarde cedo", "icone": "cofrinho"}, {"id": "divida", "texto": "Apague a dívida", "icone": "fogo"}]},
+   "falas": [{"texto": "{neutra} {olha:aluno} Leva com você: {mostra:cedo} guarde cedo, pra semente ter tempo. {preocupada} E {mostra:divida} apague a dívida logo, porque ela cresce igualzinho.", "conceitos": ["cedo", "dívida"], "parada": true},
+             {"texto": "{animada} {olha:aluno} Quer outra aula? {confete} {gesto:aceno} É só pedir no Claude, sobre qualquer coisa!", "conceitos": ["pedir"], "parada": true}]}
+ ]
+}

@@ -72,6 +72,8 @@ export function elementosDaCena(tipo, props = {}) {
     default:
       els = [];
   }
+  // foto ou vídeo real (props.real): entra na palavra de {mostra:<id>}; vale em qualquer cena
+  lista(p.real).slice(0, 3).forEach((r, i) => els.push(el(idItem(r, 'real', i), r.gatilho ?? r.etiqueta)));
   // "ordem" (lista de ids) reordena a entrada quando o roteiro pede outra sequência
   if (Array.isArray(p.ordem) && p.ordem.length) {
     const pos = new Map(p.ordem.map((id, i) => [String(id), i]));
