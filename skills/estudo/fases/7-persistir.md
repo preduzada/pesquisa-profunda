@@ -11,4 +11,4 @@ O estudo deixa a base mais rica (padrão Karpathy LLM Wiki: Markdown é a verdad
 6. **Fechar Docker** só se `docker_aberto_pela_skill` for true.
 7. **Portão:** `python scripts/gate.py conferir --estudo E`. `REPROVADO`: resolva cada pendência e rode de novo. Só com `APROVADO` diga que o estudo terminou. Se algo não puder ser resolvido, diga à pessoa exatamente o quê, em vez de declarar pronto.
 
-**Pronto quando:** `gate.py` diz `APROVADO`.
+**Pronto quando:** `gate.py` diz `APROVADO`. Entregue o relatório; só então ofereça a videoaula (regra 13).

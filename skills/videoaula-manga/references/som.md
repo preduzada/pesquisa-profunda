@@ -3,7 +3,7 @@
 `faz trilhas` lista as trilhas com clima e uso, e os nomes dos efeitos. Tudo é grátis: trilhas de Kevin MacLeod (CC BY 4.0), efeitos feitos em código (`ferramentas/sons.py`).
 
 ## Voz
-- Voz padrão: `pt-br-concierge-6`, estilo "jovem carioca, descontraída e calorosa, com sorriso na voz e ritmo de conversa entre amigos". Troca: `voz_estilo` na aula (em português) ou a variável `VIDEOAULA_VOZ`. Chave sem acesso a ela usa a voz pronta `Leda` e avisa.
+- Voz padrão, a da S✰phia: `pt-br-concierge-6`, estilo "jovem carioca, descontraída e calorosa, com sorriso na voz e ritmo de conversa entre amigos". Troca, só a pedido da pessoa: `voz` e `voz_estilo` na aula. Chave sem acesso a ela usa a voz pronta `Leda` e avisa.
 - `jeito` soma uma intenção à cena, em português. Jeitos que funcionaram:
 
 | Momento | `jeito` |
@@ -16,8 +16,8 @@
 | fechar com pergunta | `com carinho, depois curiosa` |
 | tema com vítimas | `séria e respeitosa, sem sorriso` |
 
-- Sons humanos vão dentro da `fala`: `<laugh>` `<chuckle>` `<sigh>` `<breath>` `<short pause>`. De 2 a 4 por aula, só onde uma pessoa reagiria de verdade. Nunca em tema com vítimas. Eles não entram na legenda.
-- A voz é uma tomada só. O motor corta apenas onde há cena `pergunta` ou silêncio pedido; entre cenas com fala, a pausa é a da gravação. Não ponha `antes` e `depois` para "dar ritmo": reescreva o conectivo.
+- Sons humanos vão dentro da `fala`: `<laugh>` `<chuckle>` `<sigh>` `<breath>` `<short pause>`. De 2 a 4 por aula de até 90 s, só onde uma pessoa reagiria de verdade. Nunca em tema com vítimas. Eles não entram na legenda.
+- A voz é uma tomada só até 240 palavras; acima disso, blocos emendados entre cenas. O motor corta apenas onde há cena `pergunta` ou silêncio pedido; entre cenas com fala, a pausa é a da gravação. Não ponha `antes` e `depois` para "dar ritmo": reescreva o conectivo.
 
 ## Trilha
 `"trilha": "<nome>"` na aula. Sem o campo, `samba-isobel`. `null` = sem música. O crédito obrigatório entra sozinho no `CREDITOS.md`; publique-o junto do vídeo.

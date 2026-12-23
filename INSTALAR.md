@@ -34,11 +34,11 @@ b="$(cygpath -m "${CLAUDE_CONFIG_DIR:-$USERPROFILE/.claude}")"; mkdir -p "$b/est
 Até 6 linhas, nas suas palavras:
 - **/estudo**: você pede uma pesquisa e recebe a resposta já conferida, com as fontes. Vários ajudantes procuram, e outro confere sem ver o trabalho deles.
 - **S✰phia**: uma professora animada que mora no PC. Ela explica com voz e desenho, e para quando a pessoa levanta a mão.
-- **Videoaula**: um vídeo narrado de cerca de 1 minuto, em mangá, para guardar ou mandar para alguém. É só pedir "faz uma videoaula sobre...".
+- **Videoaula** (opcional): depois do estudo, a pessoa pode pedir o resultado em vídeo, apresentado pela S✰phia. Rápido, maior ou em capítulos: ela escolhe.
 
 `pc_de_empresa` verdadeiro no diagnóstico: diga também "Não ponha nome, CPF nem documento de cliente na pesquisa ou na aula: o texto passa por serviços de fora da empresa."
 
-Se `aulas_possiveis`, rode `INST video`: abre o vídeo de 1 minuto. Diga: "Esse vídeo foi feito sob medida, no mesmo estilo das videoaulas que dá para pedir quando as aulas e o Gemini estão ligados." Siga para as caixas na mesma resposta.
+Se `aulas_possiveis`, rode `INST video`: abre o vídeo de 1 minuto. Diga: "Esse vídeo foi feito sob medida, no mesmo estilo das videoaulas que dá para pedir no fim de um estudo." Siga para as caixas na mesma resposta.
 
 ## Etapa 3. Perguntar (uma vez só, em caixas)
 Duas chamadas seguidas de `AskUserQuestion`. Tire o que o diagnóstico já respondeu. Na primeira pergunta, avise que "Outro" serve para comentar.
@@ -46,7 +46,7 @@ Duas chamadas seguidas de `AskUserQuestion`. Tire o que o diagnóstico já respo
 **Chamada 1**
 1. **Quer as aulas da S✰phia?** "Sim (Recomendado)": ela ensina com voz e desenho e responde na hora; usa 0,8 GB e uns 2 minutos. "Só a pesquisa": resposta sempre em texto, sem aula nem videoaula; instala em 1 minuto. Se `aulas_possiveis` for falso, não pergunte: diga a alternativa da tabela.
 2. **Quais contas quer ligar?** (várias) Só as que não estão em `contas_prontas`:
-   - "Gemini, grátis (Recomendado)": a S✰phia ganha voz com emoção, **ouve** a pergunta no microfone e grava videoaulas. Sem ela, a voz é mais neutra, a pergunta é digitada e não há videoaula. Precisa só da conta Google.
+   - "Gemini, grátis (Recomendado)": a S✰phia ganha voz com emoção, **ouve** a pergunta no microfone e grava videoaulas. Sem ela, a voz é mais neutra, a pergunta é digitada e a videoaula usa uma voz reserva. Precisa só da conta Google.
    - "Brave, tem cota grátis": mais um buscador, menos chance de perder uma fonte. Sem ela, a pesquisa já funciona. O site pode pedir cartão.
    - "Jev, pago por uso": faz triagens pequenas e poupa a cota do Claude em pesquisa grande. Trechos do pedido e das páginas vão para a empresa dele, nos EUA. Sem ele, a resposta é a mesma, gastando mais cota.
    - "Nenhuma agora": tudo funciona no grátis, e dá para ligar depois.
@@ -71,7 +71,7 @@ O que entra na pasta `.claude` da pessoa, removível com um comando: um Python e
 1. Leia o resultado do teste, que usa cada ferramenta de verdade. Algo `falhou`: `INST consertar` uma vez. Persistiu: aplique a tabela, e diga o que se perde em uma frase concreta.
 2. **Mostre funcionando:** `<python> <CC>/skills/aula/scripts/sophia.py aula <CC>/sophia/app/aulas/primeira-aula`. A S✰phia abre dando uma aula de uns 50 segundos sobre juro. Com Gemini, avise antes: "ela grava a aula inteira primeiro, leva 1 a 2 minutos; tem barra na tela" (o grátis tem limite por minuto; depois de gravada, abre na hora). Diga: "Clique em **Levantar a mão** quando quiser e pergunte algo." No modo sem aulas, pule.
 3. Atalho: se existir a ferramenta `run_in_terminal`, rode por ela `INST atalho` (Menu Iniciar). Pela ferramenta de comando comum, o app do Claude esconde o atalho. Sem ela, pule: `/aula` sempre abre. Nunca ponha ícone na Área de Trabalho.
-4. Feche em até 6 linhas: o que ficou pronto; o que ficou de fora e o que se perde; e **"Abra uma conversa nova"** (as ferramentas de busca só aparecem em conversa nova). Dê dois exemplos com algo do interesse dela: `/estudo qual celular comprar até 2 mil` e `/aula juros compostos`. Com Gemini, dê também "faz uma videoaula sobre os flamingos". Depois disso basta pedir: você oferece uma aula quando o assunto for difícil.
+4. Feche em até 6 linhas: o que ficou pronto; o que ficou de fora e o que se perde; e **"Abra uma conversa nova"** (as ferramentas de busca só aparecem em conversa nova). Dê dois exemplos com algo do interesse dela: `/estudo qual celular comprar até 2 mil` e `/aula juros compostos`. Diga também que, no fim de um `/estudo`, dá para pedir a videoaula dele. Depois disso basta pedir: você oferece uma aula quando o assunto for difícil.
 
 ## PC travado: sinal e rota
 | Sinal | Rota (nesta ordem) | O que se perde |

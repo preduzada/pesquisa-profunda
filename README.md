@@ -6,11 +6,11 @@ Três coisas para o Claude Code, em português do Brasil:
 
 - **`/estudo`**: você pede uma pesquisa e recebe a resposta conferida, com as fontes. Vários ajudantes procuram ao mesmo tempo, e outro confere tudo sem ver o trabalho deles.
 - **`/aula`**: a S✰phia, uma professora animada que mora no seu PC, ensina qualquer assunto com voz e desenho. Você levanta a mão, pergunta (falando ou digitando) e ela responde na hora.
-- **Videoaula**: peça "faz uma videoaula sobre..." e receba um vídeo narrado de cerca de 1 minuto, em mangá, com imagens reais e a fonte na tela.
+- **Videoaula** (opcional): quando o estudo termina, você decide se quer vê-lo em vídeo. A S✰phia apresenta, em mangá, com imagens reais e a fonte na tela. Escolha entre um vídeo rápido de 40 segundos, um maior ou uma série de capítulos para ir fundo. Ela só ensina o que o estudo confirmou.
 
 [Veja o vídeo de 1 minuto](propaganda/sophia.mp4). Ele foi feito sob medida, com artes próprias, no mesmo estilo das videoaulas. A voz é a mesma, se a sua conta do Gemini tiver acesso a ela; se não, entra outra voz feminina. As suas usam a S✰phia que já vem pronta e imagens de licença livre.
 
-A videoaula precisa da conta grátis do Gemini, que faz a voz. Na primeira vez, ela baixa uns 2 GB de peças. Ainda não funciona em Windows ARM.
+A voz da S✰phia vem da conta grátis do Gemini, com cerca de 10 gravações por dia. Sem a conta, há uma voz reserva, mais neutra. Na primeira vez, ela baixa uns 2 GB de peças. Ainda não funciona em Windows ARM.
 
 ## Instalar (Windows)
 
@@ -24,7 +24,7 @@ Leva de 2 a 5 minutos. Não precisa de administrador nem de conta nova. Usa uns 
 
 | Conta | Preço | Com ela | Sem ela |
 |---|---|---|---|
-| Gemini | grátis | a S✰phia fala com emoção, ouve sua pergunta no microfone e grava videoaulas | voz mais neutra; pergunta digitada; sem videoaula |
+| Gemini | grátis | a S✰phia fala com emoção, ouve sua pergunta no microfone e grava videoaulas | voz mais neutra; pergunta digitada; videoaula com voz reserva |
 | Brave Search | cota grátis, pode pedir cartão | mais um buscador, menos chance de perder uma fonte | a pesquisa usa o Exa e a busca do Claude |
 | Jev | pago por uso | poupa a cota do Claude em pesquisa grande | mesma resposta, gastando mais cota |
 | Higgsfield | pago | imagem e vídeo novos para uma aula | biblioteca pronta: 29 cenários vivos, 145 ícones, 12 molduras, e fotos reais de licença livre |

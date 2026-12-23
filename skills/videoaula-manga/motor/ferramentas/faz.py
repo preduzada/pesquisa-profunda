@@ -1,6 +1,7 @@
-"""Comando único da videoaula. uso: python faz.py preparar [pasta] | trilhas | buscar "termo" | baixar <slug> "File:X" nome.jpg [largura] | voz|montar|provas|render <slug> [16:9|4:3|1:1|9:16]"""
-import sys,os,subprocess,shutil,json
+"""Comando único da videoaula. uso: python faz.py preparar [pasta] | opcoes <pasta do estudo> | conferir <slug> | juntar <serie> [formato] | trilhas | buscar "termo" | baixar <slug> "File:X" nome.jpg [largura] | voz <slug> [reserva] | montar|provas|render <slug> [16:9|4:3|1:1|9:16]"""
+import sys,os,subprocess,shutil,json,estudo
 os.environ['PYTHONIOENCODING']='utf-8'
+for z in (sys.stdout,sys.stderr): z.reconfigure(encoding='utf-8',errors='replace')
 AQUI=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));A=sys.argv[1:] or ['ajuda'];WIN=os.name=='nt'
 def roda(c,**k):
     r=subprocess.run(c,cwd=AQUI,**k)
@@ -23,7 +24,7 @@ def acha(): # Node e ffmpeg podem vir do instalador do /estudo ou do ambiente da
     if not shutil.which('ffmpeg') and os.path.isdir(b): P.append(b)
     if P: os.environ['PATH']=os.pathsep.join(P+[os.environ.get('PATH','')])
 acha()
-PIP=['numpy==2.5.5','scipy==1.18.1','soundfile==0.14.0','pillow==13.0.0','faster-whisper==1.2.1','ctranslate2==4.9.4','av==19.1.0','imageio-ffmpeg==0.8.2']
+PIP=['numpy==2.5.5','scipy==1.18.1','soundfile==0.14.0','pillow==13.0.0','faster-whisper==1.2.1','ctranslate2==4.9.4','av==19.1.0','imageio-ffmpeg==0.8.2','edge-tts==7.4.2']
 COMP={'16:9':'Aula','4:3':'Aula43','1:1':'Aula11','9:16':'Aula916'}
 c=A[0]
 def usa(s): # copia a aula pedida para o motor e segura a trava: duas sessões não se misturam
@@ -38,9 +39,9 @@ def musica(A0):
     C=json.load(open(f'{AQUI}/public/som/musica/catalogo.json',encoding='utf8'));z=C.get(A0.get('trilha','samba-isobel') or '')
     return [f"- Música: \"{z['titulo']}\", {z['autor']} · {z['licenca']} · {z['mudanca']}"] if z else []
 def creditos(s):
-    D0=f'{AQUI}/aulas/{s}';a=open(f'{D0}/aula.json',encoding='utf8').read();j=f'{AQUI}/public/aulas/{s}/CREDITOS.json';x=json.load(open(j,encoding='utf8')) if os.path.exists(j) else {};A0=json.loads(a)
-    L=[f"# Créditos: {A0.get('titulo',s)}",'','## Imagens e vídeos']+[f"- {k}: {z['titulo']} · {z['autor']} · {z['data']} · {z['licenca']} · {z['pagina']}" for k,z in x.items() if k in a]+(['- S✰phia: ilustração feita com IA'] if '"personagem"' in a or '"narradora"' in a else [])+(['- Aviso: há imagem CC BY-SA; ao publicar, use a mesma licença no vídeo ou troque a imagem'] if any(k in a and 'BY-SA' in str(z['licenca']).upper().replace(' SA','-SA') for k,z in x.items()) else [])+musica(A0)+['- Voz: sintética, Gemini TTS','','## Fontes dos fatos']+[f'- {z}' for z in A0.get('fontes',[])]
-    if not A0.get('fontes'): print('AVISO: aula.json sem "fontes"; liste os endereços que provam cada fato')
+    D0=f'{AQUI}/aulas/{s}';a=open(f'{D0}/aula.json',encoding='utf8').read();j=f'{AQUI}/public/aulas/{s}/CREDITOS.json';x=json.load(open(j,encoding='utf8')) if os.path.exists(j) else {};A0=json.loads(a);A0['fontes']=list(dict.fromkeys(A0.get('fontes',[])+estudo.fontes(A0)))
+    L=[f"# Créditos: {A0.get('titulo',s)}",'','## Imagens e vídeos']+[f"- {k}: {z['titulo']} · {z['autor']} · {z['data']} · {z['licenca']} · {z['pagina']}" for k,z in x.items() if k in a]+(['- S✰phia: ilustração feita com IA'] if '"personagem"' in a or '"narradora"' in a else [])+(['- Aviso: há imagem CC BY-SA; ao publicar, use a mesma licença no vídeo ou troque a imagem'] if any(k in a and 'BY-SA' in str(z['licenca']).upper().replace(' SA','-SA') for k,z in x.items()) else [])+musica(A0)+['- Voz: '+(open(f'{D0}/voz.txt',encoding='utf8').read().strip() if os.path.exists(f'{D0}/voz.txt') else 'confira e escreva quem gravou'),'','## Fontes dos fatos']+[f'- {z}' for z in A0.get('fontes',[])]
+    if not A0.get('fontes') and not A0.get('estudo'): print('AVISO: aula.json sem "fontes"; liste os endereços que provam cada fato')
     open(f'{D0}/CREDITOS.md','w',encoding='utf8').write('\n'.join(L)+'\n')
 if c=='preparar':
     d=os.path.abspath(os.path.expanduser(A[1] if len(A)>1 else '~/videoaulas'));falta=[p for p in ('node','npm') if not shutil.which(p)]
@@ -65,11 +66,21 @@ if c=='trilhas':
     for k,z in json.load(open(f'{AQUI}/public/som/musica/catalogo.json',encoding='utf8')).items(): print(f"{k:20} {z['bpm']:>4} bpm | {z['humor']} | {z['use']}")
     print('efeitos:',' '.join(sorted(f[:-4] for f in os.listdir(f'{AQUI}/public/som/fx'))));sys.exit()
 if c=='buscar': roda([sys.executable,'ferramentas/midia_livre.py','buscar',*A[1:]]);sys.exit()
+if c in ('opcoes','conferir','juntar') and len(A)>1:
+    {'opcoes':estudo.opcoes,'conferir':estudo.confere,'juntar':estudo.juntar}[c](*A[1:3 if c=='juntar' else 2]);sys.exit()
 if c not in ('baixar','voz','montar','provas','render') or len(A)<2: sys.exit(__doc__)
 s=A[1];D=f'aulas/{s}'
 if c=='baixar': os.makedirs(f'{AQUI}/public/aulas/{s}',exist_ok=True);roda([sys.executable,'ferramentas/midia_livre.py','baixar',A[2],f'public/aulas/{s}/{A[3]}',*(A[4:5])])
-elif c=='voz': roda([shutil.which('node'),'ferramentas/voz.mjs',f'{D}/aula.json',f'{D}/voz.wav',*A[2:]])
+elif c=='voz':
+    estudo.confere(s) # sem prova no estudo não se gasta voz
+    if A[2:3]==['reserva']: # sem Gemini, e só com o sim da pessoa: voz neutra da Microsoft, sem risada nem suspiro
+        import re;T=' '.join(re.sub(r'<[^>]+>',' ',z['fala']) for z in json.load(open(f'{AQUI}/{D}/aula.json',encoding='utf8'))['cenas'] if z.get('fala'));open(f'{AQUI}/{D}/voz.tmp','w',encoding='utf8').write(re.sub(r'\s+',' ',T))
+        roda([py(),'-c',"import os,sys,certifi;p=os.environ.get('SSL_CERT_FILE');certifi.where=(lambda:p) if p else certifi.where;import edge_tts;edge_tts.Communicate(open(sys.argv[1],encoding='utf8').read(),'pt-BR-ThalitaMultilingualNeural').save_sync(sys.argv[2])",f'{D}/voz.tmp',f'{D}/voz.mp3'])
+        roda(['ffmpeg','-nostdin','-y','-v','error','-i',f'{D}/voz.mp3','-ar','24000','-ac','1',f'{D}/voz.wav']);os.remove(f'{AQUI}/{D}/voz.tmp');os.remove(f'{AQUI}/{D}/voz.mp3')
+        open(f'{AQUI}/{D}/voz.txt','w',encoding='utf8').write('sintética, Microsoft Edge (Thalita), voz reserva');print('ok voz reserva: avise que ela é mais neutra que a da S✰phia');sys.exit()
+    roda([shutil.which('node'),'ferramentas/voz.mjs',f'{D}/aula.json',f'{D}/voz.wav',*A[2:]])
 elif c=='montar':
+    estudo.confere(s)
     v=f'{AQUI}/{D}/voz';e=dict(os.environ,PYTHONIOENCODING='utf-8',PISTA=json.load(open(f'{AQUI}/{D}/aula.json',encoding='utf8')).get('titulo',''))
     if not os.path.exists(v+'.json') or os.path.getmtime(v+'.json')<os.path.getmtime(v+'.wav'): roda([py(),'ferramentas/ouve.py',f'{D}/voz.wav'],env=e)
     roda([py(),'ferramentas/monta_aula.py',s],env=e)

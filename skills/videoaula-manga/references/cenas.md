@@ -1,15 +1,19 @@
 # aula.json
 
 ```json
-{"titulo":"...","fontes":["Autor, título: endereço"],"trilha":"samba-isobel","voz_estilo":"(opcional, em português)","cenas":[ ... ]}
+{"titulo":"...","estudo":"<pasta do estudo>","tamanho":"padrao","trilha":"samba-isobel","voz_estilo":"(opcional, em português)","cenas":[ ... ]}
 ```
-Trilhas, efeitos e jeitos de voz: `som.md`. `"trilha": null` deixa sem música. `fontes` prova os fatos e vai para o `CREDITOS.md`.
+Trilhas, efeitos e jeitos de voz: `som.md`. Sem `voz`, `voz_estilo` e `apresentadora`, vale o padrão: a S✰phia, com a voz dela. `"trilha": null` deixa sem música. As fontes do estudo entram sozinhas no `CREDITOS.md`; `fontes` (lista "Autor, título: endereço") só acrescenta.
+
+`tamanho`: `rapida` (70 a 105 palavras), `padrao` (175 a 233) ou `longa` (280 a 420). Em série, acrescente `"capitulo": {"serie":"flamingos","titulo":"A cor","n":1,"de":3}`: o vídeo abre com "1 de 3 · A cor". Slug de cada um: `flamingos-1`, `flamingos-2`.
 
 ## Campos comuns
 | Campo | Uso |
 |---|---|
 | `tipo` | `imagem`, `percurso`, `narradora`, `documento`, `paginas`, `traco`, `dado`, `pergunta` |
 | `fala` | texto exato da narração; o tempo da cena vem dela |
+| `prova` | ids do estudo que sustentam a cena, `["C012","C031"]`, ou `"ponte"` quando a frase só liga ou pergunta. Obrigatório em toda cena com `fala`, `dado`, `percurso` ou `documento`; no máximo metade pode ser `ponte` |
+| `aberto` | no lugar de `prova`, para dúvida real: ids contestados, `["C045"]`, ou o ponto copiado do "Não resolvido" do relatório. A fala diz que não se sabe |
 | `jeito` | intenção da voz, em português; ver `som.md` |
 | `min` | duração mínima em quadros (30 = 1 s); obrigatório em cena sem `fala` |
 | `entrada`, `origem` | transição ao entrar; `origem` = `[x,y]` de 0 a 1 |
@@ -46,8 +50,8 @@ Imagens: caminho a partir de `public/`. As da aula ficam em `aulas/<slug>/`. A p
 
 ## Exemplo mínimo
 ```json
-{"titulo":"Plutão","cenas":[
- {"tipo":"imagem","img":"aulas/plutao/plutao.jpg","camera":[[0.4,0.6,2.2],[0.5,0.5,1]],"fala":"Esse coração tem mil quilômetros.","credito":"NASA/JHUAPL/SwRI, 2015 · domínio público"},
+{"titulo":"Plutão","estudo":"C:/.../studies/plutao-20261223","tamanho":"rapida","cenas":[
+ {"tipo":"imagem","img":"aulas/plutao/plutao.jpg","camera":[[0.4,0.6,2.2],[0.5,0.5,1]],"fala":"Esse coração tem mil quilômetros.","prova":["C004"],"credito":"NASA/JHUAPL/SwRI, 2015 · domínio público"},
  {"tipo":"pergunta","texto":"então por que não é planeta?","min":95}
 ]}
 ```
