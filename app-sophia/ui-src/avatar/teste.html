@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- mesma CSP da tela do app: prova que o Pixi roda sem unsafe-eval -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: blob:; media-src file: blob: data:; font-src 'self' data:; connect-src 'self' file: blob: data:; worker-src 'self' blob:">
+<title>Teste do avatar da S✰phia</title>
+<style>
+  body { margin: 0; font: 16px/1.4 "Segoe UI", Tahoma, sans-serif; background: #3a6ea5; color: #111; display: flex; gap: 16px; padding: 16px; }
+  #palco { width: 300px; height: 450px; background: linear-gradient(#8fc3f0, #cfe8ff 60%, #6fae4a 60%); border: 1px solid #0b2a52; flex: none; }
+  #painel { background: #ece9d8; border: 1px solid #0b2a52; padding: 10px 12px; max-width: 640px; }
+  fieldset { border: 1px solid #919b9c; margin: 0 0 8px; padding: 6px 8px; }
+  legend { font-weight: 600; }
+  button { font: inherit; font-size: 14px; margin: 2px; padding: 2px 8px; }
+  pre { font-size: 13px; background: #fff; border: 1px solid #919b9c; padding: 6px; white-space: pre-wrap; margin: 0; }
+</style>
+</head>
+<body>
+<div id="palco"></div>
+<div id="painel">
+  <fieldset><legend>Áudio de teste</legend>
+    <button id="tocar">Tocar oscilador (fala falsa)</button>
+    <button id="parar">Parar</button>
+    <label><input type="checkbox" id="mudo" checked> mudo</label>
+  </fieldset>
+  <fieldset id="f-expr"><legend>Expressão</legend></fieldset>
+  <fieldset id="f-pose"><legend>Pose</legend></fieldset>
+  <fieldset id="f-efeito"><legend>Efeito e olhar</legend></fieldset>
+  <fieldset id="f-roupa"><legend>Roupa (trocarRoupa)</legend></fieldset>
+  <fieldset id="f-gesto"><legend>Gestos (clipe se a roupa tiver; senão substituto)</legend></fieldset>
+  <fieldset id="f-sair"><legend>Sair da caixinha (só no busto)</legend></fieldset>
+  <fieldset><legend>Outros</legend>
+    <button id="tags">Agendar tags de exemplo</button>
+    <button id="tam">Alternar tamanho</button>
+    <button id="enq">Enquadrar busto</button>
+    <button id="reduz">Recriar com reduzMovimento</button>
+  </fieldset>
+  <pre id="estado">carregando…</pre>
+</div>
+<script src="teste-dist.js"></script>
+</body>
+</html>

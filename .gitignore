@@ -1,4 +1,5 @@
 __pycache__/
 *.pyc
-.pesquisa-profunda/
-base-pesquisa/
+node_modules/
+app-sophia/ui/dist/
+*.log

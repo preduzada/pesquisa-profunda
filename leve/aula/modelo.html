@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Aula da S✰phia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#5f7f9f;color:#fff;font:20px/1.45 "Segoe UI",system-ui,sans-serif}
+header{background:#1f57c3;padding:12px 20px;font-weight:700}main{flex:1;display:grid;place-items:center;padding:20px}
+.palco{width:min(900px,100%);background:#14233b;border:3px solid #0c1626;border-radius:10px;overflow:hidden}
+#d{background:#bcd3ea;display:grid;place-items:center;height:min(48vh,420px)}#d svg{width:100%;height:100%}
+#r{font-size:clamp(28px,5vw,46px);font-weight:800;padding:14px 22px 0;color:#ffd23f}#f{padding:6px 22px 20px;min-height:110px;margin:0}
+#q{padding:0 22px 22px;display:grid;gap:8px}button{min-height:46px;padding:0 18px;border:2px solid #0c1626;border-radius:8px;background:#f4f7fb;color:#0c1626;font:600 18px "Segoe UI",system-ui;cursor:pointer;text-align:left}
+button:focus-visible{outline:4px solid #ffd23f}.ok{background:#7bd88f}.nao{background:#ffb3ad}footer{display:flex;gap:10px;padding:14px 20px;background:#3f5d7d;flex-wrap:wrap;align-items:center}footer span{margin-left:auto}
+@media(prefers-reduced-motion:no-preference){#d svg{animation:e .35s ease-out}@keyframes e{from{opacity:0;transform:translateY(10px)}}}
+</style>
+<header id="t"></header><main><div class="palco"><div id="d"></div><div id="r"></div><p id="f" aria-live="polite"></p><div id="q"></div></div></main>
+<footer><button id="p">Começar</button><button id="v">Voltar</button><button id="s">Próxima</button><span id="n"></span></footer>
+<script type="application/json" id="AULA">{"titulo":"Exemplo","cenas":[{"fala":"Troque este bloco pela aula.","rotulo":"Exemplo","desenho":"<svg viewBox='0 0 400 260'><circle cx='200' cy='130' r='70' fill='#ffd23f' stroke='#0c1626' stroke-width='8'/></svg>"}]}</script>
+<script>
+const A=JSON.parse(document.getElementById("AULA").textContent),$=i=>document.getElementById(i),S=window.speechSynthesis;let i=0,tocando=false,vez=0;
+$("t").textContent="S✰phia · "+A.titulo;document.title=A.titulo;
+const voz=()=>{const l=S?S.getVoices().filter(v=>/^pt[-_]BR/i.test(v.lang)):[];return l.find(v=>/natural|francisca|thalita/i.test(v.name))||l.find(v=>/maria|female/i.test(v.name))||l[0]};
+function mostra(){const c=A.cenas[i];$("d").innerHTML=c.desenho||"";$("r").textContent=c.rotulo||"";$("f").textContent=c.fala;$("n").textContent=`${i+1} de ${A.cenas.length}`;$("q").textContent="";$("v").disabled=!i;$("s").disabled=i==A.cenas.length-1}
+function fala(txt,fim){const n=++vez;let ok=false;const t0=Date.now(),minimo=700+txt.length*45; // sem voz no PC, dá tempo de ler
+ const acaba=()=>{const f=minimo-(Date.now()-t0);if(f>0)return void setTimeout(acaba,f);if(!ok&&n==vez){ok=true;clearTimeout(z);fim()}};const z=setTimeout(acaba,3000+txt.length*95);
+ if(S){S.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="pt-BR";u.voice=voz()||null;u.rate=1.05;u.onend=acaba;S.speak(u)}}
+function toca(){tocando=true;$("p").textContent="Pausar";mostra();const c=A.cenas[i];fala(c.fala,()=>c.pergunta?pergunta(c.pergunta):segue())}
+function segue(){if(!tocando)return;if(i<A.cenas.length-1){i++;setTimeout(()=>tocando&&toca(),350)}else{para();$("p").textContent="Ver de novo";i=0}}
+function para(){tocando=false;vez++;S&&S.cancel();$("p").textContent="Continuar"}
+function pergunta(q){$("f").textContent=q.texto;q.opcoes.forEach((o,k)=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>{const certo=k==q.certa;b.className=certo?"ok":"nao";
+ if(certo)document.querySelectorAll("#q button").forEach(x=>x.disabled=true);const m=(certo?"Isso! ":"Quase. ")+(certo?q.porque:"Tenta outra.");$("f").textContent=m;fala(m,()=>certo&&segue())};$("q").append(b)});fala(q.texto,()=>{})}
+$("p").onclick=()=>tocando?para():toca();$("v").onclick=()=>{para();i=Math.max(0,i-1);mostra()};$("s").onclick=()=>{para();i=Math.min(A.cenas.length-1,i+1);mostra()};if(S)S.onvoiceschanged=()=>{};mostra();
+</script></html>

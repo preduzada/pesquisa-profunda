@@ -1,0 +1,10 @@
+Sons da interface do painel da S✰phia
+
+Origem: todos os .wav desta pasta são sintetizados do zero pelo script gerar.mjs
+(senos, parciais e ruído com envelope). Nenhuma amostra foi copiada de sons do
+Windows, da Microsoft, do 98.js ou de qualquer banco de sons.
+
+Licença: obra própria do projeto, cedida em CC0 1.0 (domínio público). Pode usar,
+alterar e redistribuir sem pedir e sem atribuição.
+
+Para refazer: node ui/sons/gerar.mjs

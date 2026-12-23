@@ -1,0 +1,546 @@
+{
+ "canvas": {
+  "w": 1360,
+  "h": 2048
+ },
+ "pivo": {
+  "x": 680,
+  "y": 2048
+ },
+ "cabeca": {
+  "x": 510,
+  "y": 20,
+  "w": 340,
+  "h": 400
+ },
+ "variantes": {
+  "bib-0": {
+   "look": "bibliotecaria",
+   "poses": {
+    "apontando": {
+     "arquivo": "corpo/bib-0-apontando.png",
+     "x": 0,
+     "y": 0
+    },
+    "explicando": {
+     "arquivo": "corpo/bib-0-explicando.png",
+     "x": 0,
+     "y": 0
+    },
+    "mao": {
+     "arquivo": "corpo/bib-0-mao.png",
+     "x": 0,
+     "y": 0
+    }
+   }
+  },
+  "bib-1": {
+   "look": "bibliotecaria",
+   "poses": {
+    "apontando": {
+     "arquivo": "corpo/bib-1-apontando.png",
+     "x": 0,
+     "y": 0
+    },
+    "explicando": {
+     "arquivo": "corpo/bib-1-explicando.png",
+     "x": 0,
+     "y": 0
+    },
+    "mao": {
+     "arquivo": "corpo/bib-1-mao.png",
+     "x": 0,
+     "y": 0
+    }
+   }
+  },
+  "bib-2": {
+   "look": "bibliotecaria",
+   "poses": {
+    "apontando": {
+     "arquivo": "corpo/bib-2-apontando.png",
+     "x": 0,
+     "y": 0
+    },
+    "explicando": {
+     "arquivo": "corpo/bib-2-explicando.png",
+     "x": 0,
+     "y": 0
+    },
+    "mao": {
+     "arquivo": "corpo/bib-2-mao.png",
+     "x": 0,
+     "y": 0
+    }
+   }
+  },
+  "got-0": {
+   "look": "gotica_suave",
+   "poses": {
+    "apontando": {
+     "arquivo": "corpo/got-0-apontando.png",
+     "x": 0,
+     "y": 0
+    },
+    "explicando": {
+     "arquivo": "corpo/got-0-explicando.png",
+     "x": 0,
+     "y": 0
+    },
+    "mao": {
+     "arquivo": "corpo/got-0-mao.png",
+     "x": 0,
+     "y": 0
+    }
+   }
+  },
+  "got-1": {
+   "look": "gotica_suave",
+   "poses": {
+    "apontando": {
+     "arquivo": "corpo/got-1-apontando.png",
+     "x": 0,
+     "y": 0
+    },
+    "explicando": {
+     "arquivo": "corpo/got-1-explicando.png",
+     "x": 0,
+     "y": 0
+    },
+    "mao": {
+     "arquivo": "corpo/got-1-mao.png",
+     "x": 0,
+     "y": 0
+    }
+   }
+  },
+  "got-2": {
+   "look": "gotica_suave",
+   "poses": {
+    "apontando": {
+     "arquivo": "corpo/got-2-apontando.png",
+     "x": 0,
+     "y": 0
+    },
+    "explicando": {
+     "arquivo": "corpo/got-2-explicando.png",
+     "x": 0,
+     "y": 0
+    },
+    "mao": {
+     "arquivo": "corpo/got-2-mao.png",
+     "x": 0,
+     "y": 0
+    }
+   }
+  },
+  "nerd-0": {
+   "look": "grunge_nerd",
+   "poses": {
+    "apontando": {
+     "arquivo": "corpo/nerd-0-apontando.png",
+     "x": 0,
+     "y": 0
+    },
+    "explicando": {
+     "arquivo": "corpo/nerd-0-explicando.png",
+     "x": 0,
+     "y": 0
+    },
+    "mao": {
+     "arquivo": "corpo/nerd-0-mao.png",
+     "x": 0,
+     "y": 0
+    }
+   }
+  },
+  "nerd-1": {
+   "look": "grunge_nerd",
+   "poses": {
+    "apontando": {
+     "arquivo": "corpo/nerd-1-apontando.png",
+     "x": 0,
+     "y": 0
+    },
+    "explicando": {
+     "arquivo": "corpo/nerd-1-explicando.png",
+     "x": 0,
+     "y": 0
+    },
+    "mao": {
+     "arquivo": "corpo/nerd-1-mao.png",
+     "x": 0,
+     "y": 0
+    }
+   }
+  },
+  "nerd-2": {
+   "look": "grunge_nerd",
+   "poses": {
+    "apontando": {
+     "arquivo": "corpo/nerd-2-apontando.png",
+     "x": 0,
+     "y": 0
+    },
+    "explicando": {
+     "arquivo": "corpo/nerd-2-explicando.png",
+     "x": 0,
+     "y": 0
+    },
+    "mao": {
+     "arquivo": "corpo/nerd-2-mao.png",
+     "x": 0,
+     "y": 0
+    }
+   }
+  }
+ },
+ "rosto": {
+  "base": {
+   "arquivo": "rosto/base.png",
+   "x": 560,
+   "y": 160
+  },
+  "oculos": {
+   "arquivo": "rosto/oculos.png",
+   "x": 510,
+   "y": 170
+  },
+  "olhos": {
+   "fechado": {
+    "arquivo": "rosto/olhos-fechado.png",
+    "x": 560,
+    "y": 172
+   },
+   "feliz": {
+    "arquivo": "rosto/olhos-feliz.png",
+    "x": 560,
+    "y": 172
+   },
+   "esquerda": {
+    "arquivo": "rosto/olhos-esquerda.png",
+    "x": 560,
+    "y": 172
+   },
+   "direita": {
+    "arquivo": "rosto/olhos-direita.png",
+    "x": 560,
+    "y": 172
+   },
+   "aberto": {
+    "arquivo": "rosto/olhos-aberto.png",
+    "x": 560,
+    "y": 172
+   },
+   "arregalado": {
+    "arquivo": "rosto/olhos-arregalado.png",
+    "x": 560,
+    "y": 172
+   },
+   "baixo": {
+    "arquivo": "rosto/olhos-baixo.png",
+    "x": 560,
+    "y": 170
+   },
+   "cima": {
+    "arquivo": "rosto/olhos-cima.png",
+    "x": 560,
+    "y": 170
+   },
+   "semicerrado": {
+    "arquivo": "rosto/olhos-semicerrado.png",
+    "x": 560,
+    "y": 170
+   },
+   "piscadinha": {
+    "arquivo": "rosto/olhos-piscadinha.png",
+    "x": 560,
+    "y": 170
+   },
+   "apertado": {
+    "arquivo": "rosto/olhos-apertado.png",
+    "x": 560,
+    "y": 170
+   },
+   "brilho": {
+    "arquivo": "rosto/olhos-brilho.png",
+    "x": 560,
+    "y": 170
+   },
+   "triste": {
+    "arquivo": "rosto/olhos-triste.png",
+    "x": 560,
+    "y": 170
+   }
+  },
+  "sobrancelhas": {
+   "levantada": {
+    "arquivo": "rosto/sobrancelhas-levantada.png",
+    "x": 565,
+    "y": 156
+   },
+   "franzida": {
+    "arquivo": "rosto/sobrancelhas-franzida.png",
+    "x": 565,
+    "y": 156
+   },
+   "neutra": {
+    "arquivo": "rosto/sobrancelhas-neutra.png",
+    "x": 565,
+    "y": 156
+   },
+   "triste": {
+    "arquivo": "rosto/sobrancelhas-triste.png",
+    "x": 560,
+    "y": 148
+   },
+   "cetica": {
+    "arquivo": "rosto/sobrancelhas-cetica.png",
+    "x": 560,
+    "y": 148
+   }
+  },
+  "bocas": {
+   "fechada": {
+    "arquivo": "rosto/boca-fechada.png",
+    "x": 628,
+    "y": 278
+   },
+   "meia": {
+    "arquivo": "rosto/boca-meia.png",
+    "x": 628,
+    "y": 278
+   },
+   "aberta": {
+    "arquivo": "rosto/boca-aberta.png",
+    "x": 622,
+    "y": 276
+   },
+   "o": {
+    "arquivo": "rosto/boca-o.png",
+    "x": 628,
+    "y": 278
+   },
+   "torta": {
+    "arquivo": "rosto/boca-torta.png",
+    "x": 628,
+    "y": 278
+   },
+   "sorriso": {
+    "arquivo": "rosto/boca-sorriso.png",
+    "x": 622,
+    "y": 276
+   },
+   "bico": {
+    "arquivo": "rosto/boca-bico.png",
+    "x": 622,
+    "y": 276
+   },
+   "ondulada": {
+    "arquivo": "rosto/boca-ondulada.png",
+    "x": 622,
+    "y": 276
+   },
+   "triste": {
+    "arquivo": "rosto/boca-triste.png",
+    "x": 622,
+    "y": 276
+   },
+   "gato": {
+    "arquivo": "rosto/boca-gato.png",
+    "x": 622,
+    "y": 276
+   },
+   "dentes": {
+    "arquivo": "rosto/boca-dentes.png",
+    "x": 618,
+    "y": 272
+   },
+   "lingua": {
+    "arquivo": "rosto/boca-lingua.png",
+    "x": 618,
+    "y": 272
+   }
+  },
+  "extras": {
+   "blush": {
+    "arquivo": "rosto/extra-blush.png",
+    "x": 550,
+    "y": 120
+   },
+   "gota": {
+    "arquivo": "rosto/extra-gota.png",
+    "x": 550,
+    "y": 120
+   },
+   "estrelinha": {
+    "arquivo": "rosto/extra-estrela.png",
+    "x": 565,
+    "y": 202
+   },
+   "lagrima": {
+    "arquivo": "rosto/extra-lagrima.png",
+    "x": 550,
+    "y": 216
+   },
+   "interrogacao": {
+    "arquivo": "rosto/extra-interrogacao.png",
+    "x": 760,
+    "y": 0
+   },
+   "veia": {
+    "arquivo": "rosto/extra-veia.png",
+    "x": 680,
+    "y": 70
+   },
+   "coracoes": {
+    "arquivo": "rosto/extra-coracoes.png",
+    "x": 380,
+    "y": 0
+   }
+  }
+ },
+ "expressoes": {
+  "neutra": {
+   "olhos": "aberto",
+   "sobrancelhas": "neutra",
+   "boca_pausa": "sorriso",
+   "extras": []
+  },
+  "feliz": {
+   "olhos": "feliz",
+   "sobrancelhas": "neutra",
+   "boca_pausa": "aberta",
+   "extras": []
+  },
+  "surpresa": {
+   "olhos": "arregalado",
+   "sobrancelhas": "levantada",
+   "boca_pausa": "o",
+   "extras": []
+  },
+  "pensando": {
+   "olhos": "cima",
+   "sobrancelhas": "neutra",
+   "boca_pausa": "torta",
+   "extras": []
+  },
+  "timida": {
+   "olhos": "baixo",
+   "sobrancelhas": "neutra",
+   "boca_pausa": "ondulada",
+   "extras": [
+    "blush"
+   ]
+  },
+  "preocupada": {
+   "olhos": "aberto",
+   "sobrancelhas": "triste",
+   "boca_pausa": "meia",
+   "extras": [
+    "gota"
+   ]
+  },
+  "brava_fofa": {
+   "olhos": "apertado",
+   "sobrancelhas": "franzida",
+   "boca_pausa": "bico",
+   "extras": [
+    "veia"
+   ]
+  },
+  "sacada": {
+   "olhos": "brilho",
+   "sobrancelhas": "levantada",
+   "boca_pausa": "aberta",
+   "extras": [
+    "estrelinha"
+   ]
+  },
+  "animada": {
+   "olhos": "brilho",
+   "sobrancelhas": "levantada",
+   "boca_pausa": "dentes",
+   "extras": []
+  },
+  "rindo": {
+   "olhos": "apertado",
+   "sobrancelhas": "neutra",
+   "boca_pausa": "dentes",
+   "extras": []
+  },
+  "triste": {
+   "olhos": "triste",
+   "sobrancelhas": "triste",
+   "boca_pausa": "triste",
+   "extras": []
+  },
+  "chorosa": {
+   "olhos": "triste",
+   "sobrancelhas": "triste",
+   "boca_pausa": "ondulada",
+   "extras": [
+    "lagrima"
+   ]
+  },
+  "desconfiada": {
+   "olhos": "semicerrado",
+   "sobrancelhas": "cetica",
+   "boca_pausa": "torta",
+   "extras": []
+  },
+  "brincalhona": {
+   "olhos": "piscadinha",
+   "sobrancelhas": "levantada",
+   "boca_pausa": "lingua",
+   "extras": []
+  },
+  "convencida": {
+   "olhos": "semicerrado",
+   "sobrancelhas": "neutra",
+   "boca_pausa": "gato",
+   "extras": []
+  },
+  "encantada": {
+   "olhos": "feliz",
+   "sobrancelhas": "neutra",
+   "boca_pausa": "sorriso",
+   "extras": [
+    "coracoes",
+    "blush"
+   ]
+  },
+  "confusa": {
+   "olhos": "direita",
+   "sobrancelhas": "cetica",
+   "boca_pausa": "ondulada",
+   "extras": [
+    "interrogacao"
+   ]
+  },
+  "emburrada": {
+   "olhos": "esquerda",
+   "sobrancelhas": "franzida",
+   "boca_pausa": "bico",
+   "extras": []
+  },
+  "nervosa": {
+   "olhos": "aberto",
+   "sobrancelhas": "triste",
+   "boca_pausa": "ondulada",
+   "extras": [
+    "gota"
+   ]
+  },
+  "envergonhada": {
+   "olhos": "apertado",
+   "sobrancelhas": "triste",
+   "boca_pausa": "ondulada",
+   "extras": [
+    "blush",
+    "gota"
+   ]
+  }
+ },
+ "notas": "Peças do rosto vêm da cabeça do look bibliotecária e servem aos três looks. blush e gota saem do mesmo recorte, separados pela cor. Ordem: corpo, base, olhos, sobrancelhas, oculos, boca, extras; o óculos é camada fixa e nunca muda. Corpo e rosto alinhados por ECC em alinhar.py."
+}

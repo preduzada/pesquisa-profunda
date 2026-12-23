@@ -1,0 +1,8 @@
+{
+  "name": "pesquisa-profunda",
+  "version": "2.0.0",
+  "description": "A pesquisa-profunda virou /estudo. Este plugin só mostra o caminho para a versão nova.",
+  "author": { "name": "pesquisa-profunda contributors" },
+  "homepage": "https://github.com/preduzada/pesquisa-profunda",
+  "license": "MIT"
+}

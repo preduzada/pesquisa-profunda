@@ -1,0 +1,28 @@
+{
+  "name": "sophia-aulas",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "description": "Aulas interativas da S✰phia para o Claude Code",
+  "scripts": {
+    "start": "node scripts/build.mjs && electron .",
+    "teste": "node scripts/build.mjs && electron . --teste",
+    "build": "node scripts/build.mjs",
+    "build:stubs": "node scripts/build.mjs --stubs",
+    "vigiar": "node scripts/build.mjs --watch",
+    "testar-ui": "node --test ui-src/aula/maquina.test.mjs ui-src/aula/apoio.test.mjs ui-src/ui/ui.test.mjs",
+    "sons": "node ui/sons/gerar.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "@remotion/player": "4.0.550",
+    "pixi.js": "8.23.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "esbuild": "0.28.2"
+  }
+}

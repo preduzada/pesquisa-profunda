@@ -1,0 +1,138 @@
+{
+  "formato": "sophia-aula/1",
+  "id": "marketing-1",
+  "titulo": "O que funciona em marketing",
+  "objetivo": "Ao final você sabe as quatro decisões com prova: quem atingir, como planejar, como dividir a verba e como testar.",
+  "duracao_alvo_s": 220,
+  "cenas": [
+    {
+      "id": "c1", "tipo": "titulo", "pose": "mao", "fundo": "mesa-noite",
+      "props": {
+        "kicker": "Marketing de verdade",
+        "titulo": "O que funciona",
+        "desenho": "carrinho",
+        "objetivo": "Quatro decisões",
+        "termos": [{ "id": "t-teste", "texto": "o teste" }]
+      },
+      "falas": [
+        { "texto": "Oi, {{nome}}! {surpresa} {olha:aluno} E se o anúncio que mais vende estiver te enganando?", "conceitos": ["enganando"] },
+        { "texto": "{explica} {olha:palco} Hoje é marketing de verdade: o que funciona com prova. {mostra:objetivo} São quatro decisões, do plano até o teste.", "conceitos": ["prova", "quatro decisões"] },
+        { "texto": "{aponta} E no fim eu te mostro {mostra:t-teste} o teste que desmascara anúncio.", "conceitos": ["teste"] }
+      ]
+    },
+    {
+      "id": "c2", "tipo": "versus", "pose": "apontando",
+      "props": {
+        "esquerda": { "titulo": "Mito", "texto": "Fidelidade", "desenho": "boneco-feliz" },
+        "direita": { "titulo": "Fato", "texto": "Mais compradores", "desenho": "carrinho" },
+        "riscar": true
+      },
+      "falas": [
+        { "texto": "{aponta} {olha:palco} {mostra:esquerda} Mito: a marca cresce pela fidelidade do cliente. {pensando} Parece lógico, né?", "conceitos": ["fidelidade"] },
+        { "texto": "{mostra:direita} {sacada} Fato: ela cresce com mais compradores, inclusive quem compra pouco.", "conceitos": ["mais compradores"] },
+        { "texto": "{explica} Isso se repete em categoria atrás de categoria. E marca pequena ainda tem clientes um pouco menos fiéis.", "conceitos": ["marca pequena"] }
+      ]
+    },
+    {
+      "id": "c3", "tipo": "numero", "pose": "explicando",
+      "props": {
+        "objeto": "medidor",
+        "valor": 95,
+        "sufixo": "%",
+        "rotulo": "fora do mercado agora",
+        "fonte": "estimativa"
+      },
+      "falas": [
+        { "texto": "{chamada} {surpresa} {olha:aluno} Agora segura essa. Em vendas entre empresas, uns {mostra:valor} noventa e cinco por cento {mostra:rotulo} estão fora do mercado agora.", "conceitos": ["noventa e cinco"] },
+        { "texto": "{explica} {olha:palco} É uma estimativa, não uma lei. {aponta} Mas o ponto vale: o anúncio de hoje planta a lembrança da compra de amanhã.", "conceitos": ["lembrança"] }
+      ]
+    },
+    {
+      "id": "c4", "tipo": "passos", "pose": "apontando",
+      "props": {
+        "titulo": "Antes de gastar",
+        "passos": [
+          { "id": "p-diag", "texto": "Diagnóstico", "icone": "lupa" },
+          { "id": "p-escolha", "texto": "Uma escolha", "icone": "seta" },
+          { "id": "p-acoes", "texto": "Ações juntas", "icone": "certo" }
+        ]
+      },
+      "falas": [
+        { "texto": "{explica} {olha:palco} Antes de gastar um real, planeja em três passos. {mostra:p-diag} Primeiro, o diagnóstico: qual é o problema de verdade?", "conceitos": ["diagnóstico"] },
+        { "texto": "{mostra:p-escolha} Depois, uma escolha que guia. Ela diz também o que você NÃO vai fazer.", "conceitos": ["escolha"] },
+        { "texto": "{mostra:p-acoes} Por fim, ações juntas, que se ajudam. {sacada} Meta bonita sem isso não é estratégia.", "conceitos": ["ações juntas"] }
+      ]
+    },
+    {
+      "id": "c5", "tipo": "numero", "pose": "explicando",
+      "props": {
+        "objeto": "medidor",
+        "valor": 60,
+        "sufixo": "%",
+        "rotulo": "pra marca",
+        "fonte": "média, varia"
+      },
+      "falas": [
+        { "texto": "{explica} {olha:palco} E como dividir a verba? Num banco de campanhas premiadas, a média ficou em {mostra:valor} sessenta por cento {mostra:rotulo} pra marca.", "conceitos": ["sessenta por cento"] },
+        { "texto": "{aponta} O resto vai pra venda imediata. {pensando} Mas a média varia: entre empresas, fica perto de metade.", "conceitos": ["venda imediata", "varia"] }
+      ]
+    },
+    {
+      "id": "c6", "tipo": "versus", "pose": "apontando",
+      "props": {
+        "esquerda": { "titulo": "Contar cliques", "texto": "engana", "desenho": "x" },
+        "direita": { "titulo": "Controle", "texto": "efeito real", "desenho": "lupa" },
+        "riscar": true
+      },
+      "falas": [
+        { "texto": "{chamada} {olha:aluno} Lembra do anúncio que engana? {mostra:esquerda} {olha:palco} Contar cliques engana: {aponta} muita gente ia comprar de qualquer jeito.", "conceitos": ["cliques"] },
+        { "texto": "{surpresa} No Facebook, em metade de quinze testes, {aponta} a conta sem controle errou o efeito em umas três vezes.", "conceitos": ["três vezes"] },
+        { "texto": "{mostra:direita} {sacada} O certo é o controle: uma parte vê o anúncio, outra não. {aponta} A diferença é o efeito real.", "conceitos": ["controle", "efeito real"] }
+      ]
+    },
+    {
+      "id": "c7", "tipo": "lista", "pose": "apontando",
+      "props": {
+        "titulo": "O que medir",
+        "itens": [
+          { "id": "i-novos", "texto": "Novos compradores", "desenho": "boneco" },
+          { "id": "i-busca", "texto": "Busca pela marca", "desenho": "lupa" },
+          { "id": "i-teste", "texto": "Com e sem anúncio", "desenho": "check" }
+        ]
+      },
+      "falas": [
+        { "texto": "{explica} {olha:palco} E o que medir no dia a dia? {mostra:i-novos} Novos compradores, não só os mesmos de sempre.", "conceitos": ["novos compradores"] },
+        { "texto": "{mostra:i-busca} Busca pela marca, no Google Trends, que é grátis e costuma andar junto com a fatia de mercado.", "conceitos": ["busca pela marca"] },
+        { "texto": "{mostra:i-teste} E compare com e sem anúncio, sempre que der pra testar.", "conceitos": ["com e sem anúncio"] }
+      ]
+    },
+    {
+      "id": "q1", "tipo": "pergunta", "pose": "mao",
+      "props": {
+        "pergunta": "Como provar que o anúncio vendeu?",
+        "opcoes": ["Contar os cliques", "Grupo sem anúncio", "Perguntar ao vendedor"],
+        "certa": 1,
+        "feedback_certo": "Isso! Só o grupo sem anúncio mostra o efeito real.",
+        "feedback_errado": "Não: o clique conta quem ia comprar de todo jeito. O certo é o grupo sem anúncio."
+      },
+      "falas": [
+        { "texto": "{neutra} {olha:aluno} Valendo: como provar que o anúncio vendeu? Contar os cliques, grupo sem anúncio, ou perguntar ao vendedor?", "conceitos": ["provar"] }
+      ]
+    },
+    {
+      "id": "c8", "tipo": "recap", "pose": "mao",
+      "props": {
+        "cartoes": [
+          { "id": "r1", "titulo": "Compradores", "texto": "mais gente" },
+          { "id": "r2", "titulo": "Diagnóstico", "texto": "primeiro" },
+          { "id": "r3", "titulo": "Marca", "texto": "e venda" },
+          { "id": "r4", "titulo": "Teste", "texto": "com controle" }
+        ]
+      },
+      "falas": [
+        { "texto": "{feliz} {olha:palco} Resumindo. {mostra:r1} Compradores: busque mais gente. {mostra:r2} Diagnóstico primeiro. <long pause>", "conceitos": ["compradores", "diagnóstico"] },
+        { "texto": "{mostra:r3} Marca e venda, as duas juntas. {mostra:r4} E teste com controle antes de confiar no clique. {olha:aluno} {feliz} Bora?", "conceitos": ["marca", "teste"] }
+      ]
+    }
+  ]
+}

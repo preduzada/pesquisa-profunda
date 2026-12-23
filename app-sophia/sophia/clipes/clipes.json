@@ -1,0 +1,274 @@
+{
+ "nerd-1-comemora": {
+  "arquivo": "nerd-1-comemora.webm",
+  "variante": "nerd-1",
+  "gesto": "comemora",
+  "w": 436,
+  "h": 822,
+  "fps": 24.0,
+  "quadros": 73,
+  "dur_s": 3.042,
+  "corpo_inicial": [
+   104,
+   67,
+   342,
+   812
+  ]
+ },
+ "nerd-1-pensando": {
+  "arquivo": "nerd-1-pensando.webm",
+  "variante": "nerd-1",
+  "gesto": "pensando",
+  "w": 256,
+  "h": 762,
+  "fps": 24.0,
+  "quadros": 73,
+  "dur_s": 3.042,
+  "corpo_inicial": [
+   9,
+   8,
+   247,
+   753
+  ]
+ },
+ "nerd-1-surpresa": {
+  "arquivo": "nerd-1-surpresa.webm",
+  "variante": "nerd-1",
+  "gesto": "surpresa",
+  "w": 372,
+  "h": 784,
+  "fps": 24.0,
+  "quadros": 73,
+  "dur_s": 3.042,
+  "corpo_inicial": [
+   65,
+   29,
+   303,
+   774
+  ]
+ },
+ "nerd-1-aponta": {
+  "arquivo": "nerd-1-aponta.webm",
+  "variante": "nerd-1",
+  "gesto": "aponta",
+  "w": 480,
+  "h": 766,
+  "fps": 24.0,
+  "quadros": 73,
+  "dur_s": 3.042,
+  "corpo_inicial": [
+   174,
+   12,
+   412,
+   757
+  ]
+ },
+ "nerd-1-da_a_palavra": {
+  "arquivo": "nerd-1-da_a_palavra.webm",
+  "variante": "nerd-1",
+  "gesto": "da_a_palavra",
+  "w": 282,
+  "h": 764,
+  "fps": 24.0,
+  "quadros": 73,
+  "dur_s": 3.042,
+  "corpo_inicial": [
+   20,
+   9,
+   258,
+   754
+  ]
+ },
+ "nerd-1-giro": {
+  "arquivo": "nerd-1-giro.webm",
+  "variante": "nerd-1",
+  "gesto": "giro",
+  "w": 554,
+  "h": 790,
+  "fps": 24.0,
+  "quadros": 73,
+  "dur_s": 3.042,
+  "corpo_inicial": [
+   161,
+   35,
+   399,
+   780
+  ]
+ },
+ "nerd-1-aceno": {
+  "arquivo": "nerd-1-aceno.webm",
+  "variante": "nerd-1",
+  "gesto": "aceno",
+  "w": 388,
+  "h": 764,
+  "fps": 24.0,
+  "quadros": 73,
+  "dur_s": 3.042,
+  "corpo_inicial": [
+   121,
+   9,
+   359,
+   754
+  ]
+ },
+ "nerd-1-explica_com_as_maos": {
+  "arquivo": "nerd-1-explica_com_as_maos.webm",
+  "variante": "nerd-1",
+  "gesto": "explica_com_as_maos",
+  "w": 312,
+  "h": 764,
+  "fps": 24.0,
+  "quadros": 73,
+  "dur_s": 3.042,
+  "corpo_inicial": [
+   23,
+   10,
+   261,
+   755
+  ],
+  "uso": "explicação corrida: abre as palmas para apresentar uma ideia ou definição",
+  "tags": [
+   "explicar",
+   "apresentar",
+   "mostrar",
+   "definição",
+   "conceito",
+   "ideia",
+   "comparar",
+   "mãos abertas"
+  ]
+ },
+ "nerd-1-concorda": {
+  "arquivo": "nerd-1-concorda.webm",
+  "variante": "nerd-1",
+  "gesto": "concorda",
+  "w": 254,
+  "h": 762,
+  "fps": 24.0,
+  "quadros": 73,
+  "dur_s": 3.042,
+  "corpo_inicial": [
+   8,
+   8,
+   246,
+   753
+  ],
+  "uso": "confirmar que a resposta ou o raciocínio está certo; dois acenos de cabeça",
+  "tags": [
+   "sim",
+   "concordar",
+   "certo",
+   "correto",
+   "acerto",
+   "confirmar",
+   "isso mesmo",
+   "aprovação"
+  ]
+ },
+ "nerd-1-discorda": {
+  "arquivo": "nerd-1-discorda.webm",
+  "variante": "nerd-1",
+  "gesto": "discorda",
+  "w": 302,
+  "h": 764,
+  "fps": 24.0,
+  "quadros": 73,
+  "dur_s": 3.042,
+  "corpo_inicial": [
+   41,
+   9,
+   279,
+   754
+  ],
+  "uso": "derrubar mito ou apontar erro comum com simpatia; balança o dedo indicador",
+  "tags": [
+   "não",
+   "discordar",
+   "errado",
+   "mito",
+   "erro comum",
+   "cuidado",
+   "negar",
+   "pegadinha"
+  ]
+ },
+ "nerd-1-risada": {
+  "arquivo": "nerd-1-risada.webm",
+  "variante": "nerd-1",
+  "gesto": "risada",
+  "w": 270,
+  "h": 764,
+  "fps": 24.0,
+  "quadros": 73,
+  "dur_s": 3.042,
+  "corpo_inicial": [
+   12,
+   9,
+   250,
+   754
+  ],
+  "uso": "depois de piada ou exemplo engraçado; riso curto com a mão perto do queixo",
+  "tags": [
+   "rir",
+   "risada",
+   "piada",
+   "humor",
+   "engraçado",
+   "diversão",
+   "leveza"
+  ]
+ },
+ "nerd-1-ideia": {
+  "arquivo": "nerd-1-ideia.webm",
+  "variante": "nerd-1",
+  "gesto": "ideia",
+  "w": 376,
+  "h": 768,
+  "fps": 24.0,
+  "quadros": 73,
+  "dur_s": 3.042,
+  "corpo_inicial": [
+   88,
+   13,
+   326,
+   758
+  ],
+  "uso": "a sacada central da aula ou uma dica; o dedo sobe por volta de 1,1 s e a boca abre num sorriso",
+  "tags": [
+   "ideia",
+   "sacada",
+   "dica",
+   "descoberta",
+   "eureka",
+   "insight",
+   "solução",
+   "atenção"
+  ]
+ },
+ "nerd-1-escreve_no_ar": {
+  "arquivo": "nerd-1-escreve_no_ar.webm",
+  "variante": "nerd-1",
+  "gesto": "escreve_no_ar",
+  "w": 398,
+  "h": 764,
+  "fps": 24.0,
+  "quadros": 73,
+  "dur_s": 3.042,
+  "corpo_inicial": [
+   139,
+   9,
+   377,
+   754
+  ],
+  "uso": "traça uma linha no ar, da esquerda para a direita",
+  "tags": [
+   "escrever",
+   "desenhar",
+   "traçar",
+   "anotar",
+   "gráfico",
+   "fórmula",
+   "passo a passo"
+  ]
+ }
+}

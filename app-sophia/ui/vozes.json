@@ -1,0 +1,257 @@
+[
+ {
+  "id": "pt-br-advisor-1",
+  "nome": "advisor-1",
+  "desc": "41-year-old Lawyer from Brazil. Speaks Brazilian Portuguese.  Voice is warm and engaging."
+ },
+ {
+  "id": "pt-br-advisor-12",
+  "nome": "advisor-12",
+  "desc": "31-year-old Lawyer from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-advisor-3",
+  "nome": "advisor-3",
+  "desc": "45-year-old Lawyer from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-advisor-5",
+  "nome": "advisor-5",
+  "desc": "48-year-old Lawyer from Brazil. Speaks Brazilian Portuguese.  Sounds confident and clear."
+ },
+ {
+  "id": "pt-br-advisor-7",
+  "nome": "advisor-7",
+  "desc": "30-year-old Lawyer from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-advisor-8",
+  "nome": "advisor-8",
+  "desc": "43-year-old Lawyer from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-assistant-1",
+  "nome": "assistant-1",
+  "desc": "38-year-old Sibling from Brazil. Speaks Brazilian Portuguese. Voice is relaxed."
+ },
+ {
+  "id": "pt-br-assistant-10",
+  "nome": "assistant-10",
+  "desc": "33-year-old Parent from Brazil. Speaks Brazilian Portuguese. Voice is highly approachable."
+ },
+ {
+  "id": "pt-br-assistant-12",
+  "nome": "assistant-12",
+  "desc": "44-year-old Parent from Brazil. Speaks Brazilian Portuguese. Tone is objective, direct, an"
+ },
+ {
+  "id": "pt-br-assistant-4",
+  "nome": "assistant-4",
+  "desc": "40-year-old Parent from Brazil. Speaks Brazilian Portuguese. Voice is light, airy, and pre"
+ },
+ {
+  "id": "pt-br-assistant-5",
+  "nome": "assistant-5",
+  "desc": "31-year-old Sibling from Brazil. Speaks Brazilian Portuguese. Voice is clear, medium-pitch"
+ },
+ {
+  "id": "pt-br-assistant-6",
+  "nome": "assistant-6",
+  "desc": "38-year-old Parent from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-commercial-2",
+  "nome": "commercial-2",
+  "desc": "29-year-old Influencer from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-commercial-3",
+  "nome": "commercial-3",
+  "desc": "23-year-old Influencer from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-commercial-7",
+  "nome": "commercial-7",
+  "desc": "25-year-old Influencer from Brazil. Speaks Brazilian Portuguese. Voice is relaxed."
+ },
+ {
+  "id": "pt-br-concierge-1",
+  "nome": "concierge-1",
+  "desc": "31-year-old Executive Assistant from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-concierge-4",
+  "nome": "concierge-4",
+  "desc": "29-year-old Executive Assistant from Brazil. Speaks Brazilian Portuguese. Voice is bright,"
+ },
+ {
+  "id": "pt-br-concierge-5",
+  "nome": "concierge-5",
+  "desc": "41-year-old Executive Assistant from Brazil. Speaks Brazilian Portuguese.  Voice is warm a"
+ },
+ {
+  "id": "pt-br-concierge-6",
+  "nome": "concierge-6",
+  "desc": "22-year-old Executive Assistant from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-concierge-8",
+  "nome": "concierge-8",
+  "desc": "47-year-old Executive Assistant from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-csagent-1",
+  "nome": "csagent-1",
+  "desc": "34-year-old Customer Service Agent from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-csagent-11",
+  "nome": "csagent-11",
+  "desc": "39-year-old Customer Service Agent from Brazil. Speaks Brazilian Portuguese. Voice is ligh"
+ },
+ {
+  "id": "pt-br-csagent-12",
+  "nome": "csagent-12",
+  "desc": "26-year-old Customer Service Agent from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-csagent-3",
+  "nome": "csagent-3",
+  "desc": "49-year-old Customer Service Agent from Brazil. Speaks Brazilian Portuguese. Tone is objec"
+ },
+ {
+  "id": "pt-br-csagent-5",
+  "nome": "csagent-5",
+  "desc": "34-year-old Customer Service Agent from Brazil. Speaks Brazilian Portuguese. Tone is objec"
+ },
+ {
+  "id": "pt-br-csagent-8",
+  "nome": "csagent-8",
+  "desc": "45-year-old Social Worker from Brazil. Speaks Brazilian Portuguese. Voice is energetic, co"
+ },
+ {
+  "id": "pt-br-podcaster-11",
+  "nome": "podcaster-11",
+  "desc": "27-year-old Radio Host from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-podcaster-12",
+  "nome": "podcaster-12",
+  "desc": "35-year-old Radio Host from Brazil. Speaks Brazilian Portuguese. Voice is bright, breezy,"
+ },
+ {
+  "id": "pt-br-podcaster-2",
+  "nome": "podcaster-2",
+  "desc": "29-year-old Radio Host from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-podcaster-4",
+  "nome": "podcaster-4",
+  "desc": "26-year-old Radio Host from Brazil. Speaks Brazilian Portuguese. Voice is engaging and emp"
+ },
+ {
+  "id": "pt-br-podcaster-6",
+  "nome": "podcaster-6",
+  "desc": "39-year-old Radio Host from Brazil. Speaks Brazilian Portuguese.  Tone is professional yet"
+ },
+ {
+  "id": "pt-br-podcaster-8",
+  "nome": "podcaster-8",
+  "desc": "33-year-old Radio Host from Brazil. Speaks Brazilian Portuguese. Voice is relaxed."
+ },
+ {
+  "id": "pt-br-storyteller-1",
+  "nome": "storyteller-1",
+  "desc": "50-year-old Nature Documentary Narrator from Brazil. Speaks Brazilian Portuguese.  Sounds"
+ },
+ {
+  "id": "pt-br-storyteller-3",
+  "nome": "storyteller-3",
+  "desc": "24-year-old Nature Documentary Narrator from Brazil. Speaks Brazilian Portuguese. Currentl"
+ },
+ {
+  "id": "pt-br-storyteller-7",
+  "nome": "storyteller-7",
+  "desc": "60-year-old Nature Documentary Narrator from Brazil. Speaks Brazilian Portuguese. Voice is"
+ },
+ {
+  "id": "pt-br-storyteller-9",
+  "nome": "storyteller-9",
+  "desc": "50-year-old Nature Documentary Narrator from Brazil. Speaks Brazilian Portuguese.  Voice i"
+ },
+ {
+  "id": "pt-br-techagent-2",
+  "nome": "techagent-2",
+  "desc": "47-year-old Tech Support Agent from Brazil. Speaks Brazilian Portuguese."
+ },
+ {
+  "id": "pt-br-techagent-3",
+  "nome": "techagent-3",
+  "desc": "40-year-old Tech Support Agent from Brazil. Speaks Brazilian Portuguese. Voice is relaxed."
+ },
+ {
+  "id": "pt-br-techagent-6",
+  "nome": "techagent-6",
+  "desc": "39-year-old Tech Support Agent from Brazil. Speaks Brazilian Portuguese. Voice is light, a"
+ },
+ {
+  "id": "pt-br-training-11",
+  "nome": "training-11",
+  "desc": "63-year-old Cooking Show Host from Brazil. Speaks Brazilian Portuguese. Voice is clear, me"
+ },
+ {
+  "id": "pt-br-training-12",
+  "nome": "training-12",
+  "desc": "33-year-old Instructional Video Host from Brazil. Speaks Brazilian Portuguese.  Sounds con"
+ },
+ {
+  "id": "pt-br-training-2",
+  "nome": "training-2",
+  "desc": "23-year-old Cooking Show Host from Brazil. Speaks Brazilian Portuguese. Tone is objective,"
+ },
+ {
+  "id": "pt-br-training-3",
+  "nome": "training-3",
+  "desc": "51-year-old Cooking Show Host from Brazil. Speaks Brazilian Portuguese. Voice is cool, con"
+ },
+ {
+  "id": "pt-br-training-7",
+  "nome": "training-7",
+  "desc": "23-year-old Instructional Video Host from Brazil. Speaks Brazilian Portuguese. Voice is fa"
+ },
+ {
+  "id": "pt-br-training-8",
+  "nome": "training-8",
+  "desc": "59-year-old Instructional Video Host from Brazil. Speaks Brazilian Portuguese. Voice is en"
+ },
+ {
+  "id": "pt-br-tutor-1",
+  "nome": "tutor-1",
+  "desc": "38-year-old Tutor from Brazil. Speaks Brazilian Portuguese. Voice is relaxed."
+ },
+ {
+  "id": "pt-br-tutor-10",
+  "nome": "tutor-10",
+  "desc": "29-year-old Mentor from Brazil. Speaks Brazilian Portuguese. Tone is conversational, sligh"
+ },
+ {
+  "id": "pt-br-tutor-11",
+  "nome": "tutor-11",
+  "desc": "34-year-old Chess Instructor from Brazil. Speaks Brazilian Portuguese. Tone is conversatio"
+ },
+ {
+  "id": "pt-br-tutor-12",
+  "nome": "tutor-12",
+  "desc": "45-year-old Chess Instructor from Brazil. Speaks Brazilian Portuguese. Voice is clear, med"
+ },
+ {
+  "id": "pt-br-tutor-4",
+  "nome": "tutor-4",
+  "desc": "36-year-old Professor from Brazil. Speaks Brazilian Portuguese. Tone is reflective, calm,"
+ },
+ {
+  "id": "pt-br-tutor-5",
+  "nome": "tutor-5",
+  "desc": "62-year-old Professor from Brazil. Speaks Brazilian Portuguese."
+ }
+]

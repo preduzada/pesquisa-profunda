@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "atualizado": "2026-12-16",
+  "regra_de_troca": {
+    "ao_abrir_o_app": "sorteia uma variante diferente da última usada (guardada em ~/.claude/sophia/sophia-estado.json)",
+    "periodica_minutos": [45, 90],
+    "nunca_trocar_durante": ["apresentando", "mao_levantada", "ouvindo", "respondendo", "checando", "retomando"],
+    "transicao": "ela some atrás de um biombo Aero de 400 ms ou dá um giro rápido com estrelinhas; sem fala",
+    "evitar_repetir": "não repete a mesma variante nas últimas 3 trocas"
+  },
+  "looks": {
+    "bibliotecaria": { "conceito": "bibliotecária grunge", "paleta": ["preto", "carvão", "creme", "rosa antigo/vinho"] },
+    "gotica_suave": { "conceito": "gótica suave", "paleta": ["preto", "marfim", "prata"] },
+    "grunge_nerd": { "conceito": "grunge nerd", "paleta": ["preto", "carvão lavado", "vinho"] }
+  },
+  "variantes": [
+    { "id": "bib-0", "look": "bibliotecaria", "pernas": "meia-calça preta", "sapato": "mary jane plataforma + meia de babado", "acessorios": ["laço rosa antigo", "bolsa carteiro"] },
+    { "id": "bib-1", "look": "bibliotecaria", "pernas": "à mostra", "sapato": "mocassim de sola tratorada + meia 3/4 com renda", "acessorios": ["camafeu na gola", "lápis atrás da orelha", "grampos de pérola", "medalhão"] },
+    { "id": "bib-2", "look": "bibliotecaria", "pernas": "meia-calça vinho", "sapato": "bota de cano curto com salto bloco", "acessorios": ["luva de renda sem dedos", "fone com fio no pescoço", "laço de veludo vinho"] },
+    { "id": "got-0", "look": "gotica_suave", "pernas": "meia-calça fina", "sapato": "mary jane plataforma + meia de babado", "acessorios": ["choker de estrela", "laço preto"] },
+    { "id": "got-1", "look": "gotica_suave", "pernas": "à mostra", "sapato": "creeper plataforma + meia 7/8 com lacinho", "acessorios": ["choker de cadeado de coração", "ear cuff com corrente", "luva curta de renda"] },
+    { "id": "got-2", "look": "gotica_suave", "pernas": "arrastão", "sapato": "bota plataforma com fivelas", "acessorios": ["correntes com estrela e lua", "fitas nos pulsos", "bolsinha de veludo com alça de pérola", "presilhas de estrela"] },
+    { "id": "nerd-0", "look": "grunge_nerd", "pernas": "meia-calça fina", "sapato": "mary jane plataforma + meia de babado", "acessorios": ["colar de estrela", "relógio digital"] },
+    { "id": "nerd-1", "look": "grunge_nerd", "pernas": "à mostra", "sapato": "tênis cano alto + polaina", "acessorios": ["boné preto justo e mole, de aba curva, com estrela rosa", "brinco de alfinete", "headphone no pescoço", "pulseira de tachas"] },
+    { "id": "nerd-2", "look": "grunge_nerd", "pernas": "meia-calça com fios puxados", "sapato": "coturno + meia de renda aparecendo", "acessorios": ["cinto de corrente", "broches de estrela, cursor e disquete", "chaveiro de bichinho pixel", "anéis empilhados"] }
+  ],
+  "nota_sprites": "A troca funciona porque o avatar é em camadas: cabeça, rosto, olhos e bocas são os mesmos em todas as roupas; só o corpo (roupa, pernas, sapato, acessórios) muda. Cada variante precisa das mesmas 3 poses de corpo."
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: blob:; media-src 'self' file: blob: data:; font-src 'self' data:; connect-src 'self' file: blob: data:; worker-src 'self' blob:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S✰phia</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-modo="compacta" data-aula="nao">
+<div class="janela">
+  <header class="barra-titulo">
+    <span class="marca" aria-hidden="true"></span>
+    <h1 class="nome">S✰phia</h1>
+    <span id="estado" class="estado" data-fase="pronta" role="status">Pronta</span>
+    <span class="espaco"></span>
+    <button id="bAulas" type="button" class="botao-titulo" title="Aulas guardadas e novas">Aulas</button>
+    <button id="bAjustes" type="button" class="botao-titulo" aria-expanded="false" aria-controls="ajustes" title="Voz e legenda">Ajustes</button>
+  </header>
+
+  <div class="corpo">
+    <main class="area">
+      <section id="legenda" class="legenda" aria-live="polite" aria-label="Legenda"></section>
+      <section id="palco" class="palco" aria-label="Palco da aula" hidden></section>
+      <div id="marcador" class="marcador" hidden><span class="marcador-pino" aria-hidden="true"></span><span class="marcador-texto"></span></div>
+    </main>
+
+    <!-- a caixinha é só a moldura; o avatar cobre o corpo todo para poder sair dela -->
+    <aside id="cantinho" class="cantinho" aria-label="S✰phia"></aside>
+    <div id="avatar" class="avatar" aria-hidden="true"></div>
+
+    <div id="balao" class="balao" data-cobre-palco role="status" aria-live="polite" hidden>
+      <span class="nome"></span>
+      <p class="texto"></p>
+      <div class="botoes" hidden></div>
+    </div>
+    <div id="efeitos" class="efeitos" aria-hidden="true"></div>
+  </div>
+
+  <div id="progresso" class="progresso" hidden>
+    <span class="progresso-texto"></span>
+    <div class="trilho" role="progressbar" aria-label="Gravando a aula" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="blocos"></div></div>
+  </div>
+  <div id="aviso" class="aviso" role="alert" hidden></div>
+
+  <form id="caixa" class="caixa" hidden>
+    <label for="caixaTexto" class="so-leitor">Sua dúvida</label>
+    <textarea id="caixaTexto" rows="2" maxlength="1200" placeholder="Escreve aqui. Enter manda, Shift+Enter pula linha."></textarea>
+    <button type="submit" class="prim">Enviar</button>
+    <button type="button" data-acao="fechar">Fechar</button>
+  </form>
+
+  <footer class="barra">
+    <div class="grupo grupo-fala">
+      <button id="bAulas2" type="button" class="prim"><span class="rotulo">Minhas aulas</span></button>
+      <label class="vol" title="Volume"><span class="so-leitor">Volume</span><span class="ico ico-som" aria-hidden="true"></span><input id="volume" type="range" min="0" max="100" step="5"></label>
+    </div>
+    <div id="barraAula" class="grupo grupo-aula" role="toolbar" aria-label="Controle da aula">
+      <button type="button" data-acao="pausa" aria-pressed="false"><span class="ico ico-pausa" aria-hidden="true"></span><span class="rotulo">Pausar</span></button>
+      <button type="button" data-acao="reiniciar"><span class="ico ico-repetir" aria-hidden="true"></span><span class="rotulo">Reiniciar</span></button>
+      <button type="button" data-acao="mao" class="mao" aria-pressed="false"><span class="ico ico-mao" aria-hidden="true"></span><span class="rotulo">Levantar a mão</span></button>
+      <button type="button" data-acao="escrever"><span class="ico ico-lapis" aria-hidden="true"></span><span class="rotulo">Escrever</span></button>
+      <button type="button" data-acao="cancelar" class="sec"><span class="rotulo">Cancelar</span></button>
+    </div>
+  </footer>
+
+  <section id="ajustes" class="ajustes" hidden>
+    <h2>Voz</h2>
+    <p id="motor" class="nota" title="Cota grátis de hoje da voz expressiva"></p>
+    <label>Voz <select id="cVoz"></select></label>
+    <p id="vozDesc" class="nota"></p>
+    <div class="linha" role="group" aria-label="Letra da legenda">Letra da legenda
+      <button type="button" class="tam" data-px="18">P</button><button type="button" class="tam" data-px="22">M</button><button type="button" class="tam" data-px="26">G</button>
+    </div>
+    <h2>Tela</h2>
+    <label class="check"><input id="cSons" type="checkbox"> Sons da interface</label>
+    <label class="check"><input id="cCrt" type="checkbox"> Tela antiga no palco (linhas de CRT)</label>
+  </section>
+</div>
+
+<dialog id="dialogo" class="dialogo" aria-labelledby="dialogoTitulo">
+  <div class="barra-titulo"><span id="dialogoTitulo" class="titulo-texto"></span><span class="espaco"></span><button type="button" class="fechar-x" aria-label="Fechar"></button></div>
+  <p class="dialogo-texto"></p>
+  <div class="dialogo-botoes"></div>
+</dialog>
+
+<dialog id="fila" class="dialogo fila" aria-labelledby="filaTitulo">
+  <div class="barra-titulo"><span id="filaTitulo" class="titulo-texto">Aulas guardadas</span><span class="espaco"></span><button type="button" class="fechar-x" aria-label="Fechar"></button></div>
+  <ul class="fila-lista lista"></ul>
+</dialog>
+
+<script src="dist/app.js"></script>
+</body>
+</html>

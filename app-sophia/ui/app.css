@@ -1,0 +1,423 @@
+/* Painel da S✰phia: Aero com a luz baixa, para não cansar a vista. Fundo fixo (sem papel de parede).
+   Controles no padrão dos sistemas de design maduros (Fluent 2, Apple HIG, Material 3, Carbon): superfície contínua
+   sem o corte de brilho em 50% do XP, borda de elevação (fio claro em cima, borda escura embaixo), raio 6, altura 40,
+   um só primário por grupo, estados por cor de preenchimento (sem pular de tamanho). Acentos tirados da S✰phia:
+   rosa da estrela do boné (marca, gravação) e chocolate da jaqueta (tinta dos fios).
+   Regras da pele: nenhum branco puro; painéis com luminância relativa entre 0,24 e 0,45; texto escuro sobre painel
+   e texto claro só sobre o azul Luna, o verde e o vermelho. Contraste conferido em ui-src/ui/ui.test.mjs.
+   Medidas de Luna escaladas para letra de 16 px (piso). Legenda: 22 px. Toda cor sai das variáveis abaixo. */
+@import "fontes/fontes.css";
+
+:root {
+  color-scheme: light;
+
+  /* superfícies: azul-acinzentado médio */
+  --papel: #9fb2c4;          /* folha da legenda, campos, balão */
+  --face: #8ba0b5;           /* face das janelas, diálogos, ajustes */
+  --face-baixa: #7f98b0;     /* metade de baixo dos botões */
+  --fundo: #6f8ba3;          /* área funda, trilho */
+  --linha: #647d95;          /* divisórias (decorativas) */
+  --campo-borda: #2f4a68;    /* contorno de campo e botão: mais de 3:1 nos painéis */
+  --fio: rgba(214, 230, 242, .5);       /* fio de luz da borda de cima do vidro e do plástico */
+  --sombra: 0 8px 24px rgba(6, 24, 52, .45), 0 2px 4px rgba(6, 24, 52, .35);
+
+  /* texto escuro para painel, claro para azul/verde/vermelho */
+  --texto: #0a1728;
+  --texto-2: #1c2e45;
+  --texto-futuro: #24354b;
+  --claro: #e6eef6;
+
+  /* Luna */
+  --luna: #0054e3; --luna-topo: #1f6ae0; --luna-corte: #004fd4; --luna-base: #003fae; --luna-borda: #002e5c;
+  --luna-sombra: #001c66;    /* sombra do texto do título */
+  /* vidro Aero: #74B8FC a 42%, em dois lugares só (barra de controles e moldura da S✰phia) */
+  --vidro: rgba(116, 184, 252, .42);
+  /* vidro escuro da conversa (balão e diálogos): azul-noite a 88%, borda Luna clara, texto giz */
+  --noite: #0a1728; --vidro-noite: rgba(10, 23, 40, .88); --borda-noite: #3b6fd6; --giz: #f4f7fa; --giz-2: #b8c6d6;
+
+  /* ação e estados */
+  --acao: #2a741b; --acao-topo: #2f7a20; --acao-corte: #226214; --acao-base: #27691a; --acao-borda: #143d0b;
+  --perigo: #a92e18; --perigo-topo: #b5391f; --perigo-base: #8f2512; --perigo-borda: #5e170b;
+  --ambar: #d89a2b; --ambar-fundo: #c2a263;
+  --aqua: #2e8ca6;
+  --marca-texto: #d0a650;    /* fundo da palavra dita; o texto continua --texto */
+  --foco: #0a1728;
+
+  /* papel de parede no espírito do Bliss (desenho próprio: céu, nuvem, colina, bolha) */
+  --bliss: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' preserveAspectRatio='xMaxYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231f5590'/%3E%3Cstop offset='.5' stop-color='%234a83ad'/%3E%3Cstop offset='.8' stop-color='%23779fb5'/%3E%3C/linearGradient%3E%3ClinearGradient id='a' x1='0' y1='0' x2='.3' y2='1'%3E%3Cstop offset='0' stop-color='%236d9a45'/%3E%3Cstop offset='.5' stop-color='%2346802c'/%3E%3Cstop offset='1' stop-color='%232a5a1e'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='1' y1='0' x2='.5' y2='1'%3E%3Cstop offset='0' stop-color='%235f9040'/%3E%3Cstop offset='1' stop-color='%2333691f'/%3E%3C/linearGradient%3E%3CradialGradient id='n'%3E%3Cstop offset='0' stop-color='%23b4c8d6' stop-opacity='.75'/%3E%3Cstop offset='.6' stop-color='%23a3bccd' stop-opacity='.35'/%3E%3Cstop offset='1' stop-color='%23a3bccd' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='o' cx='.34' cy='.28' r='.75'%3E%3Cstop offset='0' stop-color='%23b9d3e2' stop-opacity='.7'/%3E%3Cstop offset='.3' stop-color='%2374b8fc' stop-opacity='.12'/%3E%3Cstop offset='.85' stop-color='%2374b8fc' stop-opacity='.2'/%3E%3Cstop offset='1' stop-color='%23a9d0e6' stop-opacity='.6'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1280' height='720' fill='url(%23c)'/%3E%3Cg fill='url(%23n)'%3E%3Cellipse cx='250' cy='170' rx='270' ry='52'/%3E%3Cellipse cx='400' cy='130' rx='170' ry='46'/%3E%3Cellipse cx='930' cy='120' rx='230' ry='44'/%3E%3Cellipse cx='1110' cy='165' rx='210' ry='50'/%3E%3Cellipse cx='700' cy='300' rx='320' ry='34'/%3E%3C/g%3E%3Cpath d='M0 560 Q260 430 620 520 T1280 440 V720 H0Z' fill='url(%23b)'/%3E%3Cpath d='M0 640 Q420 500 820 590 T1280 560 V720 H0Z' fill='url(%23a)'/%3E%3Cg fill='url(%23o)'%3E%3Ccircle cx='1218' cy='250' r='26'/%3E%3Ccircle cx='1150' cy='330' r='13'/%3E%3Ccircle cx='1040' cy='215' r='17'/%3E%3Ccircle cx='60' cy='330' r='20'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* tipo */
+  --fonte: "Nunito Sans", "Segoe UI", Tahoma, sans-serif;
+  --t-ui: 16px; --t-titulo: 18px; --t-balao: 18px; --t-secao: 18px;
+  --legenda-px: 22px;
+
+  /* grade de 8 px */
+  --e1: 4px; --e2: 8px; --e3: 16px; --e4: 24px; --e5: 32px;
+
+  /* raios por função: campo 0, botão 4, vidro 8, orbe 50% */
+  --r-botao: 6px; --r-vidro: 8px; --r-janela: 8px;
+
+  /* movimento: entrada 200–250 ms desacelerando; saída 167 ms; mínimo 83 ms */
+  --entra: cubic-bezier(0, 0, 0, 1); --sai: cubic-bezier(1, 0, 1, 1);
+  --t-entra: 200ms; --t-sai: 167ms;
+
+  --larg-sophia: clamp(240px, 44%, 360px);
+  /* acentos da S✰phia */
+  --rosa: #c2455f; --rosa-claro: #e58a9b; --chocolate: #3a2826;
+  /* controles (Fluent 2: preenchimento + borda de elevação) */
+  --r-ctl: 6px; --h-ctl: 40px;
+  --ctl: linear-gradient(#a2b5c8, #93a8bd);
+  --ctl-hover: linear-gradient(#abbdcf, #9cb0c4);
+  --ctl-press: linear-gradient(#889eb4, #8da3b8);
+  --ctl-borda: rgba(16, 36, 62, .42); --ctl-borda-baixo: rgba(16, 36, 62, .62);
+  --ctl-fio: inset 0 1px 0 rgba(232, 241, 250, .45);
+  --prim: linear-gradient(#2f6bd0, #2258b8); --prim-hover: linear-gradient(#3774d8, #275fc2); --prim-press: linear-gradient(#1f50a8, #2256b2);
+  --prim-borda: #123a80;
+}
+/* palco: coluna mais larga para o busto da Sophia (cabeça ~80–120 px); 980 px de janela -> ~294 px */
+/* palco cheio: a cena ganha a largura; a coluna dela fica estreita (o busto cabe e ela sai para o palco quando aponta) */
+body[data-modo="palco"] { --larg-sophia: clamp(220px, 24vw, 320px); }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--face); color: var(--texto);
+  font: 400 var(--t-ui)/1.5 var(--fonte);
+  overflow: hidden;
+}
+.janela { display: flex; flex-direction: column; height: 100%; }
+[hidden] { display: none !important; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.espaco { flex: 1; }
+::selection { background: var(--luna); color: var(--claro); }
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: var(--fundo); }
+::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #86a6c8, #5f86b0); border: 1px solid var(--luna-borda); border-radius: 3px; }
+
+/* ---------- controles ---------- */
+button, select, input, textarea { font: inherit; color: inherit; }
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e2);
+  min-height: var(--h-ctl); min-width: 88px; padding: 0 var(--e3);
+  border: 1px solid var(--ctl-borda); border-bottom-color: var(--ctl-borda-baixo); border-radius: var(--r-ctl);
+  background: var(--ctl); box-shadow: var(--ctl-fio), 0 1px 2px rgba(6, 24, 52, .18);
+  color: var(--texto); font-weight: 600; letter-spacing: .005em; cursor: pointer;
+  transition: background-color 83ms linear, border-color 83ms linear, box-shadow 83ms linear, color 83ms linear;
+}
+button .ico { opacity: .9; }
+button:hover { background: var(--ctl-hover); border-color: var(--ctl-borda-baixo); }
+button:active, button[aria-pressed="true"] {
+  background: var(--ctl-press); border-color: var(--ctl-borda-baixo);
+  box-shadow: inset 0 1px 2px rgba(6, 24, 52, .35); color: var(--texto-2);
+}
+button:disabled { color: var(--texto-futuro); border-color: var(--ctl-borda); background: var(--face); box-shadow: none; cursor: default; opacity: .7; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+
+button.prim {
+  color: var(--claro); border-color: var(--prim-borda);
+  background: var(--prim); box-shadow: inset 0 1px 0 rgba(170, 205, 250, .45), 0 1px 2px rgba(6, 24, 52, .3);
+}
+button.prim:hover { background: var(--prim-hover); border-color: var(--prim-borda); }
+button.prim:active { background: var(--prim-press); box-shadow: inset 0 1px 2px rgba(0, 10, 40, .45); color: var(--claro); }
+button.perigo { color: var(--claro); border-color: var(--perigo-borda); background: linear-gradient(var(--perigo-topo), var(--perigo)); box-shadow: inset 0 1px 0 rgba(250, 190, 170, .35); }
+button.sec { background: transparent; border-color: transparent; box-shadow: none; }
+button.sec:hover { background: rgba(16, 36, 62, .12); border-color: transparent; }
+button.sec:active { background: rgba(16, 36, 62, .2); }
+
+select, textarea, input[type="text"] {
+  background: var(--papel); border: 1px solid var(--ctl-borda); border-bottom-color: var(--ctl-borda-baixo); border-radius: var(--r-ctl);
+  min-height: 36px; padding: var(--e1) var(--e2);
+  box-shadow: inset 0 1px 2px rgba(6, 24, 52, .3);
+}
+select option { background: var(--papel); color: var(--texto); }
+textarea::placeholder { color: var(--texto-2); opacity: 1; }
+select:focus-visible, textarea:focus-visible { outline-offset: 0; }
+input[type="range"] { accent-color: var(--luna); }
+input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--acao); margin: 0; }
+
+/* ícones: traço de 2 px no mesmo grid de 24, cor = cor do texto */
+.ico { width: 20px; height: 20px; flex: none; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.ico-tocar { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l12.5-7.5z'/%3E%3C/svg%3E"); }
+.ico-pausa { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5.5' y='4.5' width='4.5' height='15' rx='1'/%3E%3Crect x='14' y='4.5' width='4.5' height='15' rx='1'/%3E%3C/svg%3E"); }
+.ico-repetir { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20 3.5v4.8h-4.8'/%3E%3C/svg%3E"); }
+.ico-som { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 9h4l5-4.5v15l-5-4.5h-4z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.ico-mao { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5V4a1.5 1.5 0 0 1 3 0v7m0-5.5a1.5 1.5 0 0 1 3 0V12m0-3.5a1.5 1.5 0 0 1 3 0V15a6.5 6.5 0 0 1-6.5 6.5h-1A6.5 6.5 0 0 1 6 18.6L3.8 14.8a1.6 1.6 0 0 1 2.7-1.7L8 15'/%3E%3C/svg%3E"); }
+.ico-lapis { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z'/%3E%3Cpath d='M13.5 7l3.5 3.5'/%3E%3C/svg%3E"); }
+
+/* ---------- barra de título Luna ---------- */
+.barra-titulo {
+  display: flex; align-items: center; gap: var(--e2);
+  height: 36px; padding: 0 var(--e1) 0 var(--e2); flex: none;
+  color: var(--claro);
+  background: linear-gradient(#2a5fbf, #1f4ea6);
+  border-bottom: 1px solid #143a80;
+  box-shadow: inset 0 1px 0 rgba(150, 195, 250, .4);
+  -webkit-app-region: drag; user-select: none;
+}
+.barra-titulo button { -webkit-app-region: no-drag; }
+.barra-titulo .nome, .titulo-texto { margin: 0; font-size: var(--t-titulo); font-weight: 800; letter-spacing: .01em; }
+.marca {
+  width: 18px; height: 18px; flex: none; background: linear-gradient(var(--rosa-claro), var(--rosa));
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.estado { font-weight: 600; font-size: var(--t-ui); display: inline-flex; align-items: center; gap: 6px; color: #d6e3f2; }
+.estado::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #9db4cf; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .3); }
+.estado[data-fase="gerando"]::before, .estado[data-fase="pausado"]::before, .estado[data-fase="mao_levantada"]::before { background: var(--ambar); }
+.estado[data-fase="tocando"]::before, .estado[data-fase="apresentando"]::before, .estado[data-fase="retomando"]::before, .estado[data-fase="respondendo"]::before { background: #7fc95f; }
+.estado[data-fase="ouvindo"]::before, .estado[data-fase="dando_palavra"]::before, .estado[data-fase="checando"]::before { background: var(--claro); box-shadow: 0 0 0 2px #7fc95f; }
+.botao-titulo {
+  min-height: 28px; min-width: 0; padding: 0 var(--e3); font-size: var(--t-ui); font-weight: 600;
+  color: var(--claro); border: 1px solid transparent; border-radius: var(--r-ctl);
+  background: transparent; box-shadow: none;
+}
+.botao-titulo:hover { background: rgba(230, 240, 250, .14); border-color: transparent; }
+.botao-titulo:active, .botao-titulo[aria-expanded="true"] { background: rgba(0, 16, 60, .32); border-color: transparent; box-shadow: none; color: var(--claro); }
+.botao-titulo:focus-visible { outline-color: var(--claro); outline-offset: 1px; }
+
+/* ---------- corpo: fundo fixo (sem papel de parede), área à esquerda, S✰phia grande à direita ---------- */
+.corpo {
+  position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--larg-sophia);
+  /* fundo fixo: azul Aero de luz média, com uma luz suave atrás dela (holofote) que a destaca sem desenho nenhum */
+  background:
+    radial-gradient(ellipse 34% 70% at 78% 62%, rgba(176, 204, 232, .55), rgba(176, 204, 232, 0) 70%),
+    linear-gradient(#7d95ad, #687f97);
+}
+.area { position: relative; min-width: 0; min-height: 0; display: flex; padding: var(--e2) 0 var(--e2) var(--e2); }
+body[data-modo="palco"] .area { padding: 12px 4px 12px 12px; }
+
+/* legenda = folha de papel (campo Luna, canto reto) */
+.legenda {
+  flex: 1; overflow-y: auto; padding: var(--e3) var(--e3) var(--e4);
+  background: var(--papel); border: 1px solid var(--ctl-borda); border-radius: var(--r-vidro);
+  box-shadow: 0 1px 0 rgba(232, 241, 250, .3), 0 6px 18px rgba(6, 24, 52, .18);
+  font-size: var(--legenda-px); font-weight: 500; line-height: 1.5; max-width: 70ch;
+  scroll-behavior: smooth;
+}
+/* compacta: sobra à direita para o dedo dela não tampar texto quando aponta */
+body[data-modo="compacta"] .legenda { padding-right: var(--e4); }
+.legenda .vazio { color: var(--texto-2); font-size: var(--t-ui); margin: 0; }
+.legenda .projeto { color: var(--texto-2); font-size: var(--t-ui); margin: 0 0 var(--e2); font-weight: 600; }
+.legenda .frase { margin: 0 0 var(--e2); color: var(--texto-futuro); }
+.legenda .frase.dita { color: var(--texto-2); }
+.legenda .frase.atual { color: var(--texto); }
+/* palavra dita: marca-texto, sem mudar a largura (nada pula) */
+.legenda .p { border-radius: 2px; transition: background-color 83ms linear; }
+.legenda .p.agora { background: var(--marca-texto); box-shadow: 0 0 0 2px var(--marca-texto); }
+
+/* palco: a janela do Paint, pousada em cima do papel de parede */
+.palco { flex: 1; position: relative; min-width: 0; }
+.palco.crt::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5;
+  background:
+    repeating-linear-gradient(to bottom, rgba(10, 23, 40, .10) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 62%, rgba(10, 23, 40, .28) 100%);
+}
+
+/* marcador do ponto onde a aula parou (pista antes da interrupção) */
+.marcador {
+  position: absolute; left: var(--e4); top: var(--e4); z-index: 6; max-width: calc(100% - 48px);
+  display: flex; align-items: center; gap: var(--e2);
+  padding: var(--e1) var(--e3) var(--e1) var(--e2);
+  background: #0a1728; border: 2px solid #ffc93c; color: #f4f7fa; border-radius: 6px;
+  font-weight: 700; box-shadow: 0 3px 0 rgba(6, 24, 52, .6);
+  animation: entra var(--t-entra) var(--entra);
+}
+/* no palco o marcador fica à direita na barra de título do Paint: o nome do arquivo segue visível e o desenho fica livre */
+body[data-modo="palco"] .marcador { left: auto; right: 20px; top: 14px; max-width: 52%; padding-top: 2px; padding-bottom: 2px; }
+.marcador-pino { width: 12px; height: 12px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #ffc93c; flex: none; margin: 0 2px; }
+.marcador-texto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- caixinha da S✰phia: painel de vidro sobre o Bliss ----------
+   A caixinha é só a moldura. O avatar mora em .avatar, que cobre o .corpo inteiro: ela corta o corpo embaixo,
+   mas mãos, cabelo e boné podem passar por cima da borda e do palco. */
+.cantinho {
+  position: relative; margin: var(--e2); border: 1px solid var(--luna-borda); border-radius: var(--r-vidro) var(--r-vidro) 0 0;
+  background: linear-gradient(112deg, rgba(190, 218, 240, .34) 0 24%, rgba(190, 218, 240, .08) 25% 100%), var(--vidro);
+  box-shadow: inset 0 0 0 1px var(--fio), 0 2px 6px rgba(6, 24, 52, .35);
+}
+body[data-modo="palco"] .cantinho { margin: 12px 12px 12px 8px; }
+/* compacta: ela é a protagonista. Sem caixinha: a moldura invisível vai até a barra de baixo, e a barra corta o corpo
+   no meio da coxa, como se ela estivesse de pé atrás do balcão. */
+body[data-modo="compacta"] .cantinho { margin: var(--e2) 0 0; }
+/* nos dois modos, sem caixa de vidro: ela fica solta sobre o fundo fixo */
+.cantinho, .cantinho:has(+ .avatar[data-fora]) { border: 0; border-radius: 0; background: none; box-shadow: none; opacity: 1; }
+/* ela saiu da caixinha: o vidro vazio apaga e perde o brilho, para não parecer uma segunda janela pedindo atenção */
+.cantinho { transition: opacity var(--t-sai) var(--entra); }
+.cantinho:has(+ .avatar[data-fora]) { opacity: .35; background: var(--vidro); }
+@media (prefers-reduced-motion: reduce) { .cantinho { transition: none; } }
+.avatar { position: absolute; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; }
+.avatar canvas { display: block; }
+.avatar.glitch { animation: glitch 250ms steps(1, end); }
+
+/* ---------- balão de fala estilo VN ---------- */
+.balao {
+  position: absolute; z-index: 20;
+  left: var(--e3); right: calc(var(--larg-sophia) + var(--e2)); bottom: var(--e3);
+  padding: var(--e4) var(--e3) var(--e3);
+  /* vidro escuro (igual à faixa da legenda do palco); brilho Aero só no topo */
+  color: var(--giz);
+  background: linear-gradient(rgba(116, 184, 252, .16) 0, rgba(116, 184, 252, 0) 22px), var(--vidro-noite);
+  border: 1px solid var(--borda-noite); border-radius: var(--r-vidro);
+  box-shadow: inset 0 1px 0 rgba(150, 195, 250, .45), var(--sombra);
+  opacity: 0; transform: translateY(6px);
+  transition: opacity var(--t-entra) var(--entra), transform var(--t-entra) var(--entra);
+}
+.balao.visivel { opacity: 1; transform: none; }
+/* rabicho apontando para a S✰phia */
+.balao::after {
+  content: ""; position: absolute; right: -12px; bottom: 26px; width: 12px; height: 22px;
+  background: var(--borda-noite); clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+/* botões comuns no vidro escuro: plástico azul-noite com texto giz (o primário verde continua) */
+.balao button:not(.prim):not(.perigo), .dialogo button:not(.prim):not(.perigo):not(.fechar-x) {
+  color: var(--giz); border-color: rgba(150, 190, 240, .28); border-top-color: rgba(170, 205, 250, .4);
+  background: linear-gradient(#22395c, #1a2f4e); box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+}
+.balao button:not(.prim):not(.perigo):hover, .dialogo button:not(.prim):not(.perigo):not(.fechar-x):hover { background: linear-gradient(#2a4570, #20385c); border-color: rgba(150, 190, 240, .45); }
+.balao :focus-visible, .dialogo :focus-visible { outline-color: var(--giz); }
+.balao .nome {
+  position: absolute; left: var(--e3); top: -15px;
+  padding: 2px var(--e2); font-weight: 700; font-size: var(--t-ui); color: var(--claro);
+  background: linear-gradient(#cf5670, var(--rosa));
+  border: 1px solid #7e2338; border-radius: var(--r-ctl) var(--r-ctl) 0 0;
+}
+/* nunca passa da altura do corpo: texto comprido rola dentro do balão em vez de sair pela barra de título */
+.balao { display: flex; flex-direction: column; max-height: calc(100% - var(--e3) - var(--e3)); }
+/* compacta: o balão pode ocupar a altura toda do corpo (a legenda some enquanto ele está aberto), 4 linhas + botões */
+body[data-modo="compacta"] .balao { bottom: var(--e2); padding: 20px var(--e3) 12px; max-height: calc(100% - var(--e2) - var(--e3)); }
+body[data-modo="compacta"] .balao .botoes { margin-top: 12px; }
+.balao .texto { margin: 0; font-size: var(--t-balao); line-height: 1.5; min-height: 1.5em; white-space: pre-wrap; overflow-y: auto; overflow-wrap: anywhere; }
+.balao .botoes { flex: none; }
+.balao .botoes { display: flex; gap: var(--e3); margin-top: var(--e3); flex-wrap: wrap; }
+body[data-modo="palco"] .balao { max-width: 680px; }
+/* compacta: o balão cobria metade da legenda; com ele aberto a legenda some */
+.legenda { transition: opacity var(--t-sai) var(--entra); }
+body[data-modo="compacta"] .corpo:has(.balao.visivel) .legenda { opacity: 0; }
+/* palco: o balão pousa sobre a faixa da legenda; a faixa some enquanto ele fala (ele é a legenda do momento)
+   e o marcador "Paramos aqui" sobe para a borda de cima do balão (sessao.js ancorarMarcador) */
+body[data-modo="palco"] .corpo:has(.balao.visivel) .palco-legenda { opacity: 0; }
+
+/* ---------- efeitos ---------- */
+.efeitos { position: absolute; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+.estrela {
+  position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  background: radial-gradient(circle, #e6eef6 0 22%, #e0b23c 23%);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: estrela 700ms var(--entra) var(--atraso, 0ms) both;
+}
+
+/* ---------- progresso em blocos ---------- */
+.progresso { display: flex; align-items: center; gap: var(--e3); padding: var(--e2) var(--e3); border-top: 1px solid var(--linha); background: var(--face); }
+.progresso-texto { flex: none; font-weight: 600; }
+.trilho { flex: 1; height: 10px; padding: 0; background: var(--fundo); border: 1px solid var(--ctl-borda); border-radius: 999px; overflow: hidden; }
+.blocos {
+  height: 100%; width: 0; transition: width 250ms var(--entra);
+  border-radius: 999px; background: var(--prim);
+}
+.progresso.indefinido .blocos { width: 30%; animation: marquise 1.8s steps(60, end) infinite; }
+
+/* ---------- aviso (dica) ---------- */
+.aviso { margin: 0 var(--e2) var(--e2); padding: var(--e2) var(--e3); background: var(--ambar-fundo); border: 1px solid #5c4312; border-radius: var(--r-botao); color: var(--texto); }
+
+/* ---------- caixa de escrever ---------- */
+.caixa { display: flex; align-items: stretch; gap: var(--e2); padding: var(--e2); border-top: 1px solid var(--linha); background: var(--face); }
+.caixa textarea { flex: 1; resize: none; font-size: var(--t-balao); line-height: 1.4; }
+
+/* ---------- barra de controles ---------- */
+.barra {
+  display: flex; align-items: center; gap: var(--e3); padding: var(--e2);
+  position: relative; z-index: 15; padding: var(--e2) var(--e3);
+  border-top: 1px solid rgba(16, 36, 62, .45); box-shadow: inset 0 1px 0 rgba(232, 241, 250, .35), 0 -4px 12px rgba(6, 24, 52, .18);
+  background: linear-gradient(#94a9be, #889eb4);
+}
+.grupo { display: flex; align-items: center; gap: var(--e3); flex-wrap: wrap; }
+body[data-aula="nao"] .grupo-aula, body[data-aula="sim"] .grupo-fala { display: none; }
+.vol { display: inline-flex; align-items: center; gap: var(--e2); color: var(--texto-2); }
+.vol input { width: 88px; }
+.vel select { min-height: var(--h-ctl); }
+/* compacta: botões numa linha só */
+body[data-modo="compacta"] .grupo-fala button { min-width: 0; padding: 0 var(--e3) 0 12px; }
+body[data-modo="compacta"] .grupo-fala { gap: var(--e2); flex-wrap: nowrap; }
+body[data-modo="compacta"] .vol input { width: 72px; }
+
+/* barra da aula: Levantar a mão é o primário (perto da mão, maior); Cancelar fica afastado */
+.grupo-aula button { min-width: 120px; }
+.grupo-aula [data-acao="mao"] { min-width: 200px; }
+.grupo-aula [data-acao="cancelar"] { margin-left: var(--e4); }
+.grupo-aula .mao.ptt { color: var(--claro); border-color: var(--prim-borda); background: var(--prim); box-shadow: inset 0 1px 0 rgba(170, 205, 250, .45); }
+.grupo-aula .mao.ptt.segurando { background: var(--prim-press); box-shadow: inset 0 1px 2px rgba(0, 10, 40, .45); }
+.grupo-aula .mao.ptt.segurando::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--rosa-claro); box-shadow: 0 0 0 2px var(--claro); animation: pulso 1s ease-in-out infinite alternate; }
+
+/* ---------- ajustes ---------- */
+.ajustes { flex: 3; overflow-y: auto; padding: 0 var(--e3) var(--e3); border-top: 1px solid var(--luna-borda); background: var(--face); }
+.ajustes h2 { font-size: var(--t-secao); font-weight: 700; color: var(--texto); margin: var(--e3) 0 var(--e2); padding-bottom: var(--e1); border-bottom: 1px solid var(--linha); }
+.ajustes label { display: block; margin: var(--e2) 0; }
+.ajustes label > select, .ajustes textarea { display: block; width: 100%; margin-top: var(--e1); }
+.ajustes .check { display: flex; align-items: center; gap: var(--e2); }
+.linha { display: flex; align-items: center; gap: var(--e2); margin: var(--e2) 0; }
+.tam { min-width: 44px; padding: 0; }
+.nota { color: var(--texto-2); margin: var(--e1) 0 var(--e2); }
+body.ajustes-abertos .corpo { flex: 1; min-height: 120px; }
+
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista li { display: flex; align-items: center; gap: var(--e2); padding: var(--e1) 0; border-bottom: 1px solid var(--linha); }
+.lista li.vazio { color: var(--texto-2); border: 0; padding: var(--e2) 0; }
+.lista .txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista .meta { color: var(--texto-2); white-space: nowrap; }
+.lista button { min-height: 36px; min-width: 0; }
+
+/* ---------- janelas de diálogo (Luna) ---------- */
+.dialogo {
+  padding: 0; min-width: min(420px, 92vw); max-width: min(560px, 94vw);
+  color: var(--giz); background: var(--vidro-noite);
+  border: 1px solid rgba(150, 190, 240, .35); border-radius: 10px; overflow: hidden;
+  box-shadow: var(--sombra);
+}
+.dialogo[open] { animation: abre var(--t-entra) var(--entra); }
+.dialogo::backdrop { background: rgba(10, 23, 40, .45); }
+.dialogo .barra-titulo { -webkit-app-region: no-drag; }
+.dialogo-texto { margin: 0; padding: var(--e4) var(--e4) var(--e3); font-size: var(--t-balao); }
+.dialogo-botoes { display: flex; justify-content: flex-end; gap: var(--e3); padding: 0 var(--e4) var(--e4); flex-wrap: wrap; }
+/* lista dentro do vidro escuro: texto secundário em azul-giz (8:1 sobre a noite) */
+.dialogo .lista .meta, .dialogo .lista li.vazio, .dialogo .nota { color: var(--giz-2); }
+.dialogo .lista li { border-bottom-color: #2a4466; }
+.fila .fila-lista { padding: var(--e2) var(--e4) var(--e4); max-height: 60vh; overflow-y: auto; }
+/* fila: título em cima, estado e botões embaixo (cabe na janela compacta) */
+.fila .fila-lista li { flex-wrap: wrap; padding: var(--e2) 0; }
+.fila .fila-lista .txt { flex: 1 1 100%; font-weight: 700; }
+.fila .fila-lista .meta { flex: 1; }
+.fechar-x {
+  position: relative; width: 32px; min-width: 32px; min-height: 28px; height: 28px; padding: 0;
+  border: 1px solid transparent; border-radius: var(--r-ctl); background: transparent; box-shadow: none;
+}
+.fechar-x:hover { background: #c4392b; border-color: transparent; }
+.fechar-x:active { background: #a52f23; }
+.fechar-x::before, .fechar-x::after { content: ""; position: absolute; left: 10px; right: 10px; top: 13px; height: 2px; background: var(--claro); border-radius: 1px; transform: rotate(45deg); }
+.fechar-x::after { transform: rotate(-45deg); }
+
+/* ---------- animações ---------- */
+@keyframes entra { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes abre { from { opacity: 0; transform: scale(.94); } }
+@keyframes estrela {
+  0% { opacity: 0; transform: translate(0, 0) scale(.2); }
+  25% { opacity: 1; transform: translate(calc(var(--dx) * .4), calc(var(--dy) * .4)) scale(1.1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.4) rotate(70deg); }
+}
+@keyframes glitch {
+  0% { transform: translateX(3px); filter: drop-shadow(2px 0 #c2557f) drop-shadow(-2px 0 #2e8ca6); }
+  30% { transform: translateX(-3px) skewX(-2deg); }
+  60% { transform: translateX(2px); filter: drop-shadow(-2px 0 #c2557f) drop-shadow(2px 0 #2e8ca6); }
+  100% { transform: none; filter: none; }
+}
+@keyframes marquise { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+@keyframes pulso { from { opacity: 1; } to { opacity: .45; } }
+
+/* ---------- menos movimento: só fade de 83 ms ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 83ms !important; transition-timing-function: linear !important; scroll-behavior: auto !important; }
+  .balao { transform: none; }
+  .estrela { animation: none; opacity: 1; transition: opacity 83ms linear; }
+  .progresso.indefinido .blocos { animation: none; width: 100%; opacity: .5; }
+  .grupo-aula .mao.ptt.segurando::after { animation: none; }
+}
+body[data-movimento="reduzido"] .legenda { scroll-behavior: auto; }

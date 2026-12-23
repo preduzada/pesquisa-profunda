@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https: data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITULO}}</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mute:#5d646d;--line:#e3e0d8;--card:#fff;--acc:#2f5d8a;
+--ok:#1f7a4d;--mid:#8a6a14;--bad:#a8322d;--grey:#6b7280}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e8e6e1;--mute:#a3a8b0;--line:#2c3038;--card:#1d2026;--acc:#8ab4e0;
+--ok:#5cc28d;--mid:#e0b84f;--bad:#ef7d77;--grey:#9aa1ab}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 20px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+header h1{font-size:1.7rem;line-height:1.25;margin:0 0 6px}
+.meta{color:var(--mute);font-size:.9rem}
+.selos{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.selo{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.s-verified{color:var(--ok)}.s-supported{color:var(--ok)}.s-single-source{color:var(--mid)}
+.s-contested{color:var(--mid)}.s-refuted{color:var(--bad)}.s-unverified{color:var(--grey)}
+h2{font-size:1.3rem;margin:34px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
+h3{font-size:1.08rem;margin:22px 0 6px}
+a{color:var(--acc)}a.ref{font-size:.8em;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+blockquote{margin:12px 0;padding:8px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{font-size:.9em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{background:var(--card);border:1px solid var(--line);padding:12px;overflow:auto}
+.tab{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600}
+td.g{font-weight:700;text-align:center}tr.st-refuted td:nth-child(2){text-decoration:line-through;color:var(--mute)}
+details{margin-top:30px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:600}
+ol.fontes{padding-left:18px}ol.fontes li{margin:8px 0}.t{color:var(--mute);font-size:.85rem}
+@media print{details{display:block}details>summary{display:none}}
+.termo{color:#1a5fd0;border-bottom:1px dotted currentColor;cursor:help;position:relative}
+.termo>span{position:absolute;left:0;bottom:calc(100% + 6px);z-index:9;width:max-content;max-width:min(280px,70vw);padding:8px 10px;border-radius:8px;background:#14233b;color:#fff;font-size:.85rem;line-height:1.4;opacity:0;visibility:hidden;transition:opacity .15s}
+.termo:hover>span,.termo:focus>span{opacity:1;visibility:visible}
+@media (prefers-color-scheme:dark){.termo{color:#8ab8ff}}
+@media print{.termo>span{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>{{TITULO}}</h1>
+<div class="meta">Modo {{MODO}} · dados até {{AS_OF}} · {{N_AFIRMACOES}} afirmações · {{N_FONTES}} fontes de {{N_ORIGENS}} origens</div>
+<div class="selos">{{SELOS}}</div>
+</header>
+<article>
+{{RELATORIO}}
+</article>
+<details open>
+<summary>Afirmações e o que a auditoria decidiu (★ = central)</summary>
+<div class="tab"><table><thead><tr><th>Id</th><th>Afirmação</th><th>Status</th><th>Grau</th><th>Fontes</th></tr></thead>
+<tbody>
+{{AFIRMACOES}}
+</tbody></table></div>
+</details>
+<details>
+<summary>Fontes</summary>
+<ol class="fontes">{{FONTES}}</ol>
+</details>
+</main>
+</body>
+</html>

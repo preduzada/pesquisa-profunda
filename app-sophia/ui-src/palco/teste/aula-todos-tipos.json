@@ -1,0 +1,23 @@
+{
+  "formato": "sophia-aula/1",
+  "id": "teste-tipos",
+  "titulo": "Teste dos tipos",
+  "objetivo": "Mostrar uma cena de cada tipo para conferir o desenho.",
+  "duracao_alvo_s": 120,
+  "cenas": [
+    {"id": "t1", "tipo": "lista", "props": {"titulo": "Três coisas", "itens": [{"id": "a", "texto": "Primeira coisa"}, {"id": "b", "texto": "Segunda coisa", "desenho": "relogio"}, {"id": "c", "texto": "Terceira coisa"}]},
+      "falas": [{"texto": "{mostra:a} Primeira coisa, {mostra:b} segunda coisa e {mostra:c} terceira coisa."}]},
+    {"id": "t2", "tipo": "codigo", "props": {"titulo": "Um comando", "arquivo": "cache.js", "linhas": ["const cache = new Map();", "function pegar(chave) {", "  if (cache.has(chave)) return cache.get(chave);", "  const valor = buscarLonge(chave);", "  cache.set(chave, valor);", "  return valor;", "}"],
+      "destaques": [{"id": "l3", "linha": 3, "nota": "acerto: devolve a cópia"}, {"id": "l5", "linha": 5, "nota": "falta: guarda pra próxima"}]},
+      "falas": [{"texto": "Olha a linha três: {mostra:l3} se tem cópia, devolve. Na linha cinco, {mostra:l5} guarda a cópia."}]},
+    {"id": "t3", "tipo": "zoom", "props": {"blocos": [{"id": "cpu", "rotulo": "Processador", "x": 0.05, "y": 0.1, "w": 0.4, "h": 0.8, "cor": "ceuClaro", "desenho": "cpu"}, {"id": "l1", "rotulo": "Cache L1", "x": 0.55, "y": 0.1, "w": 0.4, "h": 0.35, "cor": "ambarClaro"}, {"id": "ram", "rotulo": "RAM", "x": 0.55, "y": 0.55, "w": 0.4, "h": 0.35}],
+      "focos": [{"id": "f1", "alvo": "l1", "escala": 1.8, "rotulo": "O cache L1 fica colado no processador"}]},
+      "falas": [{"texto": "Dá um zoom aqui: {mostra:f1} esse é o cache, colado no processador."}]},
+    {"id": "t4", "tipo": "linha_tempo", "props": {"titulo": "Linha do tempo", "eventos": [{"id": "e1", "quando": "1968", "rotulo": "Primeiro cache comercial"}, {"id": "e2", "quando": "1989", "rotulo": "Cache dentro do chip"}, {"id": "e3", "quando": "hoje", "rotulo": "Três níveis de cache"}]},
+      "falas": [{"texto": "Em {mostra:e1} 1968, depois em {mostra:e2} 1989 e {mostra:e3} hoje."}]},
+    {"id": "t5", "tipo": "mapa_mental", "props": {"centro": {"rotulo": "Cache"}, "ramos": [{"id": "m1", "rotulo": "Processador", "folhas": ["L1", "L2", "L3"]}, {"id": "m2", "rotulo": "Navegador", "folhas": ["imagens"]}, {"id": "m3", "rotulo": "Disco"}, {"id": "m4", "rotulo": "Rede", "folhas": ["CDN"]}]},
+      "falas": [{"texto": "Tem cache no {mostra:m1} processador, no {mostra:m2} navegador, no {mostra:m3} disco e na {mostra:m4} rede."}]},
+    {"id": "t6", "tipo": "palavra", "props": {"palavras": [{"id": "w1", "texto": "acerto", "destaque": true}], "definicao": "achou a cópia perto"},
+      "falas": [{"texto": "{mostra:w1} Acerto. {mostra:definicao} Achou a cópia perto."}]}
+  ]
+}
