@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   limparTexto, normalizar, acharGatilho, resolverEntradas, montarLinhaDoTempo, prepararSemAudio,
-  localizar, frameDaPosicao, quadroDaMao, tagsEntre, paginaLegenda, tagsDoTexto,
+  localizar, sobTinta, frameDaPosicao, quadroDaMao, tagsEntre, paginaLegenda, tagsDoTexto,
 } from '../sincronia.js';
 import { elementosDaCena, TIPOS } from '../elementos.js';
 import { FPS, Q } from '../tokens.js';
@@ -115,4 +115,10 @@ test('preparada do main (formato da Interface 3) é aceita', () => {
   assert.equal(tl.total, Math.ceil(2.5 * FPS));
   assert.equal(tl.cenas[0].audio, 'file:///C:/x/audio/a.wav');
   assert.equal(tl.cenas[0].entradas.i2, Math.round(1.2 * FPS) - Q.antecipa);
+});
+
+test('sobTinta: só o começo de cena com pincelada, nunca depois de pergunta', () => {
+  const cena = (tipo, inicio, transicao) => ({ tipo, inicio, fim: inicio + 100, def: { transicao } });
+  const tl = { cenas: [cena('titulo', 0, 'tinta'), cena('dados', 100, 'tinta'), cena('pergunta', 200), cena('titulo', 300, 'tinta')] };
+  assert.deepEqual([0, 99, 100, 110, 111, 205, 300].map((q) => sobTinta(tl, q)), [false, false, true, true, false, false, false]);
 });

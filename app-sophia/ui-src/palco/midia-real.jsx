@@ -16,7 +16,9 @@ export function MidiaReal() {
   return lista(cena?.props?.real).slice(0, 3).map((r, i) => {
     const q = entradas?.[String(r?.id || `real-${i}`)];
     if (!r?.arquivo || !Number.isFinite(q)) return null;
-    return <Sequence key={i} from={q} durationInFrames={Math.max(1, Math.min(durReal(r), dur - q))} premountFor={(VIDEO.test(r.arquivo) ? 8 : 2) * FPS} layout="none"><Uma r={r} id={String(r.id || `real-${i}`)} n={i} total={Math.min(durReal(r), dur - q)} cola={durReal(r) >= dur - q - 12} /></Sequence>;
+    // sobra curta até o fim da cena: a mídia fica até o corte, senão o desenho de trás piscaria
+    const cola = durReal(r) >= dur - q - 24, total = Math.max(1, cola ? dur - q : durReal(r));
+    return <Sequence key={i} from={q} durationInFrames={total} premountFor={(VIDEO.test(r.arquivo) ? 8 : 2) * FPS} layout="none"><Uma r={r} id={String(r.id || `real-${i}`)} n={i} total={total} cola={cola} /></Sequence>;
   });
 }
 

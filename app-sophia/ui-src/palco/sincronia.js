@@ -340,3 +340,9 @@ export function paginaLegenda(cena, frameRel) {
   const pag = [...paginas].reverse().find((pg) => t >= pg[0].t0 - 0.05) || paginas[0] || [];
   return pag.map((p) => ({ w: p.w, ativa: t >= p.t0 && t < p.t1 + 0.05, dita: t >= p.t0, chave: fala.conceitos.some((c) => c && normalizar(p.w).startsWith(c)) }));
 }
+
+// Quadro em que a tela está coberta de tinta (troca de bloco): a volta depois da mão não pode congelar ali enquanto ela fala.
+export function sobTinta(tl, q, duraDepois = 11) {
+  const i = tl.cenas.findIndex((c) => q >= c.inicio && q < c.fim), c = tl.cenas[i], ant = tl.cenas[i - 1];
+  return !!(c && ant && c.def?.transicao === 'tinta' && ant.tipo !== 'pergunta' && q - c.inicio < duraDepois);
+}

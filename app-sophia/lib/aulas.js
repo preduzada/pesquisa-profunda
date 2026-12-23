@@ -245,7 +245,10 @@ function criarAulas(ctx, { tts, transcritor, estilo }) {
           // a voz do Live às vezes continua falando depois do texto: duração muito acima do esperado = lê de novo
           for (let k = 1; k < 3 && r.motor === 'rapida' && r.pcm && passouDoTexto(silencios(r.pcm).duracao, leitura); k++) {
             ctx.log({ ev: 'voz_passou_do_texto', id, cena: c.id, tentativa: k });
-            r = await gerarAudio(textoTts, leitura, base, 'rapida');
+            try {
+              const outra = await gerarAudio(textoTts, leitura, base, 'rapida'), d = silencios(outra.pcm).duracao;
+              if (d > leitura.length / 30 && d < silencios(r.pcm).duracao) r = outra; // fica a mais curta que ainda leu tudo
+            } catch (e) { ctx.log({ ev: 'releitura_falhou', id, cena: c.id, msg: ctx.sigilo(e?.message || e).slice(0, 120) }); break; } // a 1ª leitura continua valendo
           }
           motor = r.motor; parcial = !!r.parcial; pcm = r.pcm; ditas = r.palavras;
           if (pcm) fs.writeFileSync(`${base}.wav`, wavDe(pcm));

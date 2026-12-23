@@ -7,7 +7,7 @@ Duas coisas para o Claude Code, em português do Brasil:
 - **`/estudo`**: você pede uma pesquisa e recebe a resposta conferida, com as fontes. Vários ajudantes procuram ao mesmo tempo, e outro confere tudo sem ver o trabalho deles.
 - **`/aula`**: a S✰phia, uma professora animada que mora no seu PC, ensina qualquer assunto com voz e desenho. Você levanta a mão, pergunta (falando ou digitando) e ela responde na hora.
 
-[Veja o vídeo de 50 segundos](propaganda/sophia.mp4), feito pela própria ferramenta. Ele usa a voz do Gemini, que é grátis; sem ela, a voz fica mais simples que a do vídeo.
+[Veja o vídeo de 40 segundos](propaganda/sophia.mp4), feito pela própria ferramenta. Ele usa a voz do Gemini, que é grátis; sem ela, a voz fica mais simples que a do vídeo.
 
 ## Instalar (Windows)
 

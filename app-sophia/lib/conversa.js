@@ -180,28 +180,34 @@ function criarConversa(ctx, { tts, aulas, persona, tempos = {} }) {
 
   // voz da resposta: expressiva só se sobrar cota para as aulas; senão Live leitora; senão edge
   // prazo total de 15 s: passou disso, devolve só o texto (a tela mostra sem voz)
-  const PRAZO_VOZ_MS = 15000, PRIMEIRO_SOM_MS = 6000;
+  const PRAZO_VOZ_MS = 15000, PRIMEIRO_SOM_MS = 6000, SILENCIO_MS = 4000;
   // Voz em pedaços: devolve assim que o 1º pedaço sai (a tela já toca) e segue mandando o resto por aoVoz({pcm} | {fim}).
   // null = nenhum motor falou; aí vale o caminho do arquivo.
   async function vozEmPedacos(textoTts, leitura, aoVoz, sinal) {
     const teto = Math.round((leitura.length / 9 + 3) * 48000); // a leitora do Live às vezes fala além do texto
     for (const motor of (ctx.cota.resumo().restantes >= 6 ? ['expressiva'] : []).concat(ctx.temGemini && !ctx.temGemini() ? [] : ['rapida'])) {
       const corta = new AbortController(), s = sinal ? AbortSignal.any([corta.signal, sinal]) : corta.signal;
-      let bytes = 0, primeiro;
+      let bytes = 0, primeiro, espera, caiu = false;
       const comecou = new Promise((r) => { primeiro = r; });
-      const pedaco = (b) => { if (s.aborted || bytes >= teto) return; bytes += b.length; aoVoz({ pcm: new Uint8Array(b) }); primeiro(true); if (bytes >= teto) corta.abort(); };
+      let fechado = false;
+      const acabou = () => {
+        clearTimeout(limite); clearTimeout(espera);
+        if (bytes && !fechado) { if (caiu) ctx.log({ ev: 'conversa_voz_parcial', motor, bytes }); aoVoz({ fim: true }); }
+        fechado = true; primeiro(bytes > 0);
+      };
+      const pedaco = (b) => { if (fechado || s.aborted || bytes >= teto) return; bytes += b.length; clearTimeout(espera); espera = setTimeout(() => { caiu = true; corta.abort(); acabou(); }, SILENCIO_MS); aoVoz({ pcm: new Uint8Array(b) }); primeiro(true); if (bytes >= teto) corta.abort(); };
       const limite = setTimeout(() => { if (!bytes) corta.abort(); primeiro(bytes > 0); }, PRIMEIRO_SOM_MS);
       const toda = motor === 'expressiva' ? tts.expressiva(textoTts, pedaco, s, { estilo: persona.estilo }) : tts.live(leitura, pedaco, s, { estilo: persona.estilo });
-      Promise.resolve(toda).catch((e) => { if (!corta.signal.aborted) ctx.log({ ev: 'conversa_voz_falhou', motor, msg: ctx.sigilo(e?.message || e).slice(0, 120) }); })
-        .then(() => { clearTimeout(limite); if (bytes) aoVoz({ fim: true }); primeiro(bytes > 0); });
+      Promise.resolve(toda).catch((e) => { caiu = caiu || !corta.signal.aborted; if (!corta.signal.aborted) ctx.log({ ev: 'conversa_voz_falhou', motor, msg: ctx.sigilo(e?.message || e).slice(0, 120) }); })
+        .then(acabou);
       if (await comecou) return motor;
     }
     return null;
   }
-  async function voz(textoTts, leitura) {
+  async function voz(textoTts, leitura, soEdge = false) {
     const nome = `r-${Date.now()}`;
     const prazo = AbortSignal.timeout(PRAZO_VOZ_MS);
-    const ordem = (ctx.cota.resumo().restantes >= 6 ? ['expressiva'] : []).concat(['rapida', 'edge']);
+    const ordem = soEdge ? ['edge'] : (ctx.cota.resumo().restantes >= 6 ? ['expressiva'] : []).concat(['rapida', 'edge']);
     for (const motor of ordem) {
       try {
         const partes = [];
@@ -295,8 +301,9 @@ function criarConversa(ctx, { tts, aulas, persona, tempos = {} }) {
     // o texto vai antes da voz, para ele já ir lendo
     if (onTexto && sep.leitura) { try { onTexto({ fala: sep.leitura, classificacao, acao, marcas }); } catch {} }
     if (!semVoz && sep.leitura) {
+      const t0Voz = Date.now();
       motor = aoVoz ? await vozEmPedacos(sep.tts, sep.leitura, aoVoz, sinal) : null;
-      const r = motor ? null : await voz(sep.tts, sep.leitura);
+      const r = motor ? null : await voz(sep.tts, sep.leitura, Date.now() - t0Voz > 4000); // Gemini lento: direto para a voz reserva; queda rápida: tenta a mesma voz de novo
       if (motor) audio = 'fluxo'; else if (r) { audio = pathToFileURL(r.arquivo).href; analise = r.analise; motor = r.motor; }
       podar();
     }

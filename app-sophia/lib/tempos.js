@@ -122,6 +122,7 @@ function alinhar(falasPalavras, transcritas, duracao) {
   for (let i = 1; i < n; i++) if (tempos[i][0] < tempos[i - 1][0]) tempos[i] = [tempos[i - 1][1], Math.max(tempos[i - 1][1] + 0.04, tempos[i][1])];
   const r = porFala(falasPalavras, ws, tempos, duracao);
   r.cobertura = +(casadas / n).toFixed(2);
+  r.pontas = [par[0] >= 0, par[n - 1] >= 0]; // 1ª e última palavra ouvidas de verdade (sem isso o tempo delas é estimado)
   return r;
 }
 

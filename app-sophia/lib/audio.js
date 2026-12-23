@@ -71,8 +71,10 @@ function sobraDeFala(falas, ws, duracao) {
   if (!ps.length || !ws?.length) return null;
   const ini = ps[0].t0, fim = ps[ps.length - 1].t1;
   const antes = ws.filter((w) => w.t1 <= ini + 0.05), depois = ws.filter((w) => w.t0 >= fim - 0.05);
-  const de = antes.length >= 2 ? Math.max(0, (antes[antes.length - 1].t1 + ini) / 2, ini - 0.15) : 0;
-  const ate = depois.length >= 2 ? Math.min(fim + 0.35, Math.max(fim, (fim + depois[0].t0) / 2)) : duracao;
+  // ponta estimada (número lido por extenso, sigla): não dá para saber onde o roteiro acaba, então não corta
+  const [certaIni, certaFim] = falas.pontas || [false, false];
+  const de = certaIni && antes.length >= 2 ? Math.max(0, (antes[antes.length - 1].t1 + ini) / 2, ini - 0.15) : 0;
+  const ate = certaFim && depois.length >= 2 ? Math.min(fim + 0.35, Math.max(fim, (fim + depois[0].t0) / 2)) : duracao;
   return de > 0 || ate < duracao ? { de, ate } : null;
 }
 

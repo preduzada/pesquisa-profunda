@@ -510,7 +510,11 @@ test('conversa por texto: corrida entre modelos (principal travado não segura a
     // motor mudo: cai no arquivo
     tts.live = async (_t, cb) => { if (++tts.n === 1) throw new Error('caiu'); cb(Buffer.alloc(4800)); }; tts.n = 0;
     const r3 = await conv.texto({ aulaId: 'cache-1', posicao: { cena: 0, fala: 0 }, pergunta: 'e a RAM?' }, { aoVoz: () => {} });
-    assert.match(r3.audio, /^file:/); tts.live = longa;
+    assert.match(r3.audio, /^file:/);
+    // motor que manda um pedaço e emudece sem fechar: a resposta termina sozinha em ~4 s
+    tts.live = (_t, cb) => { cb(Buffer.alloc(4800)); return new Promise(() => {}); }; let fimMudo = 0;
+    await conv.texto({ aulaId: 'cache-1', posicao: { cena: 0, fala: 0 }, pergunta: 'e a RAM?' }, { aoVoz: (v) => { if (v.fim) fimMudo++; } });
+    await espera(4300); assert.equal(fimMudo, 1); tts.live = longa;
     // próxima pergunta: o lento vai para o fim da fila (a reserva sai primeiro e responde sozinha)
     chamadas.length = 0;
     await conv.texto({ aulaId: 'cache-1', posicao: { cena: 0, fala: 0 }, pergunta: 'e o disco?' }, { semVoz: true });
@@ -657,4 +661,20 @@ test('aulas: uma voz só (limite por minuto espera; cota do dia refaz tudo no mo
     const p = await aulas.preparar('cache-1');
     assert.deepEqual([...new Set(p.cenas.map((c) => c.motor).filter(Boolean))], ['rapida']);
   }
+});
+
+test('voz reserva: número lido por extenso na ponta da cena não é cortado', () => {
+  const { sobraDeFala } = require('../audio.js');
+  const { alinhar } = require('../tempos.js');
+  const fala = (t) => t.split(' ').map((w, i) => ({ w, t0: i * 0.4, t1: i * 0.4 + 0.35 }));
+  for (const [roteiro, dito] of [['O homem pisou na Lua em 1969.', 'o homem pisou na lua em mil novecentos e sessenta e nove'], ['1969 foi o ano da chegada na Lua.', 'mil novecentos e sessenta e nove foi o ano da chegada na lua']]) {
+    const ws = fala(dito), dur = ws.length * 0.4;
+    assert.equal(sobraDeFala(alinhar([roteiro.split(' ')], ws, dur), ws, dur), null, roteiro);
+  }
+});
+
+test('modo web serve todo tipo de mídia real que a aula aceita', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const web = fs.readFileSync(path.join(__dirname, '../../servidor-web.js'), 'utf8').match(/const TIPOS = \{(.*?)\};/s)[1];
+  for (const x of fs.readFileSync(path.join(__dirname, '../aulas.js'), 'utf8').match(/REAL_EXT = new Set\(\[(.*?)\]/)[1].match(/\.[a-z0-9]+/g)) assert.ok(web.includes(`'${x}'`), x);
 });
