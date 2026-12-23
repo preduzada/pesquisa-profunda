@@ -259,7 +259,8 @@ export function planoDaMao(tl, frame, { antecipar = false } = {}) {
 // Quadro que fica parado na tela durante a conversa. Se um elemento está no meio da entrada, ela não congela assim:
 // elemento da frase que acabou termina de entrar; elemento da próxima frase ainda não aparece.
 const ENTRANDO = 14;
-export function quadroParado(tl, quadro, retomarQuadro = quadro) {
+export const quadroParado = (tl, quadro, retomarQuadro = quadro) => semTinta(tl, foraDaEntrada(tl, quadro, retomarQuadro));
+function foraDaEntrada(tl, quadro, retomarQuadro) {
   const c = tl.cenas.find((x) => quadro >= x.inicio && quadro < x.fim);
   if (!c) return quadro;
   const qs = Object.values(c.entradas || {}).filter((q) => Number.isFinite(q) && q > 0).map((q) => q + c.inicio).sort((a, b) => a - b);
@@ -345,4 +346,11 @@ export function paginaLegenda(cena, frameRel) {
 export function sobTinta(tl, q, duraDepois = 11) {
   const i = tl.cenas.findIndex((c) => q >= c.inicio && q < c.fim), c = tl.cenas[i], ant = tl.cenas[i - 1];
   return !!(c && ant && c.def?.transicao === 'tinta' && ant.tipo !== 'pergunta' && q - c.inicio < duraDepois);
+}
+
+// Quadro para congelar perto de uma pincelada: antes dela (fim da cena anterior) ou logo depois que ela sai.
+export function semTinta(tl, q) {
+  if (sobTinta(tl, q)) return tl.cenas.find((c) => q >= c.inicio && q < c.fim).inicio + 11;
+  const prox = tl.cenas.find((c) => c.inicio > q);
+  return prox && sobTinta(tl, prox.inicio) && q > prox.inicio - 10 ? prox.inicio - 10 : q;
 }

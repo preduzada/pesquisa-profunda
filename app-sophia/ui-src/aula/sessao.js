@@ -198,7 +198,7 @@ export function criarSessao(d) {
       case 'voltar_cena':
         if (e.atual) {
           try { palco?.ref?.fimRevendo?.(); } catch {}
-          if (Number.isFinite(e.quadro) && palco?.ref?.seekQuadro) palco.ref.seekQuadro(e.quadro); else palco?.ref?.seekCena?.(e.pos?.cena ?? e.cena, e.pos?.fala ?? 0);
+          if (Number.isFinite(e.quadro) && palco?.ref?.seekQuadro) palco.ref.seekQuadro(e.quadro, true); else palco?.ref?.seekCena?.(e.pos?.cena ?? e.cena, e.pos?.fala ?? 0, true);
         } else {
           // a etiqueta usa o título da cena; quando ela marcar um alvo lá, o palco troca para o nome do alvo
           try { palco?.ref?.mostrarCenaCompleta?.(e.cena); } catch {}

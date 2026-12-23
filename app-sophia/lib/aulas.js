@@ -247,7 +247,7 @@ function criarAulas(ctx, { tts, transcritor, estilo }) {
             ctx.log({ ev: 'voz_passou_do_texto', id, cena: c.id, tentativa: k });
             try {
               const outra = await gerarAudio(textoTts, leitura, base, 'rapida'), d = silencios(outra.pcm).duracao;
-              if (d > leitura.length / 30 && d < silencios(r.pcm).duracao) r = outra; // fica a mais curta que ainda leu tudo
+              if (!outra.parcial && d > leitura.length / 20 && d < silencios(r.pcm).duracao) r = outra; // fica a mais curta que ainda leu tudo
             } catch (e) { ctx.log({ ev: 'releitura_falhou', id, cena: c.id, msg: ctx.sigilo(e?.message || e).slice(0, 120) }); break; } // a 1ª leitura continua valendo
           }
           motor = r.motor; parcial = !!r.parcial; pcm = r.pcm; ditas = r.palavras;

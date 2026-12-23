@@ -9,7 +9,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Player } from '@remotion/player';
 import { ALTURA, CAIXA_DE_CORES, COR, FPS, LARGURA } from './tokens.js';
-import { frameDaPosicao, localizar, montarLinhaDoTempo, planoDaMao, quadroCompleto, quadroParado, sobTinta, tagsEntre } from './sincronia.js';
+import { frameDaPosicao, localizar, montarLinhaDoTempo, planoDaMao, quadroCompleto, quadroParado, semTinta, sobTinta, tagsEntre } from './sincronia.js';
 import { Anotacoes, ChipRevendo, SinalMao, retanguloDoAlvo } from './anotacoes.jsx';
 import { AulaComposicao } from './composicao.jsx';
 import { Legenda, Status, tituloDaCena } from './legenda.jsx';
@@ -203,15 +203,17 @@ export const Palco = forwardRef(function Palco({
 
   // volta depois da mão: se o destino está sob a tinta, a imagem atual fica até ela acabar de falar e o salto sai no play
   const pendente = useRef(null);
-  const irPara = (q) => {
+  // mostrar = é para ver agora, com a aula parada (voltar à cena atual): vai direto, fora da tinta
+  const irPara = (q, mostrar) => {
     const p = playerRef.current; if (!p) return;
+    if (mostrar) { pendente.current = null; p.seekTo(semTinta(tl, q)); return; }
     pendente.current = !p.isPlaying() && !reduz && sobTinta(tl, q) ? q : null;
     if (pendente.current == null) p.seekTo(q);
   };
   useImperativeHandle(ref, () => ({
     play: (e) => { const q = pendente.current; pendente.current = null; if (q != null) playerRef.current?.seekTo(q); playerRef.current?.play(e); },
     pause: () => playerRef.current?.pause(),
-    seekCena: (cena, fala = 0) => irPara(frameDaPosicao(tl, cena, fala)),
+    seekCena: (cena, fala = 0, mostrar) => irPara(frameDaPosicao(tl, cena, fala), mostrar),
     frame: () => playerRef.current?.getCurrentFrame() ?? 0,
     segundos: () => (playerRef.current?.getCurrentFrame() ?? 0) / FPS,
     addEventListener: (nome, fn) => {
@@ -225,7 +227,7 @@ export const Palco = forwardRef(function Palco({
     tocando: () => !!playerRef.current?.isPlaying(),
     posicao: () => localizar(tl, playerRef.current?.getCurrentFrame() ?? 0),
     linhaDoTempo: () => tl,
-    seekQuadro: (q) => irPara(Math.max(0, Math.min(tl.total - 1, q | 0))),
+    seekQuadro: (q, mostrar) => irPara(Math.max(0, Math.min(tl.total - 1, q | 0)), mostrar),
     // Mão levantada: termina a frase (planoDaMao em sincronia.js) e pausa.
     // Resolve {cena, fala, frame, plano: {quadro, motivo, esperaS, retomarQuadro, repetir}} ; {cancelada: true} se desistiu.
     pausarNaParada: ({ antecipar = false } = {}) => new Promise((resolver) => {

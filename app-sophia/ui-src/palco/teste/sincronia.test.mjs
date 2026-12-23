@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   limparTexto, normalizar, acharGatilho, resolverEntradas, montarLinhaDoTempo, prepararSemAudio,
-  localizar, sobTinta, frameDaPosicao, quadroDaMao, tagsEntre, paginaLegenda, tagsDoTexto,
+  localizar, sobTinta, semTinta, quadroParado, frameDaPosicao, quadroDaMao, tagsEntre, paginaLegenda, tagsDoTexto,
 } from '../sincronia.js';
 import { elementosDaCena, TIPOS } from '../elementos.js';
 import { FPS, Q } from '../tokens.js';
@@ -121,4 +121,6 @@ test('sobTinta: só o começo de cena com pincelada, nunca depois de pergunta', 
   const cena = (tipo, inicio, transicao) => ({ tipo, inicio, fim: inicio + 100, def: { transicao } });
   const tl = { cenas: [cena('titulo', 0, 'tinta'), cena('dados', 100, 'tinta'), cena('pergunta', 200), cena('titulo', 300, 'tinta')] };
   assert.deepEqual([0, 99, 100, 110, 111, 205, 300].map((q) => sobTinta(tl, q)), [false, false, true, true, false, false, false]);
+  assert.deepEqual([80, 95, 100, 105, 120, 299].map((q) => semTinta(tl, q)), [80, 90, 111, 111, 120, 299]);
+  for (let q = 0; q < 400; q++) assert.ok(!sobTinta(tl, quadroParado(tl, q)), String(q));
 });
