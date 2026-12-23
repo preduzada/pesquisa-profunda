@@ -28,7 +28,7 @@ Leva de 2 a 5 minutos. Não precisa de administrador nem de conta nova. Usa uns 
 
 ## PC de empresa
 
-O instalador fica todo na sua pasta, usa o proxy e os certificados do Windows e não pede administrador. Se o PC não deixar rodar programas novos, entra o **modo leve**: a pesquisa usa só o Claude, e a aula abre numa página do navegador. Ele não burla regra nenhuma da empresa. Não ponha nome, CPF nem documento de cliente na pesquisa ou na aula: o texto passa por serviços de fora.
+O instalador fica todo na sua pasta, foi feito para usar o proxy e os certificados do Windows, e não pede administrador. Ainda não foi testado em todo tipo de rede de empresa. Se o PC não deixar rodar programas novos, entra o **modo leve**: a pesquisa usa só o Claude, e a aula abre numa página do navegador. Ele não burla regra nenhuma da empresa. Não ponha nome, CPF nem documento de cliente na pesquisa ou na aula: o texto passa por serviços de fora.
 
 ## Privacidade
 
